@@ -238,7 +238,6 @@ export default function App() {
             <span className="arch-line" /><span className="art-sun" />
             <div className="hero-logo-panel"><Imagotipo className="hero-logo" eager /><span className="logo-caption">HUERTOS URBANOS Y MOMENTOS VERDES</span></div>
           </div>
-          <Photo className="hero-photo" name="foto_real_jitomates_cherry_cosecha" alt="Tres etapas reales de la misma planta de jitomate cherry: verdes creciendo, rojos maduros en planta y cosechados en el plato" eager width={518} height={512} />
         </div>
       </section>
 
