@@ -280,6 +280,7 @@ export default function App() {
           <p className="method-support">Cultiva tus propios alimentos en espacios pequeños, <b>sin miedo</b>.</p>
           <div className="method-head"><div><p className="eyebrow">Cómo funciona</p><h2>Así funciona el método: <em>4 pasos sencillos</em></h2></div><p className="method-quote">«Un camino ordenado, no videos sueltos.»</p></div>
           <ol className="steps">{steps.map((s, i) => <li key={s.title}><span className="step-num">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+          <figure className="method-progression"><Photo name="foto_real_maduracion_jitomates" alt="Evolución real de maduración de jitomates cosechados en casa: de verde a rojo maduro" width={547} height={302} /></figure>
           <div className="harvest"><span className="harvest-label">Primera cosecha</span>{harvest.map(h => <span className="harvest-chip" key={h.crop}><span>{h.crop}</span><b>{h.time}</b></span>)}</div>
         </div>
       </section>
