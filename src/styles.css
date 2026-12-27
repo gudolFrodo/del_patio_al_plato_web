@@ -84,7 +84,7 @@ h1.hero-title-brand { font-size: clamp(46px, 5.2vw, 72px); line-height: 1.02; le
 .art-sun { position: absolute; top: 12%; right: 14%; width: 44px; height: 44px; border-radius: 50%; background: #E9BE55; opacity: .85; }
 .hero-logo-panel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 70%; margin-bottom: 22%; margin-right: 6%; }
 .hero-logo { width: 100%; height: auto; }
-.logo-caption { font-size: 12px; letter-spacing: 3px; font-weight: 800; color: var(--forest-2); }
+.logo-caption { font-size: 11px; letter-spacing: 2px; line-height: 1.35; text-align: center; font-weight: 800; color: var(--forest-2); }
 .hero-photo { position: absolute; right: -10px; bottom: -34px; width: 42%; aspect-ratio: 518 / 512; border-radius: 18px; overflow: hidden; border: 6px solid var(--cream); box-shadow: 0 14px 30px rgba(27,67,50,.16); background: #F3EFE4; }
 .hero-photo img { object-fit: contain; }
 
