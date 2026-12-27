@@ -78,8 +78,8 @@ export default function App() {
     </header>
     <main id="contenido">
       <section className="hero wrap" id="inicio">
-        <div className="hero-copy"><div className="eyebrow"><span /> DE LA TIERRA A TU MESA</div>
-          <h1>Mira lo<br />que <em>comes.</em></h1>
+        <div className="hero-copy"><div className="eyebrow"><span /> MIRA LO QUE COMES</div>
+          <h1 className="hero-title-brand">Del Patio al Plato,<br /><em>huertos urbanos</em></h1>
           <p className="hero-intro"><b>Cultiva tus propios alimentos</b> en espacios pequeños, <b>sin miedo</b>.</p>
           <p className="hero-description">En un <b>balcón</b>, un <b>patio</b>, una <b>azotea</b> o dentro de tu casa. Paso a paso, con lo que tienes a la mano. <b>No importa el espacio: importa empezar.</b></p>
           <div className="hero-actions"><a className="button primary-button course-link" href={courseHref}>Ir al curso en Hotmart <ArrowRight size={18} /></a><a className="button secondary-button" href="#lista">Unirme a la lista de espera</a></div>
