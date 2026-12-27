@@ -20,7 +20,7 @@ export async function submitWaitlist(input: { name: string; email: string; space
         name: input.name,
         email: input.email.toLowerCase(),
         space_type: input.spaceType,
-        source: "delpatioalplato.com",
+        source: "landing_v2_1",
       }),
     });
     if (response.ok) return "ok";

@@ -1,6 +1,2 @@
-// Pegar aquí la URL de checkout de Hotmart cuando esté lista.
-export const HOTMART_COURSE_URL = "";
-
-export function getCourseHref(url: string): string {
-  return url.trim() || "#lista";
-}
+// URL de checkout del curso cuando esté lista. Vacía = el botón «Ir al curso →» lleva al bloque #curso.
+export const COURSE_URL = "";
