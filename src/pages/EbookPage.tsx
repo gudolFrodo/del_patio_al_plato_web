@@ -86,7 +86,7 @@ export default function EbookPage({ variant }: { variant: "brote" | "semilla" })
       </section>
 
       <div className="manifesto-strip">
-        <span>Menos distancia entre la tierra y tu plato.</span>
+        <span>Menos distancia entre un huerto y tu plato.</span>
         <span className="strip-dot">✦</span>
         <span>La vida se cultiva.</span>
         <span className="strip-dot">✦</span>

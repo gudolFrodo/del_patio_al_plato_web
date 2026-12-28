@@ -13,7 +13,7 @@ const COURSE_NAV = [
   { href: "/", label: "Inicio" },
   { href: "#temario", label: "Temario" },
   { href: "#preguntas", label: "Preguntas" },
-  { href: "#acceso-fundador", label: "Acceso fundador", cta: true },
+  { href: "#acceso-fundador", label: "Primeros Patieros", cta: true },
 ];
 
 const phases = [
@@ -49,7 +49,7 @@ const includes = [
   <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
   <><strong>Acceso inmediato a todo el curso</strong>, a tu ritmo y en tu espacio.</>,
   <><strong>Garantía de satisfacción de 30 días.</strong></>,
-  <>Orientación opcional con <strong>Del Patio al Plato Soluciones</strong>.</>,
+  <>Orientación opcional con <strong>Soluciones DPaP</strong>.</>,
 ];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
@@ -113,7 +113,7 @@ export default function CoursePage() {
           <h1 className="course-hero-title">Mi primer huerto en casa</h1>
           <p className="hero-description course-hero-subtitle">Cultiva tus primeros alimentos frescos en tu <strong>balcón, patio, azotea o ventana de cocina</strong> — paso a paso, con <strong>videos cortos y animados</strong> y una revisión breve al día.</p>
           <div className="hero-actions">
-            <a className="button hero-primary" href={CHECKOUT_COURSE_PATH}>Quiero mi acceso fundador <ArrowRight size={18} /></a>
+            <a className="button hero-primary" href={CHECKOUT_COURSE_PATH}>Quiero unirme a los Primeros Patieros <ArrowRight size={18} /></a>
             <a className="button secondary-button" href="#temario">Ver las 4 fases</a>
           </div>
         </div>
@@ -160,7 +160,7 @@ export default function CoursePage() {
             </ul>
           </div>
           <div className="course-offer-founder">
-            <p className="course-kicker">Acceso Fundador</p>
+            <p className="course-kicker">Primeros Patieros</p>
             <p className="course-price">$790 MXN</p>
             <p className="course-price-note">Precio fundador de primera apertura</p>
             <p className="course-regular">Precio regular <s>$1,290 MXN</s></p>
@@ -171,9 +171,9 @@ export default function CoursePage() {
             <a className="button hero-primary course-checkout-link" href={CHECKOUT_COURSE_PATH}>Continuar a la inscripción <ArrowRight size={18} /></a>
             <div className="form-panel course-form-panel">
               <WaitlistForm
-                heading="Pide tu acceso fundador"
-                subtitle="Déjanos tu nombre y tu correo. Te avisamos cuando abra el curso."
-                submitLabel="Quiero mi acceso fundador"
+                heading="Únete a los Primeros Patieros"
+                subtitle="Déjanos tu nombre y tu correo. Te avisamos en cuanto esté listo para ti."
+                submitLabel="Quiero unirme a los Primeros Patieros"
               />
             </div>
           </div>

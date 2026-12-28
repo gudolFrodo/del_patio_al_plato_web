@@ -20,9 +20,9 @@ export function PrivacyModal({ onClose }: { onClose: () => void }) {
         <h3>Responsable</h3>
         <p><b>Del Patio al Plato</b> (RDC), responsable de delpatioalplato.com, con domicilio en Ciudad de México, México (domicilio físico para notificaciones disponible previa solicitud en <a href="mailto:info@delpatioalplato.com">info@delpatioalplato.com</a>), es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normativa aplicable.</p>
         <h3>Qué datos recabamos</h3>
-        <p>Cuando pides tu <b>Acceso fundador</b>, solicitamos tu <b>nombre</b> y tu <b>correo electrónico</b>. De forma opcional, puedes indicar el <b>estado</b> donde vives.</p>
+        <p>Cuando te unes a los <b>Primeros Patieros</b>, solicitamos tu <b>nombre</b> y tu <b>correo electrónico</b>. De forma opcional, puedes indicar el <b>estado</b> donde vives.</p>
         <h3>Para qué los usamos</h3>
-        <p>Usamos tus datos <b>solo para avisarte</b> de novedades de Del Patio al Plato, como la apertura del curso y la llegada de Del Patio al Plato Soluciones. No los vendemos ni los compartimos con terceros para fines distintos a los aquí descritos. No recabamos datos personales sensibles.</p>
+        <p>Usamos tus datos <b>solo para avisarte</b> de novedades de Del Patio al Plato, como la apertura del curso y la llegada de Soluciones DPaP. No los vendemos ni los compartimos con terceros para fines distintos a los aquí descritos. No recabamos datos personales sensibles.</p>
         <h3>Cómo los protegemos</h3>
         <p>Los datos se guardan en un servicio de base de datos con acceso restringido. El sitio público solo permite registrar datos, no consultarlos.</p>
         <h3>Tus derechos ARCO</h3>

@@ -4,9 +4,9 @@ import { mexicoStates } from "@/lib/brand";
 import { submitWaitlist } from "@/lib/supabase_waitlist";
 
 export function WaitlistForm({
-  heading = "Hagamos espacio para lo que viene.",
-  subtitle = "Pide tu acceso fundador y te avisamos cuando abra el curso.",
-  submitLabel = "Pide tu acceso fundador",
+  heading = "Primeros Patieros",
+  subtitle = "Únete a los Primeros Patieros. Te avisamos en cuanto esté listo para ti.",
+  submitLabel = "Únete a los Primeros Patieros",
 }: {
   heading?: string;
   subtitle?: string;
@@ -62,7 +62,7 @@ export function WaitlistForm({
     const outcome = await submitWaitlist({ name: cleanName, email: cleanEmail, spaceType: null, estado: estado || null });
     setSending(false);
     if (outcome === "duplicate") {
-      setError("¡Este correo ya tiene su Acceso fundador en Del Patio al Plato!");
+      setError("¡Este correo ya forma parte de los Primeros Patieros en Del Patio al Plato!");
       return;
     }
     if (outcome === "error") {
@@ -80,7 +80,7 @@ export function WaitlistForm({
         <p className="eyebrow">Un primer paso</p>
         <h3>Gracias por acercarte, {name}.</h3>
         <p>Qué bonito encontrar a alguien con ganas de cultivar.</p>
-        <p className="demo-note">¡Listo! Ya formas parte de nuestra comunidad de <b>patieros</b>, con tu <b>Acceso fundador</b> en Del Patio al Plato. Te avisaremos cuando abra el curso y cuando llegue Del Patio al Plato Soluciones.</p>
+        <p className="demo-note">¡Listo! Ya formas parte de los <b>Primeros Patieros</b> en Del Patio al Plato. Te avisamos en cuanto esté listo para ti y cuando llegue Soluciones DPaP.</p>
       </div>
     );
   }
@@ -96,7 +96,7 @@ export function WaitlistForm({
           {fieldErrors.name && <p className="field-error" id="name-error">{fieldErrors.name}</p>}
         </div>
         <div>
-          <label htmlFor="email">Correo electrónico</label>
+          <label htmlFor="email">Correo</label>
           <input id="email" name="email" type="email" autoComplete="email" placeholder="tu@correo.com" required onBlur={onBlur} onInput={onInput} aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "email-error" : undefined} />
           {fieldErrors.email && <p className="field-error" id="email-error">{fieldErrors.email}</p>}
         </div>
