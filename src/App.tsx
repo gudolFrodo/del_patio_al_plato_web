@@ -124,7 +124,7 @@ function HomePage() {
           <div className="waitlist-copy reveal">
             <p className="eyebrow">Crezcamos juntos</p>
             <h2>Tu próximo comienzo<br />puede ser <em>una semilla.</em></h2>
-            <p>Estamos echando raíces. Déjanos tu <strong>nombre</strong> y tu <strong>correo</strong> y te avisamos cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
+            <p>Estamos echando raíces. Déjanos tu <strong>nombre</strong> y tu <strong>correo</strong> para sumarte a nuestra comunidad de <strong>patieros</strong>: te avisamos cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
             <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
           </div>
           <div className="form-panel reveal">
@@ -137,7 +137,7 @@ function HomePage() {
         <div className="ebook-panel reveal">
           <div className="ebook-copy">
             <p className="eyebrow">Ebook · Tu huerto a tu ritmo</p>
-            <h2>Tu primer brote</h2>
+            <h2>Tu Primer Brote</h2>
             <p className="ebook-lead">Una guía digital para quien quiere empezar a leer con calma y cultivar en casa <strong>una parte de lo que comes</strong>.</p>
             <p className="ebook-description">Si prefieres avanzar a tu propio ritmo, esta guía práctica te acompaña <strong>paso a paso</strong>: germinados en frasco, microgreens y el cuidado sencillo de lo que siembras, aunque tengas poco espacio. En un balcón, un patio, una azotea o la ventana de tu cocina.</p>
             <ul className="ebook-points">
@@ -161,7 +161,7 @@ function HomePage() {
                 <p className="story-lead"><strong>Todo empezó con una maceta, un poco de tierra y la sorpresa de cortar algo que tú mismo viste crecer.</strong></p>
                 <p>En <strong>Del Patio al Plato</strong> descubrimos que no hace falta un rancho ni un jardín enorme para cambiar cómo vives tu comida. Basta un <strong>rincón con luz</strong>, una semilla y unos minutos al día para bajar el ritmo, meter las manos a la tierra y volver a sentir <strong>orgullo de lo que llega a tu mesa</strong>.</p>
                 <p>Pasamos por lo mismo que casi todos al empezar: consejos hechos para otros climas, plantas que se secan sin explicación y la idea de que cultivar en casa es solo para expertos. Por eso reunimos años de <strong>prueba, error y cosechas reales</strong> para volverlo algo claro, alcanzable y disfrutable desde el primer brote.</p>
-                <p>No se trata de producirlo todo ni de hacerlo perfecto. Se trata de <strong>sembrar algo tuyo</strong>, saborear la diferencia de lo recién cortado y llevar, a tu ritmo, un pedacito de vida <strong>del patio al plato</strong>.</p>
+                <p>No se trata de producirlo todo ni de hacerlo perfecto. Se trata de <strong>sembrar algo tuyo</strong>, saborear la diferencia de lo recién cortado y llevar, a tu ritmo, un pedacito de vida <strong>del patio al plato</strong>. Así, con calma, vamos tejiendo nuestra comunidad de <strong>patieros</strong>: quienes cultivan en casa, se acompañan y celebran cada cosecha.</p>
               </div>
             </div>
             <Photo className="story-photo" name="foto_real_chiles_colores" alt="Chiles de colores rojo, amarillo y verde creciendo en un cajón de cultivo" width={438} height={554} />
@@ -178,8 +178,8 @@ function HomePage() {
           <div className="method-head">
             <div className="method-head-copy">
               <p className="eyebrow">Cómo funciona</p>
-              <h2>Así funciona el método: <em>4 pasos sencillos</em></h2>
-              <p className="method-quote">«Un camino ordenado, no videos sueltos.»</p>
+              <h2>Así funciona el método: <span className="method-steps-inline">Cuatro pasos sencillos</span></h2>
+              <p className="method-quote">Un camino ordenado para acompañarte desde tu primera semilla hasta tu primera cosecha.</p>
             </div>
             <figure className="method-progression"><Photo name="foto_real_maduracion_jitomates" alt="Evolución real de maduración de jitomates cosechados en casa: de verde a rojo maduro" width={547} height={302} /></figure>
           </div>
@@ -195,7 +195,7 @@ function HomePage() {
             <h2>Curso «Del Patio al Plato»:<br /><em>paso a paso y en animación</em></h2>
             <p className="course-lead">Un curso <strong>100% animado</strong>, visual y paso a paso desde cero, para cultivar <strong>sin miedo</strong> y aunque tengas poco espacio. <strong>Videos cortos</strong>, para avanzar <strong>a tu ritmo</strong>.</p>
             <ul className="course-checks">{courseChecks.map((c, i) => <li key={i}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{c}</span></li>)}</ul>
-            <p className="course-path">Un camino ordenado, no videos sueltos.</p>
+            <p className="course-path">Un camino ordenado para acompañarte desde tu primera semilla hasta tu primera cosecha.</p>
             <p className="includes-label">Lo que incluye</p>
             <ul className="course-includes">{courseIncludes.map((c, i) => <li key={i}>{c}</li>)}</ul>
           </div>

@@ -48,10 +48,10 @@ export default function EbookPage({ variant }: { variant: "brote" | "semilla" })
   useEffect(() => {
     document.title = isSeed
       ? "Guía para empezar · Otra forma de empezar · Del Patio al Plato"
-      : "Ebook · Tu primer brote · Del Patio al Plato";
+      : "Ebook · Tu Primer Brote · Del Patio al Plato";
     const description = isSeed
       ? "Otra forma de empezar: una guía digital para cultivar en casa una parte de lo que comes, a tu ritmo y con lo que ya tienes."
-      : "Tu primer brote: una guía digital para empezar a cultivar en casa, paso a paso y a tu ritmo.";
+      : "Tu Primer Brote: una guía digital para empezar a cultivar en casa, paso a paso y a tu ritmo.";
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.body.classList.add("is-ebook");
     return () => document.body.classList.remove("is-ebook");
@@ -73,7 +73,7 @@ export default function EbookPage({ variant }: { variant: "brote" | "semilla" })
       <section className="hero wrap hero-enter ebook-hero" id="inicio">
         <div className="hero-copy">
           <p className="eyebrow">{isSeed ? "Otra forma de empezar" : "Ebook · Tu huerto a tu ritmo"}</p>
-          <h1 className="course-hero-title">{isSeed ? "Empieza con una guía clara" : "Tu primer brote"}</h1>
+          <h1 className="course-hero-title">{isSeed ? "Empieza con una guía clara" : "Tu Primer Brote"}</h1>
           <p className="hero-description">
             Una guía digital para quien quiere empezar con calma y cultivar en casa <strong>una parte de lo que comes</strong>, aunque tengas <strong>poco espacio</strong>. En un balcón, un patio, una azotea o la ventana de tu cocina.
           </p>
