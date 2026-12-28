@@ -11,7 +11,9 @@ import {
   isEbookPath,
   isGuideCheckoutPath,
   isSeedPath,
+  isStorePath,
   normalizePath,
+  STORE_PATH,
 } from "@/lib/routes";
 
 type ChatCta = { label: string; href: string };
@@ -39,9 +41,7 @@ type ChatAnswer = {
 
 type ChatPos = { x: number; y: number };
 type DockEdge = "left" | "right";
-type StoredChat = { x: number; y: number; hidden: boolean; edge: DockEdge };
-
-const STORAGE_KEY = "dpap-chat-widget";
+const CHAT_STORAGE_KEY = "dpap-chat-widget";
 const DRAG_THRESHOLD = 6;
 const DOCK_DRAG_THRESHOLD = 5;
 const VIEW_PAD = 16;
@@ -58,7 +58,7 @@ const PATIEROS_EMAIL = "patieros@delpatioalplato.com";
 
 const FALLBACK_CHIPS: ChatChip[] = [
   { label: "Curso «Mi primer huerto en casa»" },
-  { label: "Guía «Tu Primer Brote»" },
+  { label: "Guía «Tu Primera Cosecha»" },
   { label: "¿Necesito mucho espacio?" },
   { label: "Garantía y contacto" },
 ];
@@ -71,13 +71,13 @@ const ANSWERS = {
   },
   course: {
     reply:
-      "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de 30 días sin letras chiquitas. Si más adelante quieres ahorrarte vueltas, Soluciones DPaP tendrá opciones listas.",
+      "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de 30 días sin letras chiquitas. Si más adelante quieres ahorrarte vueltas, visita Soluciones DPaP.",
     cta: { label: "Ver el curso", href: COURSE_PATH },
   },
   ebook: {
     reply:
-      "La guía «Tu Primer Brote» es una guía práctica descargable, ideal para empezar hoy mismo con tus primeros cultivos en casa. El precio provisional de lanzamiento es $390 MXN. También puedes verla en /semilla.",
-    cta: { label: "Conocer Tu Primer Brote", href: EBOOK_PATH },
+      "La guía «Tu Primera Cosecha» es una guía práctica descargable, ideal para empezar hoy mismo con tus primeros cultivos en casa. El precio provisional de lanzamiento es $390 MXN. También puedes verla en /tu_primera_cosecha.",
+    cta: { label: "Conocer Tu Primera Cosecha", href: EBOOK_PATH },
   },
   space: {
     reply:
@@ -87,7 +87,7 @@ const ANSWERS = {
   crops: {
     reply:
       "Puedes cultivar hierbas aromáticas (cilantro en 21–28 días, albahaca, hierbabuena), hojas verdes (espinaca, lechuga, arúgula), brotes y germinados seguros, y hortalizas en maceta como jitomate cherry, rábano y chile. Los germinados en frasco suelen verse en 5–7 días y los microgreens en 7–14 días. Los tiempos son reales y el consumo siempre pide higiene: semillas para germinar, agua potable y lavar antes de comer.",
-    cta: { label: "Ver Tu Primer Brote", href: EBOOK_PATH },
+    cta: { label: "Ver Tu Primera Cosecha", href: EBOOK_PATH },
   },
   guarantee: {
     reply:
@@ -110,7 +110,7 @@ const ANSWERS = {
 const QUICK_TOPICS: QuickTopic[] = [
   { label: "¿Qué es Del Patio al Plato?", reply: ANSWERS.brand.reply, cta: ANSWERS.brand.cta },
   { label: "Curso «Mi primer huerto en casa»", reply: ANSWERS.course.reply, cta: ANSWERS.course.cta },
-  { label: "Guía «Tu Primer Brote»", reply: ANSWERS.ebook.reply, cta: ANSWERS.ebook.cta },
+  { label: "Guía «Tu Primera Cosecha»", reply: ANSWERS.ebook.reply, cta: ANSWERS.ebook.cta },
   { label: "¿Necesito mucho espacio?", reply: ANSWERS.space.reply, cta: ANSWERS.space.cta },
 ];
 
@@ -128,7 +128,7 @@ function matchReply(input: string): ChatAnswer {
   if (/garant[ií]a|devoluci[oó]n|reembolso|pago|pagar|acceso|celular|computadora|en l[ií]nea|online/.test(q)) {
     return ANSWERS.guarantee;
   }
-  if (/ebook|gu[ií]a|tu primer brote|semilla|descargable|\$?390/.test(q)) {
+  if (/ebook|gu[ií]a|tu primera cosecha|tu primer brote|semilla|descargable|\$?390/.test(q)) {
     return ANSWERS.ebook;
   }
   if (/curso|mi primer huerto|m[oó]dulo|fase|\$?790|1,?290|inscri|certificado|incluye/.test(q)) {
@@ -143,10 +143,10 @@ function matchReply(input: string): ChatAnswer {
   if (/precio|costo|cuesta/.test(q)) {
     return {
       reply:
-        "El curso «Mi primer huerto en casa» está en $790 MXN de lanzamiento (regular $1,290 MXN). La guía «Tu Primer Brote» está en $390 MXN de lanzamiento provisional. Ambos tienen garantía de 30 días.",
+        "El curso «Mi primer huerto en casa» está en $790 MXN de lanzamiento (regular $1,290 MXN). La guía «Tu Primera Cosecha» está en $390 MXN de lanzamiento provisional. Ambos tienen garantía de 30 días.",
       chips: [
         { label: "Curso «Mi primer huerto en casa»" },
-        { label: "Guía «Tu Primer Brote»" },
+        { label: "Guía «Tu Primera Cosecha»" },
       ],
     };
   }
@@ -173,7 +173,17 @@ function resolveChatHref(href: string) {
   if (isCoursePath(path)) {
     if (href === "#curso") return "#temario";
     if (href === "#acceso-fundador") return "#acceso-fundador";
-    if (href === "#como-funciona" || href === "#soluciones" || href === "#preguntas") return `/${href}`;
+    if (href === "#como-funciona" || href === "#preguntas") return `/${href}`;
+    if (href === "#soluciones") return STORE_PATH;
+    return href;
+  }
+
+  if (isStorePath(path)) {
+    if (href === "#curso") return COURSE_PATH;
+    if (href === "#acceso-fundador") return "/#acceso-fundador";
+    if (href === "#como-funciona") return "/#como-funciona";
+    if (href === "#soluciones") return STORE_PATH;
+    if (href === "#preguntas") return "/#preguntas";
     return href;
   }
 
@@ -181,7 +191,7 @@ function resolveChatHref(href: string) {
     if (href === "#curso") return COURSE_PATH;
     if (href === "#acceso-fundador") return CHECKOUT_GUIDE_PATH;
     if (href === "#como-funciona") return "/#como-funciona";
-    if (href === "#soluciones") return "#incluye";
+    if (href === "#soluciones") return STORE_PATH;
     if (href === "#preguntas") return "#preguntas";
     return href;
   }
@@ -190,7 +200,7 @@ function resolveChatHref(href: string) {
     if (href === "#curso") return isGuideCheckoutPath(path) ? EBOOK_PATH : COURSE_PATH;
     if (href === "#acceso-fundador") return "#datos";
     if (href === "#como-funciona") return "/#como-funciona";
-    if (href === "#soluciones") return "/#soluciones";
+    if (href === "#soluciones") return STORE_PATH;
     return href.startsWith("#") ? `/${href}` : href;
   }
 
@@ -201,9 +211,31 @@ function launcherSize() {
   return window.innerWidth <= 760 ? 50 : 62;
 }
 
+function isMobileChat() {
+  return window.innerWidth <= 760;
+}
+
+function safeAreaInsetBottom() {
+  if (typeof document === "undefined" || !document.body) return 0;
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom, 0px)";
+  document.body.appendChild(probe);
+  const inset = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
+  probe.remove();
+  return inset;
+}
+
+function chatRightInset() {
+  return isMobileChat() ? 16 : 20;
+}
+
+function chatBottomInset() {
+  return isMobileChat() ? 14 + safeAreaInsetBottom() : 18;
+}
+
 function clampPos(x: number, y: number, size = launcherSize()): ChatPos {
-  const maxX = Math.max(VIEW_PAD, window.innerWidth - size - VIEW_PAD);
-  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - VIEW_PAD);
+  const maxX = Math.max(VIEW_PAD, window.innerWidth - size - chatRightInset());
+  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - chatBottomInset());
   return {
     x: Math.min(Math.max(VIEW_PAD, x), maxX),
     y: Math.min(Math.max(VIEW_PAD, y), maxY),
@@ -211,7 +243,7 @@ function clampPos(x: number, y: number, size = launcherSize()): ChatPos {
 }
 
 function dragClampPos(x: number, y: number, size = launcherSize()): ChatPos {
-  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - VIEW_PAD);
+  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - chatBottomInset());
   const minX = -Math.round(size * 0.55);
   const maxX = window.innerWidth - Math.round(size * 0.45);
   return {
@@ -235,7 +267,7 @@ function shouldDockEdge(x: number, pointerX: number, vx: number, size = launcher
 
 function dockPos(edge: DockEdge, y: number, size = launcherSize()): ChatPos {
   const peek = Math.round(size * DOCK_PEEK_RATIO);
-  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - VIEW_PAD);
+  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - chatBottomInset());
   return {
     x: edge === "left" ? peek - size : window.innerWidth - peek,
     y: Math.min(Math.max(VIEW_PAD, y), maxY),
@@ -248,13 +280,17 @@ function nearestEdge(x: number, size = launcherSize()): DockEdge {
 
 function snapPos(x: number, y: number, size = launcherSize()): ChatPos {
   const edge = nearestEdge(x, size);
-  const snappedX = edge === "left" ? VIEW_PAD : window.innerWidth - size - VIEW_PAD;
+  const snappedX = edge === "left" ? VIEW_PAD : window.innerWidth - size - chatRightInset();
   return clampPos(snappedX, y, size);
 }
 
 function defaultPos(): ChatPos {
   const size = launcherSize();
-  return snapPos(window.innerWidth, window.innerHeight - size - VIEW_PAD, size);
+  return clampPos(
+    window.innerWidth - size - chatRightInset(),
+    window.innerHeight - size - chatBottomInset(),
+    size,
+  );
 }
 
 function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
@@ -327,29 +363,21 @@ function panelLayout(pos: ChatPos, size: number) {
   return { top, left, width, maxHeight, openBelow, headerBottom };
 }
 
-function readStored(): StoredChat | null {
+function clearStoredChatPosition() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<StoredChat>;
-    if (typeof parsed.x !== "number" || typeof parsed.y !== "number") return null;
-    return {
-      x: parsed.x,
-      y: parsed.y,
-      hidden: Boolean(parsed.hidden),
-      edge: parsed.edge === "left" ? "left" : "right",
-    };
-  } catch {
-    return null;
-  }
-}
-
-function writeStored(value: StoredChat) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    localStorage.removeItem(CHAT_STORAGE_KEY);
+    sessionStorage.removeItem(CHAT_STORAGE_KEY);
   } catch {
     /* private mode / blocked storage */
   }
+}
+
+function shouldLockPageScroll() {
+  return window.innerWidth <= 760 || window.matchMedia("(pointer: coarse)").matches;
+}
+
+function isChatMessagesTarget(target: EventTarget | null) {
+  return target instanceof Element && Boolean(target.closest(".dpap-chat-messages"));
 }
 
 export function GardenChatWidget() {
@@ -366,9 +394,10 @@ export function GardenChatWidget() {
     {
       id: 1,
       from: "bot",
-      text: "¡Hola! Soy el asistente de Del Patio al Plato. Puedo contarte del curso «Mi primer huerto en casa», de la guía «Tu Primer Brote» o de cómo empezar en poco espacio.",
+      text: "¡Hola! Soy el asistente de Del Patio al Plato. Puedo contarte del curso «Mi primer huerto en casa», de la guía «Tu Primera Cosecha» o de cómo empezar en poco espacio.",
     },
   ]);
+  const [usedChipLabels, setUsedChipLabels] = useState<string[]>([]);
   const dragRef = useRef({
     pointerId: -1,
     startX: 0,
@@ -389,13 +418,10 @@ export function GardenChatWidget() {
   const spinTimerRef = useRef<number | null>(null);
   const tapTimerRef = useRef<number | null>(null);
   const lastTapRef = useRef(0);
+  const lockedScrollYRef = useRef(0);
   posRef.current = pos;
   hiddenRef.current = hidden;
   edgeRef.current = edge;
-
-  const persistNow = (nextPos: ChatPos, nextHidden = hiddenRef.current, nextEdge = edgeRef.current) => {
-    writeStored({ ...nextPos, hidden: nextHidden, edge: nextEdge });
-  };
 
   const stopMotion = () => {
     if (motionRef.current != null) {
@@ -432,16 +458,10 @@ export function GardenChatWidget() {
   };
 
   useEffect(() => {
-    const stored = readStored();
-    if (stored) {
-      const nextEdge = stored.edge;
-      const restored = stored.hidden ? dockPos(nextEdge, stored.y) : snapPos(stored.x, stored.y);
-      setPos(restored);
-      setHidden(stored.hidden);
-      setEdge(nextEdge);
-    } else {
-      setPos(defaultPos());
-    }
+    clearStoredChatPosition();
+    setPos(defaultPos());
+    setHidden(false);
+    setEdge("right");
     setReady(true);
     return () => {
       stopMotion();
@@ -451,9 +471,54 @@ export function GardenChatWidget() {
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
-    writeStored({ ...pos, hidden, edge });
-  }, [ready, pos, hidden, edge]);
+    if (!open || hidden || !shouldLockPageScroll()) return;
+
+    const scrollY = lockedScrollYRef.current || window.scrollY;
+    const html = document.documentElement;
+    const body = document.body;
+    const prev = {
+      htmlOverflow: html.style.overflow,
+      htmlOverscroll: html.style.overscrollBehavior,
+      bodyOverflow: body.style.overflow,
+      bodyOverscroll: body.style.overscrollBehavior,
+      bodyTouchAction: body.style.touchAction,
+    };
+
+    html.classList.add("dpap-chat-scroll-lock");
+    body.classList.add("dpap-chat-scroll-lock");
+    html.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    body.style.overflow = "hidden";
+    body.style.overscrollBehavior = "none";
+    body.style.touchAction = "none";
+    window.scrollTo(0, scrollY);
+
+    const freezeScroll = () => {
+      if (window.scrollY !== scrollY) window.scrollTo(0, scrollY);
+    };
+    const preventBackgroundScroll = (event: Event) => {
+      if (isChatMessagesTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    window.addEventListener("scroll", freezeScroll, { passive: true });
+    document.addEventListener("touchmove", preventBackgroundScroll, { passive: false });
+    document.addEventListener("wheel", preventBackgroundScroll, { passive: false });
+
+    return () => {
+      window.removeEventListener("scroll", freezeScroll);
+      document.removeEventListener("touchmove", preventBackgroundScroll);
+      document.removeEventListener("wheel", preventBackgroundScroll);
+      html.classList.remove("dpap-chat-scroll-lock");
+      body.classList.remove("dpap-chat-scroll-lock");
+      html.style.overflow = prev.htmlOverflow;
+      html.style.overscrollBehavior = prev.htmlOverscroll;
+      body.style.overflow = prev.bodyOverflow;
+      body.style.overscrollBehavior = prev.bodyOverscroll;
+      body.style.touchAction = prev.bodyTouchAction;
+      window.scrollTo(0, scrollY);
+    };
+  }, [open, hidden]);
 
   useEffect(() => {
     const onResize = () => {
@@ -479,18 +544,16 @@ export function GardenChatWidget() {
     setHidden(true);
     setEdge(nextEdge);
     animatePos(docked, DOCK_MS, DOCK_EASE, (_x, y) => dockPos(nextEdge, y));
-    persistNow(docked, true, nextEdge);
   };
 
   const restoreWidget = () => {
     stopMotion();
     const restored = snapPos(
-      edgeRef.current === "left" ? VIEW_PAD : window.innerWidth - launcherSize() - VIEW_PAD,
+      edgeRef.current === "left" ? VIEW_PAD : window.innerWidth - launcherSize() - chatRightInset(),
       posRef.current.y,
     );
     setHidden(false);
     animatePos(restored, DOCK_MS, DOCK_EASE, clampPos);
-    persistNow(restored, false, edgeRef.current);
   };
 
   const onLauncherPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -558,7 +621,6 @@ export function GardenChatWidget() {
         setHidden(false);
         setEdge(nextEdge);
         animatePos(snapped, SNAP_MS, SNAP_EASE, clampPos);
-        persistNow(snapped, false, nextEdge);
       }
     }
     setDragging(false);
@@ -590,7 +652,10 @@ export function GardenChatWidget() {
         return;
       }
       triggerSpin();
-      setOpen((v) => !v);
+      setOpen((v) => {
+        if (!v) lockedScrollYRef.current = window.scrollY;
+        return !v;
+      });
     }, SINGLE_TAP_MS);
   };
 
@@ -623,11 +688,19 @@ export function GardenChatWidget() {
     ]);
   };
 
+  const markChipUsed = (label: string) => {
+    setUsedChipLabels((prev) => (prev.includes(label) ? prev : [...prev, label]));
+  };
+
+  const remainingQuickTopics = QUICK_TOPICS.filter((topic) => !usedChipLabels.includes(topic.label));
+
   const askTopic = (topic: QuickTopic) => {
+    markChipUsed(topic.label);
     pushExchange(topic.label, topic);
   };
 
   const askChip = (chip: ChatChip) => {
+    markChipUsed(chip.label);
     pushExchange(chip.label, matchReply(chip.label));
   };
 
@@ -686,7 +759,7 @@ export function GardenChatWidget() {
             </button>
           </header>
 
-          <div className="dpap-chat-body">
+          <div className="dpap-chat-body dpap-chat-messages">
             {messages.map((m) => (
               <div key={m.id} className={`dpap-msg dpap-msg-${m.from}`}>
                 <p>{m.text}</p>
@@ -699,9 +772,9 @@ export function GardenChatWidget() {
                     {m.cta.label} <ArrowRight size={14} />
                   </a>
                 )}
-                {m.chips && m.chips.length > 0 && (
+                {m.chips && m.chips.some((chip) => !usedChipLabels.includes(chip.label)) && (
                   <div className="dpap-quick-grid dpap-msg-chips">
-                    {m.chips.map((chip) => (
+                    {m.chips.filter((chip) => !usedChipLabels.includes(chip.label)).map((chip) => (
                       <button
                         key={chip.label}
                         type="button"
@@ -715,18 +788,20 @@ export function GardenChatWidget() {
                 )}
               </div>
             ))}
-            <div className="dpap-quick-grid">
-              {QUICK_TOPICS.map((t) => (
-                <button
-                  key={t.label}
-                  type="button"
-                  className="dpap-quick-btn"
-                  onClick={() => askTopic(t)}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
+            {remainingQuickTopics.length > 0 && (
+              <div className="dpap-quick-grid">
+                {remainingQuickTopics.map((t) => (
+                  <button
+                    key={t.label}
+                    type="button"
+                    className="dpap-quick-btn"
+                    onClick={() => askTopic(t)}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <form className="dpap-chat-form" onSubmit={onSubmit}>

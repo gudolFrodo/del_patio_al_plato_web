@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
 import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus } from "lucide-react";
 import { COURSE_URL } from "@/lib/course-link";
-import { isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isSeedPath } from "@/lib/routes";
+import { EBOOK_PATH, STORE_PATH, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
+import { STORE_KITS, kitHref } from "@/lib/store";
 import { EbookCover } from "@/components/EbookCover";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
 import { HarvestRotator } from "@/components/HarvestRotator";
@@ -14,6 +15,7 @@ import { usePageChrome } from "@/hooks/usePageChrome";
 import CheckoutPage from "@/pages/CheckoutPage";
 import CoursePage from "@/pages/CoursePage";
 import EbookPage from "@/pages/EbookPage";
+import StorePage from "@/pages/StorePage";
 
 const pillars = [
   { icon: Sprout, title: "Autosuficiencia alimenticia", text: <>Cultiva <strong>una parte de lo que comes</strong> y gana autonomía.</> },
@@ -23,11 +25,14 @@ const pillars = [
   { icon: Users, title: "Una comunidad que cultiva", text: <><strong>Nadie aprende a solas:</strong> comparte semillas y cosechas.</> },
 ];
 
-const kits = [
-  { icon: Sprout, level: "Nivel 1 · Para empezar", title: "Kit inicial", text: <>Germinados y microgreens: <strong>charolas, frasco con tapa de malla y semillas sin tratamiento</strong> para tus primeras cosechas.</> },
-  { icon: ShoppingBag, level: "Nivel 2 · Para seguir creciendo", title: "Kit de insumos", text: <><strong>Fibra de coco, agrolita y cajón estándar de 60×60 cm</strong>, más recargas de semillas y sustratos.</> },
-  { icon: Droplets, level: "Nivel 3 · Para dar el siguiente paso", title: "Kit de automatización / riego", text: <><strong>Riego por goteo o automatización básica e iluminación</strong>, para cuando ya tengas práctica.</> },
-];
+const KIT_ICONS = [Sprout, ShoppingBag, Droplets] as const;
+const kits = STORE_KITS.map((kit, i) => ({
+  icon: KIT_ICONS[i],
+  level: `${kit.level} · ${kit.space}`,
+  title: kit.space,
+  text: kit.blurb,
+  href: kitHref(kit.anchor),
+}));
 
 const steps = [
   { title: "Mira tu espacio.", text: <>Descubre qué puedes sembrar con la <strong>luz que tienes</strong>, en tu balcón, patio, azotea o ventana.</> },
@@ -56,7 +61,7 @@ const courseIncludes = [
 const deliverables = ["Acceso de por vida", "Garantía de 30 días", "A tu ritmo, en tu espacio", "Sin kit obligatorio"];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "1. ¿Necesito comprar un kit?", a: <>No. Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, <strong>Soluciones DPaP</strong> tendrá opciones listas, pero <strong>nunca es obligatorio</strong>.</> },
+  { q: "1. ¿Necesito comprar un kit?", a: <>Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, visita <a href="/soluciones_dpap"><strong>Soluciones DPaP</strong></a>. El kit es opcional.</> },
   { q: "2. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
   { q: "3. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas <strong>a tu propio ritmo</strong>.</> },
   { q: "4. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>germinados en frasco, 5–7 días</strong> · <strong>microgreens, 7–14 días</strong> · <strong>cilantro, 21–28 días</strong>.</>, safety: true },
@@ -136,8 +141,8 @@ function HomePage() {
       <section className="ebook-section wrap" id="ebook">
         <div className="ebook-panel reveal">
           <div className="ebook-copy">
-            <p className="eyebrow">Ebook · Tu huerto a tu ritmo</p>
-            <h2>Tu Primer Brote</h2>
+            <p className="eyebrow ebook-series-line">Ebook · Tu huerto, tu ritmo</p>
+            <h2>Tu Primera Cosecha</h2>
             <p className="ebook-lead">Una guía digital para quien quiere empezar a leer con calma y cultivar en casa <strong>una parte de lo que comes</strong>.</p>
             <p className="ebook-description">Si prefieres avanzar a tu propio ritmo, esta guía práctica te acompaña <strong>paso a paso</strong>: germinados en frasco, microgreens y el cuidado sencillo de lo que siembras, aunque tengas poco espacio. En un balcón, un patio, una azotea o la ventana de tu cocina.</p>
             <ul className="ebook-points">
@@ -145,7 +150,7 @@ function HomePage() {
               <li><i aria-hidden="true" /> Primero la opción casera: frasco, charola o maceta</li>
               <li><i aria-hidden="true" /> Tiempos reales de cada cultivo</li>
             </ul>
-            <a className="button ebook-button" href="/tu_primer_brote">Conocer la guía <ArrowRight size={18} /></a>
+            <a className="button ebook-button" href={EBOOK_PATH}>Conocer la guía <ArrowRight size={18} /></a>
           </div>
           <EbookCover />
         </div>
@@ -155,8 +160,8 @@ function HomePage() {
         <div className="wrap">
           <div className="story-heading reveal">
             <div className="story-copy">
-              <p className="eyebrow">Nuestra historia</p>
-              <h2>Cultiva tu propia<br /><em>comida en casa.</em></h2>
+              <p className="eyebrow story-eyebrow">Nuestra historia</p>
+              <h2>Todo empezó con una maceta en casa.</h2>
               <div className="story-intro">
                 <p className="story-lead"><strong>Todo empezó con una maceta, un poco de tierra y la sorpresa de cortar algo que tú mismo viste crecer.</strong></p>
                 <p>En <strong>Del Patio al Plato</strong> descubrimos que no hace falta un rancho ni un jardín enorme para cambiar cómo vives tu comida. Basta un <strong>rincón con luz</strong>, una semilla y unos minutos al día para bajar el ritmo, meter las manos a la tierra y volver a sentir <strong>orgullo de lo que llega a tu mesa</strong>.</p>
@@ -223,20 +228,21 @@ function HomePage() {
         <div className="store-head reveal">
           <div>
             <p className="eyebrow">Soluciones DPaP</p>
-            <h2>Soluciones DPaP <span className="coming-tag"><span /> Próximamente</span></h2>
-            <p className="section-description">Primero aprendes a hacerlo <strong>con lo que ya tienes en casa</strong>: un frasco, una charola, una maceta. Y cuando quieras <strong>ahorrarte vueltas</strong>, <span className="brand-name">Del Patio al Plato</span> te soluciona lo esencial para cada etapa. <strong>Sin obligaciones.</strong></p>
+            <h2>Soluciones DPaP</h2>
+            <p className="section-description">Primero aprendes a hacerlo <strong>con lo que ya tienes en casa</strong>: un frasco, una charola, una maceta. Y cuando quieras <strong>ahorrarte vueltas</strong>, <span className="brand-name">Del Patio al Plato</span> te soluciona lo esencial para cada etapa.</p>
+            <a className="button forest-button store-shop-link" href={STORE_PATH}>Ver Tienda <ArrowRight size={18} /></a>
           </div>
           <div className="store-photos">
             <Photo name="foto_real_cajones_madera" alt="Tres cajones de cultivo de madera con repisa integrada en un patio" width={566} height={507} />
             <Photo name="foto_real_cajon_madera_detalle" alt="Detalle de cajón de cultivo de madera con albahaca, lechuga, frascos y recetario" width={541} height={531} />
           </div>
         </div>
-        <div className="kits-grid">{kits.map(({ icon: Icon, level, title, text }, i) => <article className="kit reveal" style={{ transitionDelay: `${i * 70}ms` }} key={title}><span className="kit-icon"><Icon size={30} strokeWidth={1.4} /></span><div><p className="kit-level">{level}</p><h3>{title}</h3><p className="kit-text">{text}</p><span className="kit-soon">Próximamente</span></div></article>)}</div>
+        <div className="kits-grid">{kits.map(({ icon: Icon, level, title, text, href }, i) => <article className="kit reveal" style={{ transitionDelay: `${i * 70}ms` }} key={title}><span className="kit-icon"><Icon size={30} strokeWidth={1.4} /></span><div><p className="kit-level">{level}</p><h3>{title}</h3><p className="kit-text">{text}</p><a className="button forest-button kit-view" href={href}>Ver Kit</a></div></article>)}</div>
         <p className="store-closing">Menos vueltas. Más tiempo para cultivar.</p>
       </section>
     </main>
 
-    <SiteFooter links={HOME_NAV.filter(link => !link.cta)} topHref="#inicio" />
+    <SiteFooter links={HOME_NAV.filter(link => !link.cta).map(link => link.href === "#soluciones" ? { ...link, href: STORE_PATH } : link)} topHref="#inicio" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;
@@ -246,8 +252,12 @@ export default function App() {
   if (typeof window !== "undefined") {
     const path = window.location.pathname;
     if (isCoursePath(path)) return <CoursePage />;
-    if (isEbookPath(path)) return <EbookPage variant="brote" />;
-    if (isSeedPath(path)) return <EbookPage variant="semilla" />;
+    if (isStorePath(path)) return <StorePage />;
+    if (isLegacyEbookPath(path)) {
+      window.location.replace(`${EBOOK_PATH}${window.location.search}${window.location.hash}`);
+      return null;
+    }
+    if (isEbookPath(path)) return <EbookPage variant="cosecha" />;
     if (isGuideCheckoutPath(path)) return <CheckoutPage offer="guide" />;
     if (isCourseCheckoutPath(path)) return <CheckoutPage offer="course" />;
   }

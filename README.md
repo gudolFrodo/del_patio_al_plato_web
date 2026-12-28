@@ -6,8 +6,8 @@ Landing pública de **Del Patio al Plato** · Huertos Urbanos & Momentos Verdes.
 - Lista de espera: inserción directa en Supabase (`public.waitlist_dpap`) con la clave pública. RLS permite solo INSERT a visitantes; nadie puede leer los correos desde el sitio.
 - Curso: el botón inferior de `#curso` apunta a `/mi_primer_huerto` (`src/lib/course-link.ts`).
 - Inscripción del curso: `/checkout_curso` (también `/checkout`). Inscripción de la guía: `/checkout_guia`.
-- Rutas oficiales: `/tu_primer_brote`, `/mi_primer_huerto`, `/checkout_curso`, `/checkout_guia`, `/semilla`.
-- Las rutas antiguas con guion (`/tu-primer-brote`, `/mi-primer-huerto`, `/tu-comienzo`) redirigen a las canónicas con guion bajo.
+- Rutas oficiales: `/tu_primera_cosecha`, `/mi_primer_huerto`, `/checkout_curso`, `/checkout_guia`, `/soluciones_dpap`.
+- Las rutas antiguas (`/tu_primer_brote`, `/tu-primer-brote`, `/semilla`, `/mi-primer-huerto`, `/tu-comienzo`) redirigen a las canónicas.
 
 ## Desarrollo
 

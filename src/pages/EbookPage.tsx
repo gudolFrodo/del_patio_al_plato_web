@@ -41,17 +41,17 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "¿Y si no es para mí?", a: <>Tienes <strong>garantía de 30 días</strong>. Si no es para ti, te devolvemos tu pago.</> },
 ];
 
-export default function EbookPage({ variant }: { variant: "brote" | "semilla" }) {
+export default function EbookPage({ variant }: { variant: "cosecha" | "semilla" }) {
   const { compact, privacyOpen, setPrivacyOpen, menuOpen, setMenuOpen, introVisible } = usePageChrome();
   const isSeed = variant === "semilla";
 
   useEffect(() => {
     document.title = isSeed
       ? "Guía para empezar · Otra forma de empezar · Del Patio al Plato"
-      : "Ebook · Tu Primer Brote · Del Patio al Plato";
+      : "Ebook · Tu Primera Cosecha · Del Patio al Plato";
     const description = isSeed
       ? "Otra forma de empezar: una guía digital para cultivar en casa una parte de lo que comes, a tu ritmo y con lo que ya tienes."
-      : "Tu Primer Brote: una guía digital para empezar a cultivar en casa, paso a paso y a tu ritmo.";
+      : "Tu Primera Cosecha: una guía digital para empezar a cultivar en casa, paso a paso y a tu ritmo.";
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.body.classList.add("is-ebook");
     return () => document.body.classList.remove("is-ebook");
@@ -72,8 +72,8 @@ export default function EbookPage({ variant }: { variant: "brote" | "semilla" })
     <main id="contenido">
       <section className="hero wrap hero-enter ebook-hero" id="inicio">
         <div className="hero-copy">
-          <p className="eyebrow">{isSeed ? "Otra forma de empezar" : "Ebook · Tu huerto a tu ritmo"}</p>
-          <h1 className="course-hero-title">{isSeed ? "Empieza con una guía clara" : "Tu Primer Brote"}</h1>
+          <p className="eyebrow ebook-series-line">{isSeed ? "Otra forma de empezar" : "Ebook · Tu huerto, tu ritmo"}</p>
+          <h1 className="course-hero-title">{isSeed ? "Empieza con una guía clara" : "Tu Primera Cosecha"}</h1>
           <p className="hero-description">
             Una guía digital para quien quiere empezar con calma y cultivar en casa <strong>una parte de lo que comes</strong>, aunque tengas <strong>poco espacio</strong>. En un balcón, un patio, una azotea o la ventana de tu cocina.
           </p>
@@ -127,7 +127,8 @@ export default function EbookPage({ variant }: { variant: "brote" | "semilla" })
             </ul>
           </div>
           <div className="course-offer-founder">
-            <p className="course-kicker">Ebook · Tu huerto a tu ritmo</p>
+            <p className="course-kicker ebook-series-line">Ebook · Tu huerto, tu ritmo</p>
+            <p className="ebook-buy-title">Tu Primera Cosecha</p>
             <p className="course-price">$390 MXN</p>
             <p className="course-price-note">Precio de primera edición</p>
             <ul className="course-founder-points">
