@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, Minus, Send, X } from "lucide-react";
 import {
   CHECKOUT_COURSE_PATH,
@@ -43,10 +44,10 @@ type StoredChat = { x: number; y: number; hidden: boolean; edge: DockEdge };
 const STORAGE_KEY = "dpap-chat-widget";
 const DRAG_THRESHOLD = 6;
 const DOCK_DRAG_THRESHOLD = 5;
-const VIEW_PAD = 8;
+const VIEW_PAD = 16;
 const DOCK_PEEK_RATIO = 0.48;
-const FRICTION = 0.92;
-const MIN_INERTIA = 0.18;
+const SNAP_MS = 550;
+const DOCK_MS = 750;
 
 const INFO_EMAIL = "info@delpatioalplato.com";
 const PATIEROS_EMAIL = "patieros@delpatioalplato.com";
@@ -218,10 +219,85 @@ function nearestEdge(x: number, size = launcherSize()): DockEdge {
   return x + size / 2 < window.innerWidth / 2 ? "left" : "right";
 }
 
+function snapPos(x: number, y: number, size = launcherSize()): ChatPos {
+  const edge = nearestEdge(x, size);
+  const snappedX = edge === "left" ? VIEW_PAD : window.innerWidth - size - VIEW_PAD;
+  return clampPos(snappedX, y, size);
+}
+
 function defaultPos(): ChatPos {
   const size = launcherSize();
-  const inset = 20;
-  return clampPos(window.innerWidth - size - inset, window.innerHeight - size - inset, size);
+  return snapPos(window.innerWidth, window.innerHeight - size - VIEW_PAD, size);
+}
+
+function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
+  const sampleX = (t: number) => ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t;
+  const sampleY = (t: number) => ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t * t + 3 * y1 * t;
+  const sampleDX = (t: number) => (3 * (1 - 3 * x2 + 3 * x1) * t + 2 * (3 * x2 - 6 * x1)) * t + 3 * x1;
+  return (x: number) => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const dx = sampleDX(t);
+      if (Math.abs(dx) < 1e-6) break;
+      t -= (sampleX(t) - x) / dx;
+    }
+    return sampleY(Math.min(1, Math.max(0, t)));
+  };
+}
+
+const SNAP_EASE = cubicBezier(0.34, 1.45, 0.64, 1);
+const DOCK_EASE = cubicBezier(0.22, 1, 0.36, 1);
+
+const PANEL_EDGE = 12;
+const PANEL_GAP = 12;
+const PANEL_MAX_W = 360;
+const PANEL_MAX_H = 520;
+const PANEL_MIN_H = 220;
+
+function headerBottomPx() {
+  if (typeof document === "undefined") return 76;
+  return document.querySelector("header")?.getBoundingClientRect().bottom ?? 76;
+}
+
+function panelLayout(pos: ChatPos, size: number) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const headerBottom = headerBottomPx();
+  const ceiling = headerBottom + PANEL_EDGE;
+  const floor = vh - PANEL_EDGE;
+  const width = Math.min(PANEL_MAX_W, Math.max(240, vw - PANEL_EDGE * 2));
+  const maxHeightCap = Math.max(PANEL_MIN_H, vh - headerBottom - 28);
+  const spaceAbove = pos.y - PANEL_GAP - ceiling;
+  const spaceBelow = floor - (pos.y + size + PANEL_GAP);
+  const upperHalf = pos.y + size / 2 < vh / 2;
+  const openBelow = upperHalf || spaceAbove < PANEL_MIN_H;
+
+  let top: number;
+  let maxHeight: number;
+  if (openBelow) {
+    top = Math.max(ceiling, pos.y + size + PANEL_GAP);
+    maxHeight = Math.min(PANEL_MAX_H, maxHeightCap, Math.max(PANEL_MIN_H, floor - top));
+  } else {
+    maxHeight = Math.min(PANEL_MAX_H, maxHeightCap, Math.max(PANEL_MIN_H, spaceAbove));
+    top = pos.y - PANEL_GAP - maxHeight;
+    if (top < ceiling) {
+      top = ceiling;
+      maxHeight = Math.min(PANEL_MAX_H, maxHeightCap, Math.max(PANEL_MIN_H, floor - top));
+    }
+  }
+
+  if (top + maxHeight > floor) {
+    maxHeight = Math.max(PANEL_MIN_H, floor - top);
+    if (top + maxHeight > floor) top = Math.max(ceiling, floor - maxHeight);
+  }
+
+  const preferLeft = pos.x + size / 2 < vw / 2;
+  let left = preferLeft ? pos.x : pos.x + size - width;
+  left = Math.min(Math.max(PANEL_EDGE, left), Math.max(PANEL_EDGE, vw - width - PANEL_EDGE));
+
+  return { top, left, width, maxHeight, openBelow, headerBottom };
 }
 
 function readStored(): StoredChat | null {
@@ -258,6 +334,7 @@ export function GardenChatWidget() {
   const [ready, setReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [spinning, setSpinning] = useState(false);
+  const [layoutTick, setLayoutTick] = useState(0);
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       id: 1,
@@ -281,7 +358,7 @@ export function GardenChatWidget() {
   const posRef = useRef(pos);
   const hiddenRef = useRef(hidden);
   const edgeRef = useRef(edge);
-  const inertiaRef = useRef<number | null>(null);
+  const motionRef = useRef<number | null>(null);
   const spinTimerRef = useRef<number | null>(null);
   posRef.current = pos;
   hiddenRef.current = hidden;
@@ -291,18 +368,45 @@ export function GardenChatWidget() {
     writeStored({ ...nextPos, hidden: nextHidden, edge: nextEdge });
   };
 
-  const stopInertia = () => {
-    if (inertiaRef.current != null) {
-      cancelAnimationFrame(inertiaRef.current);
-      inertiaRef.current = null;
+  const stopMotion = () => {
+    if (motionRef.current != null) {
+      cancelAnimationFrame(motionRef.current);
+      motionRef.current = null;
     }
+  };
+
+  const animatePos = (target: ChatPos, duration: number, ease: (t: number) => number, clampFrame: (x: number, y: number) => ChatPos) => {
+    stopMotion();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || duration <= 0) {
+      const settled = clampFrame(target.x, target.y);
+      setPos(settled);
+      return settled;
+    }
+    const start = posRef.current;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / duration);
+      const e = ease(t);
+      const next = clampFrame(start.x + (target.x - start.x) * e, start.y + (target.y - start.y) * e);
+      setPos(next);
+      if (t < 1) {
+        motionRef.current = requestAnimationFrame(step);
+      } else {
+        motionRef.current = null;
+        const settled = clampFrame(target.x, target.y);
+        setPos(settled);
+      }
+    };
+    motionRef.current = requestAnimationFrame(step);
+    return target;
   };
 
   useEffect(() => {
     const stored = readStored();
     if (stored) {
       const nextEdge = stored.edge;
-      const restored = stored.hidden ? dockPos(nextEdge, stored.y) : clampPos(stored.x, stored.y);
+      const restored = stored.hidden ? dockPos(nextEdge, stored.y) : snapPos(stored.x, stored.y);
       setPos(restored);
       setHidden(stored.hidden);
       setEdge(nextEdge);
@@ -311,7 +415,7 @@ export function GardenChatWidget() {
     }
     setReady(true);
     return () => {
-      stopInertia();
+      stopMotion();
       if (spinTimerRef.current != null) window.clearTimeout(spinTimerRef.current);
     };
   }, []);
@@ -323,64 +427,45 @@ export function GardenChatWidget() {
 
   useEffect(() => {
     const onResize = () => {
-      setPos((prev) => (hiddenRef.current ? dockPos(edgeRef.current, prev.y) : clampPos(prev.x, prev.y)));
+      stopMotion();
+      setPos((prev) => (hiddenRef.current ? dockPos(edgeRef.current, prev.y) : snapPos(prev.x, prev.y)));
     };
+    const onViewport = () => setLayoutTick((n) => n + 1);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    window.addEventListener("resize", onViewport);
+    window.addEventListener("scroll", onViewport, { passive: true });
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("resize", onViewport);
+      window.removeEventListener("scroll", onViewport);
+    };
   }, []);
 
   const hideWidget = () => {
-    stopInertia();
+    stopMotion();
     const nextEdge = nearestEdge(posRef.current.x);
     const docked = dockPos(nextEdge, posRef.current.y);
     setOpen(false);
     setHidden(true);
     setEdge(nextEdge);
-    setPos(docked);
+    animatePos(docked, DOCK_MS, DOCK_EASE, (_x, y) => dockPos(nextEdge, y));
     persistNow(docked, true, nextEdge);
   };
 
   const restoreWidget = () => {
-    const restored = clampPos(
-      edgeRef.current === "left" ? 20 : window.innerWidth - launcherSize() - 20,
+    stopMotion();
+    const restored = snapPos(
+      edgeRef.current === "left" ? VIEW_PAD : window.innerWidth - launcherSize() - VIEW_PAD,
       posRef.current.y,
     );
-    setPos(restored);
     setHidden(false);
+    animatePos(restored, DOCK_MS, DOCK_EASE, clampPos);
     persistNow(restored, false, edgeRef.current);
-  };
-
-  const runInertia = (vx: number, vy: number) => {
-    stopInertia();
-    let x = posRef.current.x;
-    let y = posRef.current.y;
-    let velX = vx;
-    let velY = vy;
-    const step = () => {
-      velX *= FRICTION;
-      velY *= FRICTION;
-      x += velX;
-      y += velY;
-      const next = clampPos(x, y);
-      if (next.x !== x) velX = 0;
-      if (next.y !== y) velY = 0;
-      x = next.x;
-      y = next.y;
-      setPos(next);
-      if (Math.hypot(velX, velY) > MIN_INERTIA) {
-        inertiaRef.current = requestAnimationFrame(step);
-      } else {
-        inertiaRef.current = null;
-        persistNow(next, false, nearestEdge(next.x));
-        setEdge(nearestEdge(next.x));
-      }
-    };
-    inertiaRef.current = requestAnimationFrame(step);
   };
 
   const onLauncherPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    stopInertia();
+    stopMotion();
     dragRef.current = {
       pointerId: e.pointerId,
       startX: e.clientX,
@@ -429,10 +514,10 @@ export function GardenChatWidget() {
     if (drag.moved) {
       const next = clampPos(posRef.current.x, posRef.current.y);
       const nextEdge = nearestEdge(next.x);
-      setPos(next);
+      const snapped = snapPos(next.x, next.y);
       setEdge(nextEdge);
-      persistNow(next, false, nextEdge);
-      if (Math.hypot(drag.vx, drag.vy) > 0.6) runInertia(drag.vx, drag.vy);
+      animatePos(snapped, SNAP_MS, SNAP_EASE, clampPos);
+      persistNow(snapped, false, nextEdge);
     }
     setDragging(false);
   };
@@ -491,16 +576,29 @@ export function GardenChatWidget() {
 
   const size = typeof window === "undefined" ? 62 : launcherSize();
   const panelLeft = pos.x + size / 2 < (typeof window === "undefined" ? 0 : window.innerWidth / 2);
-  const panelBelow = pos.y < 280;
+  const layout = typeof window === "undefined" ? null : panelLayout(pos, size);
+  void layoutTick;
+  const panelStyle: CSSProperties | undefined = layout
+    ? {
+        position: "fixed",
+        zIndex: 99999,
+        top: layout.top,
+        left: layout.left,
+        right: "auto",
+        bottom: "auto",
+        width: layout.width,
+        maxHeight: `min(${layout.maxHeight}px, calc(100dvh - ${layout.headerBottom}px - 28px))`,
+      }
+    : undefined;
 
-  return (
+  const widget = (
     <div
-      className={`dpap-chat-root${panelLeft ? " panel-left" : " panel-right"}${panelBelow ? " panel-below" : ""}${dragging ? " is-dragging" : ""}${hidden ? ` is-docked is-${edge}` : ""}`}
-      style={{ left: pos.x, top: pos.y, width: size, height: size, right: "auto", bottom: "auto" }}
+      className={`dpap-chat-root${panelLeft ? " panel-left" : " panel-right"}${layout?.openBelow ? " panel-below" : ""}${dragging ? " is-dragging" : ""}${hidden ? ` is-docked is-${edge}` : ""}`}
+      style={{ left: pos.x, top: pos.y, width: size, height: size, right: "auto", bottom: "auto", zIndex: 99999 }}
       aria-live="polite"
     >
       {open && !hidden && (
-        <section className="dpap-chat-panel" role="dialog" aria-label="Asistente Del Patio al Plato">
+        <section className="dpap-chat-panel" role="dialog" aria-label="Asistente Del Patio al Plato" style={panelStyle}>
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
               <span className="dpap-chat-avatar">
@@ -610,4 +708,6 @@ export function GardenChatWidget() {
       </div>
     </div>
   );
+
+  return typeof document === "undefined" ? widget : createPortal(widget, document.body);
 }
