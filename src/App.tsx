@@ -82,7 +82,7 @@ const HOME_NAV = [
       { href: STORE_PATH, label: "Tienda de insumos", subtitle: "Productos físicos e insumos" },
     ],
   },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "#preguntas", label: "FAQ" },
   { href: CONTACTO_PATH, label: "Contacto" },
   { href: "#acceso-fundador", label: "Del Patieros", cta: true },
 ];
@@ -92,7 +92,7 @@ const HOME_FOOTER = [
   { href: "#como-funciona", label: "Cómo funciona" },
   { href: "#curso", label: "Curso" },
   { href: STORE_PATH, label: "Soluciones DPaP" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "#preguntas", label: "FAQ" },
 ];
 
 function Photo({ name, alt, className = "", eager = false, width, height }: { name: string; alt: string; className?: string; eager?: boolean; width: number; height: number }) {

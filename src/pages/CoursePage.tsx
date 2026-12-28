@@ -12,7 +12,7 @@ import { CHECKOUT_COURSE_PATH, CONTACTO_PATH } from "@/lib/routes";
 const COURSE_NAV = [
   { href: "/", label: "Inicio" },
   { href: "#temario", label: "Las fases" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "#preguntas", label: "FAQ" },
   { href: CONTACTO_PATH, label: "Contacto" },
   { href: "#acceso-fundador", label: "Del Patieros", cta: true },
 ];
