@@ -136,8 +136,15 @@ export default function App() {
   const [compact, setCompact] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [introVisible, setIntroVisible] = useState(true);
 
   useEffect(() => { setReady(true); }, []);
+
+  // Header brand: show the name briefly on load, then leave the logo mark.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntroVisible(false), 2800);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // 1 · Header que se compacta suave al bajar.
   useEffect(() => {
@@ -213,7 +220,7 @@ export default function App() {
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <header className={`site-header${compact ? " is-compact" : ""}`}>
       <div className="wrap header-inner">
-        <a href="#inicio" className="brand" aria-label="Del Patio al Plato, inicio"><Isotipo className="header-logo" /><span className="brand-name">Del Patio al Plato</span></a>
+        <a href="#inicio" className={`brand${introVisible ? " is-intro" : ""}`} aria-label="Del Patio al Plato, inicio"><span className="header-logo-wrap"><Isotipo className="header-logo" /></span><span className="header-brand-clip"><span className="brand-name header-brand-name">Del Patio al Plato</span></span></a>
         <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav-principal" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? "Cerrar" : "Menú"}</button>
         <nav id="nav-principal" aria-label="Navegación principal" className={menuOpen ? "is-open" : ""} onClick={() => setMenuOpen(false)}>
           <a href="#historia">Historia</a>
@@ -229,7 +236,7 @@ export default function App() {
     <main id="contenido">
       <section className="hero wrap hero-enter" id="inicio">
         <div className="hero-copy">
-          <p className="hero-eyebrow"><span className="hero-eyebrow-dash" aria-hidden="true" /><span><em>Pequeños espacios,</em> <strong>grandes raíces</strong></span><HeroLeaf /></p>
+          <p className="hero-eyebrow"><span className="hero-eyebrow-dash" aria-hidden="true" /><span><em>Pequeños Espacios,</em> <strong>Grandes Raíces</strong></span><HeroLeaf /></p>
           <h1 className="hero-title"><span className="hero-brand">Del Patio al Plato</span><span className="hero-huertos">Huertos Urbanos</span></h1>
           <p className="hero-lead">Tu comida puede empezar mucho más cerca de ti.</p>
           <p className="hero-description">Cultiva en casa una parte de lo que comes, aunque tengas poco espacio. En un balcón, patio, azotea o la ventana de tu cocina — paso a paso, en videos cortos y animados.</p>
