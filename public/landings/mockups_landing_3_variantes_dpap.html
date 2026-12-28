@@ -49,7 +49,7 @@ em { font-style: italic; color: var(--terra); font-weight: 600; }
 .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--terra); display: inline-block; }
 .ph { display: inline-block; font-family: var(--sans); font-style: normal; font-weight: 800; font-size: .82em; color: #8A4A2E; background: #FBEDE6; border: 1.5px dashed var(--terra); border-radius: 8px; padding: 0 7px; line-height: 1.5; white-space: nowrap; }
 .soon-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--terra); border: 1.5px solid var(--terra); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
-.mock-note { font-size: 13px; color: #6B7A72; }
+.mock-note { font-size: 13px; color: #3E4C45; }
 
 /* ===== Barra comparadora fija ===== */
 .compare-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 120; height: var(--bar-h); background: #143326; color: #E8F0EA; display: flex; align-items: center; border-bottom: 1px solid rgba(232,240,234,.18); }
@@ -130,7 +130,7 @@ h1.hero-title-brand { font-size: clamp(44px, 5.2vw, 72px); line-height: 1.02; le
 .harvest-label { font-weight: 800; color: var(--forest); font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; margin-right: 6px; }
 .harvest-chip { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; color: var(--body); }
 .harvest-chip b { color: var(--forest); }
-.harvest-note { flex-basis: 100%; font-size: 14px; color: #6B7A72; margin-top: 4px; }
+.harvest-note { flex-basis: 100%; font-size: 14px; color: #3E4C45; margin-top: 4px; }
 
 /* Índice del ebook (vista_previa de portada) */
 .ebook-cover { position: relative; max-width: 360px; margin-inline: auto; aspect-ratio: 3 / 4; border-radius: 10px 22px 22px 10px; background: var(--forest); color: #E8F0EA; padding: 34px 30px 28px 42px; display: flex; flex-direction: column; box-shadow: 0 22px 44px rgba(27,67,50,.22); overflow: hidden; }
@@ -198,7 +198,7 @@ h1.hero-title-brand { font-size: clamp(44px, 5.2vw, 72px); line-height: 1.02; le
 .offer-list { display: grid; gap: 8px; margin: 16px 0 18px; text-align: left; font-size: 15px; color: var(--body); }
 .offer-list li { display: flex; gap: 10px; align-items: flex-start; }
 .offer-card .button { width: 100%; }
-.offer-dest { margin-top: 10px; font-size: 13.5px; color: #6B7A72; }
+.offer-dest { margin-top: 10px; font-size: 14px; color: #3E4C45; }
 .offer-status { margin-top: 10px; font-size: 14px; color: var(--forest-2); font-weight: 700; min-height: 1.2em; }
 .ebook_alt-link { display: inline-block; margin-top: 14px; font-size: 14.5px; color: var(--forest-2); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; }
 .ebook_alt-link:hover { color: var(--terra); }
@@ -225,12 +225,13 @@ h1.hero-title-brand { font-size: clamp(44px, 5.2vw, 72px); line-height: 1.02; le
 .form-panel h3 { font-size: 24px; }
 .form-subtitle { color: var(--body); margin: 4px 0 18px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-label { display: block; font-weight: 800; font-size: 14px; color: var(--forest); margin-bottom: 6px; }
+label { display: block; font-weight: 700; font-size: 1rem; color: #1B4332; margin-bottom: 8px; }
 input[type=text], input[type=email] { width: 100%; height: 50px; border: 1.5px solid #D5DDD6; border-radius: 12px; background: #FCFBF7; padding: 0 14px; font-size: 16px; color: var(--ink); }
 input:focus { outline: 2px solid var(--forest); outline-offset: 1px; background: #fff; }
 .field-error { color: #A6451F; font-size: 14px; margin-top: 4px; }
 .form-submit { width: 100%; margin-top: 18px; }
-.demo-note { margin-top: 12px; font-size: 13.5px; color: #6B7A72; }
+.demo-note { margin-top: 12px; font-size: 0.9rem; color: #3E4C45; }
+.demo-note a { color: #1B4332; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
 .confirmation { text-align: center; padding: 12px 0; }
 .confirmation-icon { display: inline-flex; width: 64px; height: 64px; border-radius: 50%; background: var(--sage); color: var(--forest); align-items: center; justify-content: center; margin-bottom: 10px; }
 .confirmation h3 { margin: 6px 0 8px; }
@@ -312,7 +313,7 @@ body.modal-open { overflow: hidden; }
   .footer-brand { flex-direction: column; }
   .footer-logo { height: 72px; }
   .footer-links { justify-content: center; }
-  /* Regla móvil: "Volver arriba ↑" alineado a la izquierda y con aire abajo,
+  /* Regla móvil: "Volver a la raíz ↑" alineado a la izquierda y con aire abajo,
      para que nunca quede tapado por un botón flotante (esquina inferior derecha). */
   .footer-bottom { flex-direction: column; align-items: flex-start; text-align: left; padding-bottom: 72px; }
 }
@@ -411,7 +412,7 @@ body.modal-open { overflow: hidden; }
 .read-alt-card h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; margin-top: 8px; }
 .read-alt-card p { margin-top: 8px; color: var(--body); }
 .read-alt-action { display: grid; gap: 6px; justify-items: center; }
-.dest-note { font-size: 12.5px; color: #6B7A72; }
+.dest-note { font-size: 13px; color: #3E4C45; }
 
 /* Modal: miniaturas */
 .modal-samples { display: flex; gap: 10px; margin: 12px 0 4px; }
@@ -470,9 +471,9 @@ body.vista-limpia .site-header { top: 0; }
 
 .product-stage .ebook-cover .cover-sub { font-size: 13px; white-space: nowrap; margin-top: 8px; }
 
-.hero-whisper { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; letter-spacing: .03em; color: #8AA394; }
+.hero-whisper { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; letter-spacing: .03em; color: #3E4C45; }
 .hero-title-brand .hero-leaf { width: .72em; height: .72em; display: inline-block; vertical-align: -0.06em; margin-right: .18em; color: var(--forest-2); }
-.brand-name { font-family: var(--serif); font-style: normal; font-weight: 700; color: #6B7280; }
+.brand-name { font-family: var(--serif); font-style: normal; font-weight: 700; color: #3E4C45; }
 .footer-name.brand-name, .footer-descriptor .brand-name { color: #D1D5DB; }
 .course-landing-link { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .grow-together { background: #EEF3EC; padding-block: 72px; }
@@ -494,8 +495,8 @@ body.vista-limpia .site-header { top: 0; }
 @media (max-width: 760px) { .grow-grid, .solutions-grid { grid-template-columns: 1fr; gap: 18px; } .grow-together { padding-block: 52px; } }
 
 .state-field { margin-top: 12px; display: grid; gap: 6px; }
-.state-field label { font-weight: 800; color: var(--forest); font-size: 14px; }
-.state-field label span { font-weight: 600; color: #6B7280; }
+.state-field label { font-weight: 700; color: #1B4332; font-size: 1rem; }
+.state-field label span { font-weight: 600; color: #3E4C45; }
 .state-field select { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; background: #fff; color: var(--ink); }
 
 body { padding-top: var(--bar-h); }
@@ -503,7 +504,7 @@ body.vista-limpia { padding-top: 0; }
 
 .hero-title-brand .hero-leaf { margin-right: .28em; }
 @media (max-width: 760px) { .hero-title-brand .hero-leaf { display: block; margin: 0 0 6px; } }
-.closing-course .brand-name { color: #6B7280; font-style: normal; }
+.closing-course .brand-name { color: #3E4C45; font-style: normal; }
 
 /* ===== Mejoras de experiencia: encabezado compacto, acordeón, aparición, carrusel, validación ===== */
 .site-header { transition: box-shadow .45s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -567,7 +568,7 @@ body { background: #FFFFFF; }
 h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest); }
 .hero-title-brand em { font-style: normal; font-weight: 700; color: inherit; }
 .hero-title-brand .hero-leaf { display: inline-block; vertical-align: -0.12em; width: .62em; height: .62em; margin-right: .22em; }
-.brand-name, .site-header .brand-name { white-space: nowrap; font-style: normal; color: #6B7280; font-family: var(--serif); }
+.brand-name, .site-header .brand-name { white-space: nowrap; font-style: normal; color: #3E4C45; font-family: var(--serif); }
 .site-header .brand { font-size: 18px; }
 .huertos-urbanos { font-style: normal; font-weight: 600; color: #55B545; white-space: nowrap; }
 .footer-descriptor .huertos-urbanos, .closing-course .huertos-urbanos { font-style: normal; color: #55B545; }
@@ -967,7 +968,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
       <div class="form-panel">
         <form class="aviso-form" data-kind="fundador" novalidate>
           <h3>Hagamos espacio para lo que viene.</h3>
-          <p class="form-subtitle">Pide tu acceso al fundador</p>
+          <p class="form-subtitle">Pide tu acceso fundador</p>
           <div class="form-row">
             <div><label>Nombre</label><input type="text" name="name" autocomplete="given-name" placeholder="¿Cómo te llamas?" /></div>
             <div><label>Correo electrónico</label><input type="email" name="email" autocomplete="email" placeholder="tu@correo.com" /></div>
@@ -1012,7 +1013,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
               </select>
             </div>
           <p class="field-error" role="alert" hidden></p>
-          <button class="button forest-button form-submit" type="submit">Pide tu acceso al fundador</button>
+          <button class="button forest-button form-submit" type="submit">Pide tu acceso fundador</button>
         </form>
         <div class="confirmation" role="status" hidden>
           <span class="confirmation-icon"><svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><path d="M14 27 l8 8 l16 -18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
@@ -1103,7 +1104,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <a href="#registro" data-only="ebook">Quiero mi guía</a>
       </nav>
     </div>
-    <div class="footer-bottom"><span>© 2026 Del Patio al Plato · <span id="footer-url">delpatioalplato.com/tu-primer-brote</span></span><a href="#inicio" class="to-top">Volver arriba ↑</a></div>
+    <div class="footer-bottom"><span>© 2026 Del Patio al Plato · <span id="footer-url">delpatioalplato.com/tu-primer-brote</span></span><a href="#inicio" class="to-top">Volver a la raíz ↑</a></div>
   </div>
 </footer>
 

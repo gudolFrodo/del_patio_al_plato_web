@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus, X } from "lucide-react";
+import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus, X, BookOpen } from "lucide-react";
 import { submitWaitlist } from "@/lib/supabase_waitlist";
 import { validateWaitlist } from "@/lib/waitlist";
 import { COURSE_URL } from "@/lib/course-link";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
+import { HarvestRotator } from "@/components/HarvestRotator";
 
 // Logos oficiales de Del Patio al Plato.
 const ISOTIPO_SRC = "/logo_dpap_isotipo.png"; // header
@@ -28,12 +29,6 @@ const steps = [
   { title: "Empieza pequeño.", text: <>Tus primeras cosechas salen de un frasco o una charola, <b>con lo que ya tienes en casa</b>.</> },
   { title: "Sigue el orden.", text: <>Videos cortos y animados, de <b>3 a 8 minutos</b>, en 13 módulos, y <b>una revisión breve al día</b> para cuidar lo que crece.</> },
   { title: "Cosecha y crece.", text: <>Cada cultivo tiene su tiempo; aquí te lo decimos claro. Después, si quieres, pasas a la maceta o al cajón.</> },
-];
-
-const harvest = [
-  { crop: "Germinados en frasco", time: "5–7 días" },
-  { crop: "Microgreens", time: "7–14 días" },
-  { crop: "Cilantro", time: "21–28 días" },
 ];
 
 const courseChecks = [
@@ -234,19 +229,19 @@ export default function App() {
     <main id="contenido">
       <section className="hero wrap hero-enter" id="inicio">
         <div className="hero-copy">
-          <p className="hero-topline"><HeroLeaf /><span>Pequeños espacios, <strong>grandes raíces</strong></span></p>
-          <h1 className="hero-title-brand"><span className="hero-brand-line">Del Patio al Plato</span><span className="hero-huertos">Huertos Urbanos</span></h1>
-          <p className="hero-subtitle">Tu comida puede empezar <b>mucho más cerca de ti</b>.</p>
-          <p className="hero-description">Cultiva en casa <b>una parte de lo que comes</b>, aunque tengas poco espacio. En un balcón, un patio, una azotea o la ventana de tu cocina. <b>Paso a paso</b>, en videos cortos y animados, empezando con lo que ya tienes a la mano.</p>
-          <ul className="hero-chips">
-            <li><i /> <span><b>Sin kit obligatorio:</b> primero la opción casera.</span></li>
-            <li><i /> <span><b>Una revisión breve al día</b> para cuidarlo.</span></li>
-            <li><i /> <span><b>Tu primera cosecha en 5–7 días</b>, con germinados en frasco.</span></li>
-          </ul>
+          <p className="hero-eyebrow"><HeroLeaf /><span>Del Patio al Plato · Huertos Urbanos</span></p>
+          <h1 className="hero-title">Pequeños espacios, <strong>grandes raíces</strong></h1>
+          <p className="hero-lead"><strong>Tu comida puede empezar mucho más cerca de ti.</strong></p>
+          <p className="hero-description">Cultiva en casa una parte de lo que comes, aunque tengas poco espacio. En un balcón, patio, azotea o la ventana de tu cocina — paso a paso, en videos cortos y animados.</p>
           <div className="hero-actions">
-            <a className="button primary-button" href="#curso">Ir al curso <ArrowRight size={18} /></a>
+            <a className="button hero-primary" href="#curso">Ir al curso <ArrowRight size={18} /></a>
             <a className="button secondary-button" href="#acceso-fundador">Acceso fundador</a>
           </div>
+          <ul className="hero-trust">
+            <li><i aria-hidden="true" /> Sin kit obligatorio · primero lo casero</li>
+            <li><i aria-hidden="true" /> Una revisión breve al día</li>
+            <li><i aria-hidden="true" /> Primera cosecha en 5–7 días</li>
+          </ul>
         </div>
         <div className="hero-art">
           <div className="art-arch">
@@ -257,6 +252,72 @@ export default function App() {
       </section>
 
       <div className="manifesto-strip"><span>Menos distancia entre la tierra y tu plato.</span><span className="strip-dot">✦</span><span>La vida se cultiva.</span><span className="strip-dot">✦</span><span>Más vida en lo cotidiano.</span></div>
+
+      <section id="acceso-fundador" className="waitlist-section">
+        <div className="wrap waitlist-grid">
+          <div className="waitlist-copy reveal">
+            <p className="eyebrow">Crezcamos juntos</p>
+            <h2>Tu próximo comienzo<br />puede ser <em>una semilla.</em></h2>
+            <p>Estamos echando raíces. Déjanos tu <b>nombre</b> y tu <b>correo</b> y te avisamos cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
+            <ul className="waitlist-points"><li><i /><span><b>A tu ritmo.</b> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
+          </div>
+          <div className="form-panel reveal">
+            {submitted ? (
+              <div className="confirmation" role="status">
+                <span className="confirmation-icon"><svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><path className="check-draw" d="M14 27 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                <p className="eyebrow">Un primer paso</p>
+                <h3>Gracias por acercarte, {name}.</h3>
+                <p>Qué bonito encontrar a alguien con ganas de cultivar.</p>
+                <p className="demo-note">¡Listo! Ya tienes tu <b>Acceso fundador</b> en Del Patio al Plato. Te avisaremos cuando abra el curso y cuando llegue Del Patio al Plato Soluciones.</p>
+              </div>
+            ) : (
+              <form onSubmit={submit} noValidate>
+                <h3>Hagamos espacio para lo que viene.</h3>
+                <p className="form-subtitle">Pide tu acceso fundador y te avisamos cuando abra el curso.</p>
+                <div className="form-row">
+                  <div><label htmlFor="name">Nombre</label><input id="name" name="name" autoComplete="given-name" placeholder="¿Cómo te llamas?" required onBlur={onBlur} aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? "name-error" : undefined} />{fieldErrors.name && <p className="field-error" id="name-error">{fieldErrors.name}</p>}</div>
+                  <div><label htmlFor="email">Correo electrónico</label><input id="email" name="email" type="email" autoComplete="email" placeholder="tu@correo.com" required onBlur={onBlur} aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "email-error" : undefined} />{fieldErrors.email && <p className="field-error" id="email-error">{fieldErrors.email}</p>}</div>
+                </div>
+                <div className="state-field">
+                  <label htmlFor="estado">¿En qué estado vives? <span>(opcional)</span></label>
+                  <select id="estado" name="estado" defaultValue="">
+                    <option value="">Elige tu estado</option>
+                    {mexicoStates.map(state => <option key={state} value={state}>{state}</option>)}
+                  </select>
+                </div>
+                {error && <p className="form-error" role="alert">{error}</p>}
+                <button className={`button forest-button form-submit${sending ? " is-loading" : ""}`} type="submit" disabled={!ready || sending}>{sending && <span className="spinner" aria-hidden="true" />}{!ready ? "Preparando formulario…" : sending ? "Guardando tu lugar…" : "Pide tu acceso fundador"} {!sending && <ArrowRight size={18} />}</button>
+                <p className="demo-note">Al registrarte aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Usaremos tu nombre y correo solo para avisarte de Del Patio al Plato.</p>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="ebook-section wrap" id="ebook">
+        <div className="ebook-panel reveal">
+          <div className="ebook-copy">
+            <p className="eyebrow">Ebook · Lectura a tu ritmo</p>
+            <h2>Tu primer brote</h2>
+            <p className="ebook-lead">Una guía digital para quien quiere empezar a leer con calma y cultivar en casa <b>una parte de lo que comes</b>.</p>
+            <p className="ebook-description">Si prefieres avanzar a tu propio ritmo, esta guía práctica te acompaña paso a paso: germinados en frasco, microgreens y el cuidado sencillo de lo que siembras, aunque tengas poco espacio. En un balcón, un patio, una azotea o la ventana de tu cocina.</p>
+            <ul className="ebook-points">
+              <li><i aria-hidden="true" /> Paso a paso, con ilustraciones claras</li>
+              <li><i aria-hidden="true" /> Primero la opción casera: frasco, charola o maceta</li>
+              <li><i aria-hidden="true" /> Tiempos reales de cada cultivo</li>
+            </ul>
+            <a className="button ebook-button" href="/tu-primer-brote">Conocer la guía <ArrowRight size={18} /></a>
+          </div>
+          <div className="ebook-cover" aria-hidden="true">
+            <span className="ebook-cover-kicker">Ebook</span>
+            <p className="ebook-cover-title">Tu primer brote</p>
+            <p className="ebook-cover-sub">Pequeños espacios, grandes raíces</p>
+            <Imagotipo className="ebook-cover-logo" />
+            <span className="ebook-cover-foot">DEL PATIO AL PLATO</span>
+            <BookOpen className="ebook-cover-icon" size={22} strokeWidth={1.6} />
+          </div>
+        </div>
+      </section>
 
       <section id="historia" className="story-section section-space">
         <div className="wrap">
@@ -286,7 +347,7 @@ export default function App() {
             <figure className="method-progression"><Photo name="foto_real_maduracion_jitomates" alt="Evolución real de maduración de jitomates cosechados en casa: de verde a rojo maduro" width={547} height={302} /></figure>
           </div>
           <ol className="steps">{steps.map((s, i) => <li key={s.title}><span className="step-num">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
-          <div className="harvest"><span className="harvest-label">Primera cosecha</span>{harvest.map(h => <span className="harvest-chip" key={h.crop}><span>{h.crop}</span><b>{h.time}</b></span>)}</div>
+          <HarvestRotator />
         </div>
       </section>
 
@@ -336,47 +397,6 @@ export default function App() {
         <div className="kits-grid">{kits.map(({ icon: Icon, level, title, text }, i) => <article className="kit reveal" style={{ transitionDelay: `${i * 70}ms` }} key={title}><span className="kit-icon"><Icon size={30} strokeWidth={1.4} /></span><div><p className="kit-level">{level}</p><h3>{title}</h3><p className="kit-text">{text}</p><span className="kit-soon">Próximamente</span></div></article>)}</div>
         <p className="store-closing">Menos vueltas. Más tiempo para cultivar.</p>
       </section>
-
-      <section id="acceso-fundador" className="waitlist-section">
-        <div className="wrap waitlist-grid">
-          <div className="waitlist-copy reveal">
-            <p className="eyebrow">Crezcamos juntos</p>
-            <h2>Tu próximo comienzo<br />puede ser <em>una semilla.</em></h2>
-            <p>Estamos echando raíces. Déjanos tu <b>nombre</b> y tu <b>correo</b> y te avisamos cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
-            <ul className="waitlist-points"><li><i /><span><b>A tu ritmo.</b> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
-          </div>
-          <div className="form-panel reveal">
-            {submitted ? (
-              <div className="confirmation" role="status">
-                <span className="confirmation-icon"><svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><path className="check-draw" d="M14 27 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-                <p className="eyebrow">Un primer paso</p>
-                <h3>Gracias por acercarte, {name}.</h3>
-                <p>Qué bonito encontrar a alguien con ganas de cultivar.</p>
-                <p className="demo-note">¡Listo! Ya tienes tu <b>Acceso fundador</b> en Del Patio al Plato. Te avisaremos cuando abra el curso y cuando llegue Del Patio al Plato Soluciones.</p>
-              </div>
-            ) : (
-              <form onSubmit={submit} noValidate>
-                <h3>Hagamos espacio para lo que viene.</h3>
-                <p className="form-subtitle">Pide tu acceso al fundador. Lo demás, paso a paso.</p>
-                <div className="form-row">
-                  <div><label htmlFor="name">Nombre</label><input id="name" name="name" autoComplete="given-name" placeholder="¿Cómo te llamas?" required onBlur={onBlur} aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? "name-error" : undefined} />{fieldErrors.name && <p className="field-error" id="name-error">{fieldErrors.name}</p>}</div>
-                  <div><label htmlFor="email">Correo electrónico</label><input id="email" name="email" type="email" autoComplete="email" placeholder="tu@correo.com" required onBlur={onBlur} aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "email-error" : undefined} />{fieldErrors.email && <p className="field-error" id="email-error">{fieldErrors.email}</p>}</div>
-                </div>
-                <div className="state-field">
-                  <label htmlFor="estado">¿En qué estado vives? <span>(opcional)</span></label>
-                  <select id="estado" name="estado" defaultValue="">
-                    <option value="">Elige tu estado</option>
-                    {mexicoStates.map(state => <option key={state} value={state}>{state}</option>)}
-                  </select>
-                </div>
-                {error && <p className="form-error" role="alert">{error}</p>}
-                <button className={`button forest-button form-submit${sending ? " is-loading" : ""}`} type="submit" disabled={!ready || sending}>{sending && <span className="spinner" aria-hidden="true" />}{!ready ? "Preparando formulario…" : sending ? "Guardando tu lugar…" : "Pide tu acceso al fundador"} {!sending && <ArrowRight size={18} />}</button>
-                <p className="demo-note">Al registrarte aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Usaremos tu nombre y correo solo para avisarte de Del Patio al Plato.</p>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer className="site-footer">
@@ -385,7 +405,7 @@ export default function App() {
           <div className="footer-brand"><span className="footer-logo-plate"><Imagotipo className="footer-logo" /></span><div><span className="footer-name brand-name">Del Patio al Plato</span><p className="footer-descriptor"><span className="brand-name">Del Patio al Plato</span> · <span className="desc-full">Huertos Urbanos &amp; Momentos Verdes</span><span className="desc-tight">Huertos Urbanos</span></p><p className="footer-claim">Pequeños espacios, grandes raíces</p></div></div>
           <nav className="footer-links" aria-label="Enlaces del pie de página"><a href="#historia">Historia</a><a href="#como-funciona">Cómo funciona</a><a href="#curso">Curso</a><a href="#soluciones">Soluciones</a><a href="#preguntas">Preguntas</a><a href="#acceso-fundador">Acceso fundador</a></nav>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Del Patio al Plato · delpatioalplato.com</span><a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a><a href="#inicio" className="to-top">Volver arriba ↑</a></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Del Patio al Plato · delpatioalplato.com</span><a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a><a href="#inicio" className="to-top">Volver a la raíz ↑</a></div>
       </div>
     </footer>
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
