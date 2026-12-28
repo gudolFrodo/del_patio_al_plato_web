@@ -19,23 +19,19 @@ const COURSE_NAV = [
 const phases = [
   {
     kicker: "Fase 1 · De la semilla a la raíz",
-    modules: "M1–M5",
-    text: "Conoce tu espacio, la luz real de tu casa, recipientes, sustrato vivo y tu primera siembra sin complicaciones.",
+    text: "Prepara tu espacio, un sustrato vivo y recipientes simples para empezar con el pie derecho desde el primer día.",
   },
   {
     kicker: "Fase 2 · De la raíz al brote",
-    modules: "M6–M9",
-    text: "Riego con criterio, nutrición natural, observación diaria y prevención tranquila de plagas con manejo responsable.",
+    text: "Tus primeras siembras, germinados en frasco y brotes frescos listos para cortar en pocos días.",
   },
   {
-    kicker: "Fase 3 · Del brote al patio",
-    modules: "M10",
-    text: "Tu primera cosecha real en casa — de brotes y aromáticas en días a hojas y frutos que llegan directo a tu mesa.",
+    kicker: "Fase 3 · Del brote a la cosecha",
+    text: "Riego sin ahogar, sol real y cuidado natural de tus plantas para verlas crecer fuertes y sanas.",
   },
   {
-    kicker: "Fase 4 · Del patio al plato",
-    modules: "M11–M12",
-    text: "Cómo mantener tu huerto vivo temporada tras temporada, guardar semillas y disfrutar tu cosecha en la cocina.",
+    kicker: "Fase 4 · De tu patio a tu plato",
+    text: "Cosecha continua, semillas propias y un huerto que se sostiene solo temporada tras temporada.",
   },
 ];
 
@@ -117,12 +113,12 @@ export default function CoursePage() {
       </section>
 
       <div className="manifesto-strip course-facts">
-        <span>13 módulos · 92 videos cortos (3–8 min)</span>
-        <span className="strip-dot">✦</span>
-        <span>53 guías descargables</span>
-        <span className="strip-dot">✦</span>
+        <span>Módulos y videos para llevarlo a tu paso</span>
+        <span className="strip-dot" aria-hidden="true">✦</span>
+        <span>Guías descargables</span>
+        <span className="strip-dot" aria-hidden="true">✦</span>
         <span>Acceso de por vida</span>
-        <span className="strip-dot">✦</span>
+        <span className="strip-dot" aria-hidden="true">✦</span>
         <span>Garantía de 30 días</span>
       </div>
 
@@ -130,14 +126,12 @@ export default function CoursePage() {
         <div className="course-temario-head reveal">
           <p className="eyebrow"><span /> Temario 2.0</p>
           <h2>Las 4 fases del curso</h2>
-          <p className="course-temario-intro">Módulo 0: Bienvenida y tu primer logro rápido</p>
         </div>
         <div className="course-phase-grid">
           {phases.map((phase, i) => (
             <article className="course-phase-card reveal" style={{ transitionDelay: `${i * 70}ms` }} key={phase.kicker}>
               <p className="course-phase-kicker">{phase.kicker}</p>
-              <p className="course-phase-modules">{phase.modules}</p>
-              <p>{phase.text}</p>
+              <p className="course-phase-text">{phase.text}</p>
             </article>
           ))}
         </div>
