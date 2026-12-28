@@ -80,7 +80,7 @@ em { font-style: italic; color: #C85A32; font-weight: 600; }
 @keyframes heroFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-family: var(--serif); font-style: normal; font-weight: 500; font-size: 15px; line-height: 1.25; letter-spacing: -.1px; color: #C85A32; }
 .hero-eyebrow-dash { width: 22px; height: 1.5px; flex: none; background: #C85A32; }
-.hero-eyebrow .hero-leaf { width: 15px; height: 15px; flex: none; color: #428036; }
+.hero-eyebrow .hero-leaf { width: 19px; height: 19px; flex: none; color: #428036; align-self: center; }
 .hero-eyebrow span { color: #C85A32; }
 .hero-eyebrow em { font-style: italic; font-weight: 500; color: #C85A32; }
 .hero-eyebrow strong { font-weight: 700; font-style: normal; color: #428036; }
@@ -113,9 +113,17 @@ h1.hero-title { display: flex; flex-direction: column; gap: 4px; margin: 0 0 18p
 .strip-dot { color: #D9A441; font-style: normal; }
 
 /* Historia */
-.story-heading { display: grid; grid-template-columns: 1fr 1.05fr 300px; gap: 40px; align-items: center; }
+.story-heading { display: grid; grid-template-columns: 1.35fr 300px; gap: 40px; align-items: center; }
 .story-heading h2 { font-size: clamp(36px, 3.6vw, 50px); line-height: 1.06; margin-top: 14px; color: #1F2933; }
-.story-intro { display: grid; gap: 14px; font-size: 17.5px; color: var(--body); }
+.story-heading h2 em { color: #C85A32; }
+.story-intro { display: grid; gap: 14px; margin-top: 18px; font-size: 16px; line-height: 1.65; color: #3E4C45; }
+.founders { margin-top: 48px; }
+.founders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+.founder-card { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; background: #FFFFFF; border: 1px solid #E4DDCF; border-radius: 20px; padding: 20px; }
+.founder-card img { width: 96px; height: 96px; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid #E4DDCF; background: #FAF7F0; }
+.founder-card h3 { font-size: 20px; line-height: 1.2; color: #1F2933; margin-bottom: 4px; }
+.founder-role { font-family: var(--serif); font-style: italic; color: #2D6A4F; font-size: 15px; margin-bottom: 8px; }
+.founder-card p:last-child { color: #3E4C45; font-size: 15.5px; line-height: 1.6; }
 .story-photo { display: block; height: 372px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(27,67,50,.10); background: var(--cream-2); }
 .story-photo img { object-fit: contain; }
 .pillars-badge { display: inline-block; margin-top: 56px; background: #E8F0EA; color: var(--forest); font-size: 12.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
@@ -325,8 +333,8 @@ legend span { font-weight: 600; color: #3E4C45; }
   .wrap { padding-inline: 28px; }
   .hero { grid-template-columns: 1.12fr .88fr; gap: 28px; }
   h1.hero-title { font-size: clamp(36px, 4.6vw, 48px); }
-  .story-heading { grid-template-columns: 1fr 1fr; }
-  .story-photo { grid-column: 1 / -1; height: 320px; max-width: 300px; }
+  .story-heading { grid-template-columns: 1fr 260px; }
+  .story-photo { height: 320px; max-width: 300px; }
   .pillars { grid-template-columns: repeat(3, 1fr); }
   .kits-grid, .steps { grid-template-columns: 1fr 1fr; }
   .course-panel, .faq-grid, .waitlist-grid, .store-head, .ebook-panel { grid-template-columns: 1fr; }
@@ -345,6 +353,7 @@ legend span { font-weight: 600; color: #3E4C45; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 28px; padding-bottom: 40px; }
   .hero-eyebrow { margin-bottom: 12px; font-size: 14px; }
   .hero-eyebrow-dash { width: 18px; }
+  .hero-eyebrow .hero-leaf { width: 18px; height: 18px; }
   h1.hero-title { margin-bottom: 14px; letter-spacing: -.8px; }
   .hero-brand { font-size: clamp(34px, 9vw, 42px); }
   .hero-huertos { font-size: clamp(26px, 7.2vw, 32px); }
@@ -369,6 +378,9 @@ legend span { font-weight: 600; color: #3E4C45; }
   .strip-dot { display: none; }
   .section-space { padding-block: 56px; }
   .story-heading { grid-template-columns: 1fr; gap: 22px; }
+  .founders-grid { grid-template-columns: 1fr; }
+  .founder-card { grid-template-columns: 84px 1fr; }
+  .founder-card img { width: 84px; height: 84px; }
   .pillars, .kits-grid, .steps, .course-checks, .course-includes, .form-row { grid-template-columns: 1fr; }
   .pillar { min-height: 0; }
   .method-panel, .course-panel, .ebook-panel { padding: 26px 20px; border-radius: 22px; }
