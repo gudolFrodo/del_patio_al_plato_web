@@ -37,9 +37,9 @@ const phases = [
 
 const includes = [
   "92 videos animados cortos, de 3 a 8 minutos, en 13 módulos.",
-  "53 guías descargables y listas para imprimir.",
+  "Más de 50 guías descargables y listas para imprimir.",
   "Repasos prácticos, 13 insignias de avance y certificado.",
-  "Acceso de por vida, a tu ritmo y en tu espacio.",
+  "Acceso inmediato a todo el curso, a tu ritmo y en tu espacio.",
   "Garantía de satisfacción de 30 días.",
   "Orientación opcional con Del Patio al Plato Soluciones.",
 ];
@@ -49,7 +49,7 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <b>un balcón, un patio, una azotea o la ventana de tu cocina</b>.</> },
   { q: "¿Cuánto tiempo me toma al día?", a: <>Con <b>una revisión breve al día</b> basta. Cada video dura entre <b>3 y 8 minutos</b>, así que avanzas a tu propio ritmo.</> },
   { q: "¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <b>microgreens de rábano, 8–12 días</b> · <b>cilantro, 21–28 días</b>. Los germinados en frasco suelen verse en 5–7 días.</>, safety: true },
-  { q: "¿Por cuánto tiempo tengo acceso?", a: <>Tienes <b>acceso de por vida</b> al curso, para volver a cada módulo cuando lo necesites.</> },
+  { q: "¿Cuándo puedo empezar?", a: <>Tienes <b>acceso inmediato a todo el curso</b>, para volver a cada módulo cuando lo necesites.</> },
   { q: "¿Qué pasa si no es para mí?", a: <>Tienes <b>garantía de 30 días</b>. Si el curso no es para ti, te devolvemos tu pago.</> },
 ];
 
@@ -115,9 +115,9 @@ export default function CoursePage() {
       <div className="manifesto-strip course-facts">
         <span>Módulos y videos para llevarlo a tu paso</span>
         <span className="strip-dot" aria-hidden="true">✦</span>
-        <span>Guías descargables</span>
+        <span>Más de 50 guías descargables</span>
         <span className="strip-dot" aria-hidden="true">✦</span>
-        <span>Acceso de por vida</span>
+        <span>Acceso inmediato a todo el curso</span>
         <span className="strip-dot" aria-hidden="true">✦</span>
         <span>Garantía de 30 días</span>
       </div>
@@ -155,7 +155,7 @@ export default function CoursePage() {
             <p className="course-regular">Precio regular <s>$1,290 MXN</s></p>
             <ul className="course-founder-points">
               <li>Garantía de 30 días</li>
-              <li>Acceso de por vida</li>
+              <li>Acceso inmediato a todo el curso</li>
             </ul>
             <a className="button hero-primary course-checkout-link" href={CHECKOUT_COURSE_PATH}>Continuar a la inscripción <ArrowRight size={18} /></a>
             <div className="form-panel course-form-panel">

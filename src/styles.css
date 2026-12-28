@@ -529,8 +529,8 @@ body.is-checkout label {
   font-size: clamp(15px, 1.25vw, 17px);
   letter-spacing: .15px;
   line-height: 1.45;
-  gap: 18px 28px;
-  padding: 26px 48px;
+  gap: 16px 22px;
+  padding: 26px 40px;
   flex-wrap: wrap;
 }
 .course-facts span:not(.strip-dot) { white-space: nowrap; }
