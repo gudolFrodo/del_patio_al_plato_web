@@ -1,5 +1,6 @@
-export const ISOTIPO_SRC = "/logo_dpap_isotipo.png";
-export const IMAGOTIPO_SRC = "/logo_dpap_imagotipo.png";
+export const LOGO_CACHE_BUST = "20261228";
+export const ISOTIPO_SRC = `/logo_dpap_isotipo.png?v=${LOGO_CACHE_BUST}`;
+export const IMAGOTIPO_SRC = `/logo_dpap_imagotipo.png?v=${LOGO_CACHE_BUST}`;
 
 export const mexicoStates = [
   "Aguascalientes", "Baja California", "Baja California Sur", "Campeche", "Chiapas", "Chihuahua",

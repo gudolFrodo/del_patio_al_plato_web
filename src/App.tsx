@@ -119,33 +119,35 @@ function HomePage() {
         <div className="hero-art">
           <div className="art-arch">
             <span className="arch-line" /><span className="art-sun" />
-            <div className="hero-logo-panel"><Imagotipo className="hero-logo" eager /><span className="logo-caption"><span className="cap-full">HUERTOS URBANOS &amp; MOMENTOS VERDES</span><span className="cap-tight">HUERTOS URBANOS</span></span></div>
+            <div className="hero-logo-panel"><Imagotipo className="hero-logo" eager /><span className="logo-caption"><span className="cap-full">HUERTOS URBANOS <span className="logo-amp">&amp;</span> MOMENTOS VERDES</span><span className="cap-tight">HUERTOS URBANOS</span></span></div>
           </div>
         </div>
       </section>
 
-      <div className="manifesto-strip"><span>Menos distancia entre un huerto y tu plato.</span><span className="strip-dot">✦</span><span>La vida se cultiva.</span><span className="strip-dot">✦</span><span>Más vida en lo cotidiano.</span></div>
+      <div className="acceso-landing" id="acceso-fundador">
+        <div className="manifesto-strip"><span>Menos distancia entre un huerto y tu plato.</span><span className="strip-dot">✦</span><span>La vida se cultiva.</span><span className="strip-dot">✦</span><span>Más vida en lo cotidiano.</span></div>
 
-      <section id="acceso-fundador" className="waitlist-section">
-        <div className="wrap">
-          <div className="waitlist-intro reveal">
-            <p className="eyebrow">Del Patieros</p>
-          </div>
-          <div className="waitlist-grid">
-            <div className="waitlist-copy reveal">
-              <p className="eyebrow">Crezcamos juntos</p>
-              <p>Estamos echando raíces con el curso y <strong>Soluciones DPaP</strong>. Súmate a nuestra comunidad de <strong>Del Patieros</strong> y te avisamos en cuanto todo esté listo para ti.</p>
-              <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
+        <section className="waitlist-section">
+          <div className="wrap">
+            <div className="waitlist-intro reveal">
+              <p className="eyebrow">Del Patieros</p>
             </div>
-            <div className="form-panel reveal">
-              <WaitlistForm
-                heading="Acompáñanos desde el inicio"
-                subtitle="Te escribimos solo cuando abramos puertas y cuando llegue Soluciones DPaP."
-              />
+            <div className="waitlist-grid">
+              <div className="waitlist-copy reveal">
+                <p className="eyebrow">Crezcamos juntos</p>
+                <p>Estamos echando raíces con el curso y <strong>Soluciones DPaP</strong>. Súmate a nuestra comunidad de <strong>Del Patieros</strong> y te avisamos en cuanto todo esté listo para ti.</p>
+                <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
+              </div>
+              <div className="form-panel reveal">
+                <WaitlistForm
+                  heading="Acompáñanos desde el inicio"
+                  subtitle="Te escribimos solo cuando abramos puertas y cuando llegue Soluciones DPaP."
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className="ebook-section wrap" id="ebook">
         <div className="ebook-panel reveal">
