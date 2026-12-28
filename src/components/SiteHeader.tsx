@@ -277,10 +277,10 @@ export function SiteHeader({
         <div className="header-tools">
           <DelPatierosBadge href={href} />
           {actions}
-          <HeaderPrefs />
           <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav-principal" onClick={onToggleMenu}>
             {menuOpen ? t("Cerrar", "Close") : t("Menú", "Menu")}
           </button>
+          <HeaderPrefs />
         </div>
       </div>
     </header>
