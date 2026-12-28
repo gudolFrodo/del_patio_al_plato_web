@@ -207,7 +207,7 @@ export default function App() {
     setSubmitted(true);
   }
 
-  const courseHref = COURSE_URL.trim() || "/mi-primer-huerto";
+  const courseHref = COURSE_URL.trim() || "/mi_primer_huerto";
 
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
@@ -306,7 +306,7 @@ export default function App() {
               <li><i aria-hidden="true" /> Primero la opción casera: frasco, charola o maceta</li>
               <li><i aria-hidden="true" /> Tiempos reales de cada cultivo</li>
             </ul>
-            <a className="button ebook-button" href="/tu-primer-brote">Conocer la guía <ArrowRight size={18} /></a>
+            <a className="button ebook-button" href="/tu_primer_brote">Conocer la guía <ArrowRight size={18} /></a>
           </div>
           <div className="ebook-cover" aria-hidden="true">
             <span className="ebook-cover-kicker">Ebook</span>
