@@ -18,7 +18,7 @@ export type KitOffer = StoreItem & {
   space: string;
   ideal: string;
   items: string[];
-  photo?: { name: string; alt: string; width: number; height: number };
+  photo?: { name: string; alt: string; width: number; height: number; objectPosition?: string };
 };
 
 export const STORE_KITS: KitOffer[] = [
@@ -41,6 +41,13 @@ export const STORE_KITS: KitOffer[] = [
       "Regadera de precisión",
       "Guía rápida",
     ],
+    photo: {
+      name: "foto_real_cajon_madera_detalle",
+      alt: "Detalle de cajón de cultivo de madera con albahaca, lechuga y frascos",
+      width: 541,
+      height: 531,
+      objectPosition: "50% 42%",
+    },
   },
   {
     id: "kit_nivel_2",
@@ -62,10 +69,11 @@ export const STORE_KITS: KitOffer[] = [
       "Guía rápida",
     ],
     photo: {
-      name: "foto_real_cajon_madera_detalle",
-      alt: "Detalle de cajón de cultivo de madera con albahaca, lechuga y frascos",
-      width: 541,
-      height: 531,
+      name: "foto_real_cajones_madera",
+      alt: "Tres cajones de cultivo de madera con repisa integrada en un patio",
+      width: 566,
+      height: 507,
+      objectPosition: "50% 48%",
     },
   },
   {
@@ -88,10 +96,11 @@ export const STORE_KITS: KitOffer[] = [
       "Guía de calendario de siembra",
     ],
     photo: {
-      name: "foto_real_cajones_madera",
-      alt: "Tres cajones de cultivo de madera con repisa integrada en un patio",
-      width: 566,
-      height: 507,
+      name: "kit_3_huerto_patio_dpap",
+      alt: "Huerto productivo en patio soleado con camas de madera y macetas de barro",
+      width: 864,
+      height: 648,
+      objectPosition: "46% 62%",
     },
   },
 ];

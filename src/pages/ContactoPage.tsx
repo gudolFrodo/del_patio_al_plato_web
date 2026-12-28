@@ -4,6 +4,7 @@ import { GardenChatWidget } from "@/components/GardenChatWidget";
 import { PrivacyModal } from "@/components/PrivacyModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SocialLinks } from "@/components/SocialLinks";
 import { usePageChrome } from "@/hooks/usePageChrome";
 import { COURSE_PATH, EBOOK_PATH } from "@/lib/routes";
 import { submitContacto } from "@/lib/supabase_contacto";
@@ -136,6 +137,7 @@ export default function ContactoPage() {
             <li><i aria-hidden="true" /><span>Tu mensaje llega directo a la comunidad de patieros.</span></li>
             <li><i aria-hidden="true" /><span>Cuidamos tus datos y te compartimos novedades, recursos útiles y avisos de la comunidad. Puedes darte de baja en un solo clic.</span></li>
           </ul>
+          <SocialLinks className="contacto-social" />
         </div>
 
         <div className="form-panel contacto-form-panel">
