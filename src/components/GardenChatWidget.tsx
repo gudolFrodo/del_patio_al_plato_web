@@ -41,7 +41,14 @@ type ChatAnswer = {
 
 type ChatPos = { x: number; y: number };
 type DockEdge = "left" | "right";
-const CHAT_STORAGE_KEY = "dpap-chat-widget";
+type StoredChatState = {
+  x: number;
+  y: number;
+  hidden: boolean;
+  minimized: boolean;
+  edge: DockEdge;
+};
+const CHAT_POS_STORAGE_KEY = "dpap_chat_pos_v1";
 const DRAG_THRESHOLD = 6;
 const DOCK_DRAG_THRESHOLD = 5;
 const VIEW_PAD = 16;
@@ -363,13 +370,51 @@ function panelLayout(pos: ChatPos, size: number) {
   return { top, left, width, maxHeight, openBelow, headerBottom };
 }
 
-function clearStoredChatPosition() {
+function readStoredChatState(): StoredChatState | null {
   try {
-    localStorage.removeItem(CHAT_STORAGE_KEY);
-    sessionStorage.removeItem(CHAT_STORAGE_KEY);
+    const raw = localStorage.getItem(CHAT_POS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredChatState>;
+    if (typeof parsed.x !== "number" || typeof parsed.y !== "number") return null;
+    if (!Number.isFinite(parsed.x) || !Number.isFinite(parsed.y)) return null;
+    return {
+      x: parsed.x,
+      y: parsed.y,
+      hidden: Boolean(parsed.hidden),
+      minimized: Boolean(parsed.minimized),
+      edge: parsed.edge === "left" ? "left" : "right",
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredChatState(state: StoredChatState) {
+  try {
+    localStorage.setItem(CHAT_POS_STORAGE_KEY, JSON.stringify(state));
   } catch {
     /* private mode / blocked storage */
   }
+}
+
+function clampRestoredPos(stored: StoredChatState | null): StoredChatState {
+  if (!stored) {
+    return { ...defaultPos(), hidden: false, minimized: false, edge: "right" };
+  }
+  const edge = stored.edge === "left" || stored.edge === "right" ? stored.edge : nearestEdge(stored.x);
+  if (stored.hidden) {
+    const docked = dockPos(edge, stored.y);
+    return { x: docked.x, y: docked.y, hidden: true, minimized: true, edge };
+  }
+  const clamped = clampPos(stored.x, stored.y);
+  return { x: clamped.x, y: clamped.y, hidden: false, minimized: stored.minimized, edge };
+}
+
+function initialChatState(): StoredChatState {
+  if (typeof window === "undefined") {
+    return { x: 0, y: 0, hidden: false, minimized: false, edge: "right" };
+  }
+  return clampRestoredPos(readStoredChatState());
 }
 
 function shouldLockPageScroll() {
@@ -382,11 +427,14 @@ function isChatMessagesTarget(target: EventTarget | null) {
 
 export function GardenChatWidget() {
   const [open, setOpen] = useState(false);
-  const [minimized, setMinimized] = useState(false);
+  const [minimized, setMinimized] = useState(() => initialChatState().minimized);
   const [input, setInput] = useState("");
-  const [hidden, setHidden] = useState(false);
-  const [edge, setEdge] = useState<DockEdge>("right");
-  const [pos, setPos] = useState<ChatPos>(() => (typeof window === "undefined" ? { x: 0, y: 0 } : defaultPos()));
+  const [hidden, setHidden] = useState(() => initialChatState().hidden);
+  const [edge, setEdge] = useState<DockEdge>(() => initialChatState().edge);
+  const [pos, setPos] = useState<ChatPos>(() => {
+    const initial = initialChatState();
+    return { x: initial.x, y: initial.y };
+  });
   const [ready, setReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [spinning, setSpinning] = useState(false);
@@ -459,10 +507,11 @@ export function GardenChatWidget() {
   };
 
   useEffect(() => {
-    clearStoredChatPosition();
-    setPos(defaultPos());
-    setHidden(false);
-    setEdge("right");
+    const restored = clampRestoredPos(readStoredChatState());
+    setPos({ x: restored.x, y: restored.y });
+    setHidden(restored.hidden);
+    setEdge(restored.edge);
+    setMinimized(restored.minimized);
     setReady(true);
     return () => {
       stopMotion();
@@ -470,6 +519,11 @@ export function GardenChatWidget() {
       if (tapTimerRef.current != null) window.clearTimeout(tapTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    writeStoredChatState({ x: pos.x, y: pos.y, hidden, minimized, edge });
+  }, [ready, pos, hidden, minimized, edge]);
 
   useEffect(() => {
     if (!open || hidden || !shouldLockPageScroll()) return;
@@ -524,7 +578,7 @@ export function GardenChatWidget() {
   useEffect(() => {
     const onResize = () => {
       stopMotion();
-      setPos((prev) => (hiddenRef.current ? dockPos(edgeRef.current, prev.y) : snapPos(prev.x, prev.y)));
+      setPos((prev) => (hiddenRef.current ? dockPos(edgeRef.current, prev.y) : clampPos(prev.x, prev.y)));
     };
     const onViewport = () => setLayoutTick((n) => n + 1);
     window.addEventListener("resize", onResize);
