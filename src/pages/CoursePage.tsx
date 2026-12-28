@@ -59,7 +59,7 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas a tu propio ritmo.</> },
   { q: "¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>microgreens de rábano, 8–12 días</strong> · <strong>cilantro, 21–28 días</strong>. Los germinados en frasco suelen verse en 5–7 días.</>, safety: true },
   { q: "¿Cuándo puedo empezar?", a: <>Tienes <strong>acceso inmediato a todo el curso</strong>, para volver a cada módulo cuando lo necesites.</> },
-  { q: "¿Qué pasa si no es para mí?", a: <>Tienes <strong>garantía de 30 días</strong>. Si el curso no es para ti, te devolvemos tu pago.</> },
+  { q: "¿Qué pasa si no es para mí?", a: <>Tienes <strong>garantía de satisfacción de 30 días naturales</strong>. Aplica cuando completes el <strong>100% del curso</strong> y solicites el reembolso en <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>. Los detalles están en los <a href="/terminos_de_uso"><strong>Términos de uso</strong></a>.</> },
 ];
 
 function CourseVideoCard() {

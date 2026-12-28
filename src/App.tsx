@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus } from "lucide-react";
 import { COURSE_URL } from "@/lib/course-link";
-import { BESTIA_PATH, CONTACTO_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isContactoPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
+import { BESTIA_PATH, CONTACTO_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isContactoPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath, isTerminosPath } from "@/lib/routes";
 import { STORE_KITS, kitHref } from "@/lib/store";
 import { EbookCover } from "@/components/EbookCover";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
@@ -18,6 +18,7 @@ import CoursePage from "@/pages/CoursePage";
 import EbookPage from "@/pages/EbookPage";
 import LaBestiaPage from "@/pages/LaBestiaPage";
 import StorePage from "@/pages/StorePage";
+import TerminosPage from "@/pages/TerminosPage";
 
 const pillars = [
   { icon: Sprout, title: "Autosuficiencia alimenticia", text: <>Cultiva <strong>una parte de lo que comes</strong> y gana autonomía.</> },
@@ -179,7 +180,7 @@ function HomePage() {
             </ul>
             <a className="button ebook-button" href={EBOOK_PATH}>Conocer la guía <ArrowRight size={18} /></a>
           </div>
-          <EbookCover />
+          <EbookCover href={EBOOK_PATH} />
         </div>
       </section>
 
@@ -286,6 +287,7 @@ export default function App() {
     if (isStorePath(path)) return <StorePage />;
     if (isBestiaPath(path)) return <LaBestiaPage />;
     if (isContactoPath(path)) return <ContactoPage />;
+    if (isTerminosPath(path)) return <TerminosPage />;
     if (isLegacyEbookPath(path)) {
       window.location.replace(`${EBOOK_PATH}${window.location.search}${window.location.hash}`);
       return null;

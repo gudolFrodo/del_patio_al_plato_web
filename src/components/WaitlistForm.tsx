@@ -1,16 +1,19 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { mexicoStates } from "@/lib/brand";
+import { TERMINOS_PATH } from "@/lib/routes";
 import { submitWaitlist } from "@/lib/supabase_waitlist";
 
 export function WaitlistForm({
   heading = "DelPatieros",
   subtitle = "Únete a los DelPatieros. Te avisamos en cuanto esté listo para ti.",
   submitLabel = "Únete a los DelPatieros",
+  termsOffer,
 }: {
   heading?: string;
   subtitle?: string;
   submitLabel?: string;
+  termsOffer?: "course" | "guide";
 }) {
   const [ready, setReady] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -18,6 +21,9 @@ export function WaitlistForm({
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string }>({});
   const [name, setName] = useState("");
   const [sending, setSending] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const termsRequired = termsOffer === "course" || termsOffer === "guide";
+  const termsBlocked = termsRequired && !termsAccepted;
 
   useEffect(() => { setReady(true); }, []);
 
@@ -45,6 +51,10 @@ export function WaitlistForm({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending) return;
+    if (termsBlocked) {
+      setError("Marca la casilla para aceptar los Términos de uso y continuar.");
+      return;
+    }
     const form = event.currentTarget;
     const data = new FormData(form);
     const cleanName = String(data.get("name") ?? "").trim();
@@ -108,8 +118,32 @@ export function WaitlistForm({
           {mexicoStates.map(state => <option key={state} value={state}>{state}</option>)}
         </select>
       </div>
+      {termsRequired && (
+        <div className="terms-accept">
+          <label htmlFor="acepto-terminos">
+            <input
+              id="acepto-terminos"
+              name="acepto_terminos"
+              type="checkbox"
+              checked={termsAccepted}
+              onChange={(event) => {
+                setTermsAccepted(event.currentTarget.checked);
+                if (event.currentTarget.checked && error.startsWith("Marca la casilla")) setError("");
+              }}
+            />
+            <span>
+              {termsOffer === "course" ? (
+                <>He leído y acepto los <a href={TERMINOS_PATH} onClick={(event) => event.stopPropagation()}>Términos de uso</a>, incluida la política de garantía de 30 días (aplicable al completar el 100% del curso).</>
+              ) : (
+                <>He leído y acepto los <a href={TERMINOS_PATH} onClick={(event) => event.stopPropagation()}>Términos de uso</a> y entiendo que al ser una guía digital de descarga inmediata no aplica reembolso.</>
+              )}
+            </span>
+          </label>
+          {termsBlocked && <p className="terms-accept-note" role="status">Marca la casilla para aceptar los Términos de uso y continuar.</p>}
+        </div>
+      )}
       {error && <p className="form-error" role="alert">{error}</p>}
-      <button className={`button forest-button form-submit${sending ? " is-loading" : ""}`} type="submit" disabled={!ready || sending}>
+      <button className={`button forest-button form-submit${sending ? " is-loading" : ""}`} type="submit" disabled={!ready || sending || termsBlocked}>
         {sending && <span className="spinner" aria-hidden="true" />}
         {!ready ? "Preparando formulario…" : sending ? "Guardando tu lugar…" : submitLabel} {!sending && <ArrowRight size={18} />}
       </button>

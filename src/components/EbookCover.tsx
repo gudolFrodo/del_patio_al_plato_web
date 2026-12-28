@@ -9,10 +9,12 @@ export function EbookCover({
   title = "Tu Primera Cosecha",
   subtitle = "Una guía para empezar en casa",
   pilotVideo = false,
+  href,
 }: {
   title?: string;
   subtitle?: string;
   pilotVideo?: boolean;
+  href?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [open, setOpen] = useState(false);
@@ -38,25 +40,8 @@ export function EbookCover({
     playFromGesture();
   };
 
-  const cover = (
-    <div
-      className="ebook-cover"
-      role={pilotVideo ? "button" : undefined}
-      tabIndex={pilotVideo ? 0 : undefined}
-      aria-expanded={pilotVideo ? open : undefined}
-      aria-label={pilotVideo ? "Ver video de Tu Primera Cosecha" : undefined}
-      onClick={() => {
-        if (!pilotVideo || open) return;
-        openVideo();
-      }}
-      onKeyDown={(event) => {
-        if (!pilotVideo) return;
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          if (!open) openVideo();
-        }
-      }}
-    >
+  const coverInner = (
+    <>
       <div className="ebook-cover-head">
         <span className="ebook-cover-kicker">Tu huerto, tu ritmo</span>
         <BookOpen className="ebook-cover-icon" size={22} strokeWidth={1.6} />
@@ -74,7 +59,35 @@ export function EbookCover({
       <div className="ebook-cover-logo-wrap">
         <Imagotipo className="ebook-cover-logo" eager />
       </div>
+    </>
+  );
+
+  const cover = pilotVideo ? (
+    <div
+      className="ebook-cover"
+      role="button"
+      tabIndex={0}
+      aria-expanded={open}
+      aria-label="Ver video de Tu Primera Cosecha"
+      onClick={() => {
+        if (open) return;
+        openVideo();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (!open) openVideo();
+        }
+      }}
+    >
+      {coverInner}
     </div>
+  ) : href ? (
+    <a className="ebook-cover ebook-cover-link" href={href} aria-label={`Conocer ${title}`}>
+      {coverInner}
+    </a>
+  ) : (
+    <div className="ebook-cover">{coverInner}</div>
   );
 
   if (!pilotVideo) return cover;
