@@ -25,6 +25,10 @@ export function isGuideCheckoutPath(pathname: string) {
   return normalizePath(pathname) === CHECKOUT_GUIDE_PATH;
 }
 
+export function isCheckoutPath(pathname: string) {
+  return isCourseCheckoutPath(pathname) || isGuideCheckoutPath(pathname);
+}
+
 export function homeHref(hash = "") {
   return hash ? `/${hash.startsWith("#") ? hash : `#${hash}`}` : "/";
 }

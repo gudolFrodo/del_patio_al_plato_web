@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Check } from "lucide-react";
-import { GardenChatWidget } from "@/components/GardenChatWidget";
 import { PrivacyModal } from "@/components/PrivacyModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -110,6 +109,5 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
 
     <SiteFooter links={nav.filter(link => !link.cta)} topHref="#contenido" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
-    <GardenChatWidget />
   </>;
 }

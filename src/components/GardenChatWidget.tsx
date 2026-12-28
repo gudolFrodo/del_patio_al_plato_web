@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowRight, Send, X } from "lucide-react";
+import { isCheckoutPath } from "@/lib/routes";
 
 type ChatMsg = {
   id: number;
@@ -189,11 +190,11 @@ export function GardenChatWidget() {
   edgeRef.current = edge;
 
   useEffect(() => {
-    const stored = readStored();
-    const next = stored ? clampPos(stored.x, stored.y) : defaultPos();
-    setPos(next);
-    setHidden(Boolean(stored?.hidden));
-    setEdge(stored?.edge ?? "right");
+    // Always pin to the bottom-right corner. Ignore any saved drag coordinates
+    // so a position stored on another viewport cannot land on the header or a card.
+    setPos(defaultPos());
+    setHidden(false);
+    setEdge("right");
     setReady(true);
   }, []);
 
@@ -298,19 +299,16 @@ export function GardenChatWidget() {
   };
 
   if (!ready) return null;
+  if (typeof window !== "undefined" && isCheckoutPath(window.location.pathname)) return null;
 
   const size = typeof window === "undefined" ? 62 : launcherSize();
-  const docked = hidden ? dockPos(edge, pos.y, size) : pos;
-  const panelBelow = docked.y < window.innerHeight / 2;
-  const panelLeft = docked.x < window.innerWidth / 2;
 
   return (
     <div
-      className={`dpap-chat-root${dragging ? " is-dragging" : ""}${hidden ? ` is-docked is-${edge}` : ""}${panelBelow ? " panel-below" : ""}${panelLeft ? " panel-left" : " panel-right"}`}
-      style={{ left: docked.x, top: docked.y }}
+      className="dpap-chat-root panel-right"
       aria-live="polite"
     >
-      {open && !hidden && (
+      {open && (
         <section className="dpap-chat-panel" role="dialog" aria-label="Asistente Del Patio al Plato">
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
@@ -379,26 +377,14 @@ export function GardenChatWidget() {
       <div className="dpap-chat-launcher-wrap" style={{ width: size, height: size }}>
         <button
           type="button"
-          className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}${hidden ? " is-docked" : ""}`}
-          onPointerDown={hidden ? undefined : onLauncherPointerDown}
-          onPointerMove={hidden ? undefined : onLauncherPointerMove}
-          onPointerUp={hidden ? undefined : endDrag}
-          onPointerCancel={hidden ? undefined : endDrag}
-          onClick={hidden ? restoreWidget : onLauncherClick}
+          className={`dpap-chat-launcher${open ? " is-open" : ""}`}
+          onClick={() => setOpen(v => !v)}
           aria-expanded={open}
-          aria-label={hidden ? "Mostrar asistente Del Patio al Plato" : open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
+          aria-label={open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
         >
           <span className="dpap-launcher-ring" aria-hidden="true" />
           <img src="/logo_dpap_isotipo.png" alt="Asistente Del Patio al Plato" width={36} height={36} />
         </button>
-        {!hidden && <button
-          type="button"
-          className="dpap-chat-hide"
-          onClick={hideWidget}
-          aria-label="Esconder asistente"
-        >
-          <X size={12} strokeWidth={2.6} />
-        </button>}
       </div>
     </div>
   );
