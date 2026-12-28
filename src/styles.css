@@ -118,8 +118,8 @@ h1.hero-title.hero-brand-line { flex-direction: row; margin: 0 0 14px; line-heig
 .arch-line { position: absolute; inset: 16px; border: 1px solid rgba(228,221,207,.95); border-radius: 999px 999px 26px 26px; }
 .art-sun { position: absolute; top: 12%; right: 14%; width: 40px; height: 40px; border-radius: 50%; background: #E9BE55; opacity: .72; }
 .hero-logo-panel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 76%; padding: 0 12px; }
-.hero-logo { width: 100%; height: auto; object-fit: contain; aspect-ratio: 1600 / 1210; }
-.logo-caption { font-size: 11px; letter-spacing: 2px; line-height: 1.35; text-align: center; font-weight: 800; color: var(--forest-2); }
+.hero-logo { width: 100%; height: auto; object-fit: contain; object-position: center; aspect-ratio: 1600 / 1210; }
+.logo-caption { width: 100%; font-size: 11px; letter-spacing: 2px; line-height: 1.35; text-align: center; font-weight: 800; color: var(--forest-2); }
 .logo-caption .cap-full, .logo-caption .cap-tight { display: inline; }
 .logo-caption .cap-tight { display: none; }
 .desc-tight, .cap-tight { display: none; }
@@ -349,19 +349,26 @@ legend span { font-weight: 600; color: #3E4C45; }
 /* Footer */
 .site-footer { background: #FAF7F0; color: #3E4C45; padding-block: 34px 22px; border-top: 1px solid #E4DDCF; }
 .footer-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.footer-logo-plate { background: #FFFFFF; border: 1px solid #E4DDCF; border-radius: 16px; padding: 10px 12px; display: inline-flex; align-items: center; justify-content: center; }
-img.footer-logo { display: block; width: auto; height: 112px; max-width: none; aspect-ratio: 1600 / 1210; object-fit: contain; }
+.footer-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; width: max-content; max-width: 100%; }
+.footer-logo-plate { width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4DDCF; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; justify-content: center; }
+img.footer-logo { display: block; width: auto; height: 112px; max-width: none; aspect-ratio: 1600 / 1210; object-fit: contain; object-position: center; }
 .dpap-chat-brand .brand-name { color: #D1D5DB; }
 .footer-brand p { font-size: 15px; color: #3E4C45; }
-.footer-descriptor { margin: 0; white-space: nowrap; font-weight: 700; }
+.footer-descriptor { margin: 0; width: 100%; white-space: nowrap; font-weight: 700; text-align: center; }
 .footer-amp { color: #C85A32; font-weight: 700; }
 .footer-momentos { color: #1B4332; font-weight: 600; }
 .footer-brand p.footer-claim { margin-top: 14px; font-family: var(--sans); font-weight: 300; font-size: 13px; letter-spacing: .2px; color: #1F2933; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14.5px; font-weight: 700; color: #1B4332; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 22px; font-size: 14.5px; font-weight: 700; color: #1B4332; }
 .footer-links a:hover, .footer-bottom a:hover { color: #C85A32; text-decoration: underline; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #E4DDCF; margin-top: 24px; padding-top: 16px; font-size: 13px; color: #3E4C45; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; border-top: 1px solid #E4DDCF; margin-top: 24px; padding-top: 16px; font-size: 13px; color: #3E4C45; }
+.footer-copy { min-width: 0; }
+.footer-bottom-links { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 22px; margin-left: auto; }
 .footer-bottom a { text-decoration: underline; text-underline-offset: 3px; }
+.social-links { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.social-link { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #1B4332; background: #fff; color: #1B4332; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+.social-link:hover { background: #2D6A4F; border-color: #2D6A4F; color: #fff; text-decoration: none; }
+.social-link:focus-visible { outline: 3px solid #1B4332; outline-offset: 2px; }
+.social-link svg { display: block; }
 
 /* Modal privacidad */
 .modal-backdrop { position: fixed; inset: 0; background: rgba(15,30,22,.55); z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -431,9 +438,10 @@ img.footer-logo { display: block; width: auto; height: 112px; max-width: none; a
   .logo-caption .cap-tight { display: inline; }
   .site-footer { padding-block: 30px 88px; }
   .footer-top { gap: 20px; }
-  .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; width: 100%; }
+  .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; width: 100%; justify-content: stretch; }
   .footer-links a { padding: 8px 0; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .footer-bottom-links { width: 100%; margin-left: 0; justify-content: flex-start; gap: 12px 18px; }
   .footer-bottom .to-top { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid #E4DDCF; border-radius: 999px; text-decoration: none; color: #1F2933; font-weight: 700; background: #fff; }
   .manifesto-strip { flex-direction: column; gap: 4px; }
   .strip-dot { display: none; }
@@ -464,6 +472,7 @@ img.footer-logo { display: block; width: auto; height: 112px; max-width: none; a
   .method-seed { font-size: clamp(22px, 6.2vw, 28px); }
   .form-panel { padding: 26px 20px; }
   .footer-top { flex-direction: column; align-items: flex-start; }
+  .footer-brand { align-items: center; }
   img.footer-logo { height: 96px; }
   .footer-descriptor { white-space: nowrap; font-size: 14px; }
   .store-closing { text-align: left; }
@@ -725,8 +734,8 @@ body.is-checkout .forest-button:hover { background: #1B4332; }
 .store-kit-buy { display: grid; gap: 6px; justify-items: start; }
 .store-price { font-family: var(--serif); font-size: 32px; font-weight: 700; color: #1B4332; }
 .store-price-note { font-size: 13px; font-weight: 700; color: var(--forest-2); margin-bottom: 8px; }
-.store-kit-art { border-radius: 20px; overflow: hidden; background: var(--cream); border: 1px solid var(--line); min-height: 240px; }
-.store-kit-art picture, .store-kit-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.store-kit-art { position: relative; border-radius: 20px; overflow: hidden; background: var(--cream); border: 1px solid var(--line); min-height: 280px; aspect-ratio: 4 / 5; }
+.store-kit-art picture, .store-kit-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .store-kit-mark { height: 100%; min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--forest); background: linear-gradient(180deg, #FAF7F0 0%, #EEF3EC 100%); }
 .store-kit-mark span { font-family: var(--serif); font-size: 22px; }
 .store-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
@@ -764,11 +773,13 @@ body.is-checkout .forest-button:hover { background: #1B4332; }
 
 @media (max-width: 1040px) {
   .store-kit, .store-product-grid { grid-template-columns: 1fr; }
+  .store-kit-art { aspect-ratio: 4 / 3; min-height: 0; }
 }
 @media (max-width: 760px) {
   .cart-pill span:not(.cart-pill-count) { display: none; }
   .store-hero { padding-block: 32px 24px; }
   .store-kit { padding: 20px; }
+  .store-kit-art { aspect-ratio: 5 / 4; }
   .store-product-grid { grid-template-columns: 1fr; }
   .cart-drawer { width: 100%; }
 }
@@ -859,6 +870,7 @@ body.is-contacto { background: #FFFFFF; }
 .contacto-points { display: grid; gap: 12px; margin-top: 28px; color: var(--body); }
 .contacto-points li { display: flex; align-items: flex-start; gap: 12px; }
 .contacto-points i { width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: #428036; flex: none; }
+.contacto-social { justify-content: flex-start; margin-top: 28px; }
 .contacto-form-panel { background: #FFFFFF; }
 .contacto-form-panel h3 { font-family: var(--serif); color: #1B4332; }
 .contacto-field { display: grid; gap: 8px; margin-top: 18px; }

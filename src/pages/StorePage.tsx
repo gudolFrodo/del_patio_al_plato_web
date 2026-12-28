@@ -27,11 +27,11 @@ const STORE_FOOTER = [
 
 const KIT_ICONS = [Sprout, ShoppingBag, Droplets];
 
-function Photo({ name, alt, width, height }: { name: string; alt: string; width: number; height: number }) {
+function Photo({ name, alt, width, height, objectPosition }: { name: string; alt: string; width: number; height: number; objectPosition?: string }) {
   return (
     <picture>
       <source srcSet={`/fotos/${name}.webp`} type="image/webp" />
-      <img src={`/fotos/${name}.jpg`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      <img src={`/fotos/${name}.jpg`} alt={alt} width={width} height={height} loading="eager" decoding="async" style={objectPosition ? { objectPosition } : undefined} />
     </picture>
   );
 }
@@ -128,7 +128,7 @@ function StorePageInner() {
                 </div>
                 <div className="store-kit-art">
                   {kit.photo ? (
-                    <Photo name={kit.photo.name} alt={kit.photo.alt} width={kit.photo.width} height={kit.photo.height} />
+                    <Photo name={kit.photo.name} alt={kit.photo.alt} width={kit.photo.width} height={kit.photo.height} objectPosition={kit.photo.objectPosition} />
                   ) : (
                     <div className="store-kit-mark" aria-hidden="true">
                       <Icon size={42} strokeWidth={1.4} />
