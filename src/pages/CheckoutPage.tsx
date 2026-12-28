@@ -64,7 +64,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
         <h1>{isCourse ? "Mi primer huerto en casa" : "Tu Primera Cosecha"}</h1>
         <p className="checkout-lead">
           {isCourse
-            ? <>Completa tus datos para unirte a los <strong>Primeros Patieros</strong> del curso.</>
+            ? <>Completa tus datos para unirte a los <strong>Del Patieros</strong> del curso.</>
             : <>Completa tus datos para pedir la <strong>guía digital</strong>.</>}
         </p>
       </section>
@@ -100,9 +100,9 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
           <p className="eyebrow"><span /> Tus datos</p>
           <div className="form-panel checkout-form-panel">
             <WaitlistForm
-              heading={isCourse ? "Únete a los Primeros Patieros" : "Pide tu guía"}
+              heading={isCourse ? "Únete a los Del Patieros" : "Pide tu guía"}
               subtitle="Déjanos tu nombre y tu correo. Te avisamos con el siguiente paso."
-              submitLabel={isCourse ? "Quiero unirme a los Primeros Patieros" : "Quiero mi guía"}
+              submitLabel={isCourse ? "Quiero unirme a los Del Patieros" : "Quiero mi guía"}
             />
           </div>
         </article>

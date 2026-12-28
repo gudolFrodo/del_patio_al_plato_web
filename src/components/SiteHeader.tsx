@@ -1,7 +1,127 @@
-import type { ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Info } from "lucide-react";
 import { Isotipo } from "@/components/BrandMarks";
+import {
+  isCoursePath,
+  normalizePath,
+} from "@/lib/routes";
 
 export type NavLink = { href: string; label: string; cta?: boolean };
+
+const DEL_PATIEROS_LABEL = "Del Patieros";
+
+function isDelPatierosLink(link: NavLink) {
+  return link.label === DEL_PATIEROS_LABEL;
+}
+
+function defaultDelPatierosHref() {
+  if (typeof window === "undefined") return "/#acceso-fundador";
+  const path = normalizePath(window.location.pathname);
+  if (path === "/" || isCoursePath(path)) return "#acceso-fundador";
+  return "/#acceso-fundador";
+}
+
+function canHoverOpen() {
+  return typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+function DelPatierosBadge({ href }: { href: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number>(0);
+  const popoverId = useId();
+  const [open, setOpen] = useState(false);
+
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = 0;
+    }
+  };
+
+  const openNow = () => {
+    clearCloseTimer();
+    setOpen(true);
+  };
+
+  const closeSoon = () => {
+    clearCloseTimer();
+    closeTimer.current = window.setTimeout(() => setOpen(false), 120);
+  };
+
+  const closeNow = () => {
+    clearCloseTimer();
+    setOpen(false);
+  };
+
+  useEffect(() => () => clearCloseTimer(), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeNow();
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) closeNow();
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={wrapRef}
+      className={`del-patieros-wrap${open ? " is-open" : ""}`}
+      onMouseEnter={() => { if (canHoverOpen()) openNow(); }}
+      onMouseLeave={() => { if (canHoverOpen()) closeSoon(); }}
+    >
+      <div className="del-patieros-pill">
+        <a
+          className="nav-cta del-patieros-link"
+          href={href}
+          aria-describedby={open ? popoverId : undefined}
+          onFocus={() => openNow()}
+          onBlur={(event) => {
+            if (!wrapRef.current?.contains(event.relatedTarget as Node)) closeSoon();
+          }}
+        >
+          {DEL_PATIEROS_LABEL}
+        </a>
+        <button
+          type="button"
+          className="del-patieros-info"
+          aria-expanded={open}
+          aria-controls={popoverId}
+          aria-label="Quiénes son los Del Patieros"
+          onFocus={(event) => {
+            if (event.currentTarget.matches(":focus-visible")) openNow();
+          }}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            setOpen((value) => !value);
+          }}
+        >
+          <Info size={14} strokeWidth={2.4} aria-hidden="true" />
+        </button>
+      </div>
+      <div
+        id={popoverId}
+        className="del-patieros-pop"
+        role="dialog"
+        aria-labelledby={`${popoverId}-title`}
+        aria-hidden={!open}
+      >
+        <p className="del-patieros-pop-kicker" id={`${popoverId}-title`}>¿Quiénes son los Del Patieros?</p>
+        <p className="del-patieros-pop-body">Estamos abriendo nuestra generación de lanzamiento para los primeros huertistas de Del Patio al Plato, los primeros Del Patieros.</p>
+        <a className="del-patieros-pop-cta" href={href} tabIndex={open ? 0 : -1}>Apartar mi lugar →</a>
+      </div>
+    </div>
+  );
+}
 
 export function SiteHeader({
   compact,
@@ -12,6 +132,7 @@ export function SiteHeader({
   brandHref,
   links,
   actions,
+  delPatierosHref,
 }: {
   compact: boolean;
   introVisible: boolean;
@@ -21,7 +142,12 @@ export function SiteHeader({
   brandHref: string;
   links: NavLink[];
   actions?: ReactNode;
+  delPatierosHref?: string;
 }) {
+  const cohortLink = links.find(isDelPatierosLink);
+  const navLinks = links.filter((link) => !isDelPatierosLink(link));
+  const href = delPatierosHref ?? cohortLink?.href ?? defaultDelPatierosHref();
+
   return (
     <header className={`site-header${compact ? " is-compact" : ""}`}>
       <div className="wrap header-inner">
@@ -30,11 +156,12 @@ export function SiteHeader({
           <span className="header-brand-clip"><span className="brand-name header-brand-name">Del Patio al Plato</span></span>
         </a>
         <nav id="nav-principal" aria-label="Navegación principal" className={menuOpen ? "is-open" : ""} onClick={onCloseMenu}>
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <a key={link.href + link.label} href={link.href} className={link.cta ? "nav-cta" : undefined}>{link.label}</a>
           ))}
         </nav>
         <div className="header-tools">
+          <DelPatierosBadge href={href} />
           {actions}
           <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav-principal" onClick={onToggleMenu}>
             {menuOpen ? "Cerrar" : "Menú"}
