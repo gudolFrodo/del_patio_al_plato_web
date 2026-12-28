@@ -321,33 +321,13 @@ export default function App() {
               <p className="eyebrow">Nuestra historia</p>
               <h2>Cultiva tu propia<br /><em>comida en casa.</em></h2>
               <div className="story-intro">
-                <p><b>Del Patio al Plato · Huertos Urbanos &amp; Momentos Verdes</b> nació de algo cotidiano: muchas personas quieren cultivar en casa, pero se frenan creyendo que hace falta un jardín grande o equipo caro.</p>
-                <p>Desde talleres presenciales y huertos reales en México, armamos un método sencillo y gradual: <b>observar tu luz, empezar con lo que ya tienes</b> y cuidar el agua y el suelo vivo.</p>
-                <p>No necesitas producirlo todo ni hacerlo perfecto; basta con <b>sembrar algo tuyo</b> y llevarlo, a tu ritmo, del patio al plato.</p>
+                <p className="story-lead"><b>Todo empezó con una maceta, un poco de tierra y la sorpresa de cortar algo que tú mismo viste crecer.</b></p>
+                <p>En <b>Del Patio al Plato</b> descubrimos que no hace falta un rancho ni un jardín enorme para cambiar cómo vives tu comida. Basta un rincón con luz, una semilla y unos minutos al día para bajar el ritmo, meter las manos a la tierra y volver a sentir orgullo de lo que llega a tu mesa.</p>
+                <p>Pasamos por lo mismo que casi todos al empezar: consejos hechos para otros climas, plantas que se secan sin explicación y la idea de que cultivar en casa es solo para expertos. Por eso reunimos años de prueba, error y cosechas reales para volverlo algo claro, alcanzable y disfrutable desde el primer brote.</p>
+                <p>No se trata de producirlo todo ni de hacerlo perfecto. Se trata de <b>sembrar algo tuyo</b>, saborear la diferencia de lo recién cortado y llevar, a tu ritmo, un pedacito de vida del patio al plato.</p>
               </div>
             </div>
             <Photo className="story-photo" name="foto_real_chiles_colores" alt="Chiles de colores rojo, amarillo y verde creciendo en un cajón de cultivo" width={438} height={554} />
-          </div>
-          <div className="founders reveal">
-            <p className="eyebrow">Quiénes estamos detrás</p>
-            <div className="founders-grid">
-              <article className="founder-card">
-                <img src="/fotos/fundador_rodolfo_dco.jpg" alt="Retrato de Rodolfo Díaz Covarrubias Olivares" width={96} height={96} />
-                <div>
-                  <h3>Rodolfo Díaz Covarrubias Olivares</h3>
-                  <p className="founder-role">Socio Fundador y Co-instructor</p>
-                  <p>Impulsor y director general de Del Patio al Plato. Diseña la visión educativa y acompaña a quienes inician para que cultivar en casa sea claro y disfrutable.</p>
-                </div>
-              </article>
-              <article className="founder-card">
-                <img src="/fotos/fundadora_ximena_evm.jpg" alt="Retrato de Ximena Eguiarte Van Marjweik" width={96} height={96} />
-                <div>
-                  <h3>Ximena Eguiarte Van Marjweik</h3>
-                  <p className="founder-role">Socia Fundadora y Co-instructora</p>
-                  <p>Encabeza los talleres presenciales, las instalaciones de huertos urbanos y los proveedores en CDMX y Región Centro. Lleva la experiencia real en tierra a cada lección.</p>
-                </div>
-              </article>
-            </div>
           </div>
           <p className="pillars-badge">Los 5 pilares de Del Patio al Plato</p>
           <div className="pillars">{pillars.map(({ icon: Icon, title, text }, i) => <article className="pillar reveal" style={{ transitionDelay: `${i * 70}ms` }} key={title}><div className="pillar-top"><span className="pillar-icon"><Icon size={24} strokeWidth={1.5} /></span><span className="pillar-num">0{i + 1}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div>
