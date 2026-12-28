@@ -4,9 +4,9 @@ import { mexicoStates } from "@/lib/brand";
 import { submitWaitlist } from "@/lib/supabase_waitlist";
 
 export function WaitlistForm({
-  heading = "Primeros Patieros",
-  subtitle = "Únete a los Primeros Patieros. Te avisamos en cuanto esté listo para ti.",
-  submitLabel = "Únete a los Primeros Patieros",
+  heading = "Del Patieros",
+  subtitle = "Únete a los Del Patieros. Te avisamos en cuanto esté listo para ti.",
+  submitLabel = "Únete a los Del Patieros",
 }: {
   heading?: string;
   subtitle?: string;
@@ -62,7 +62,7 @@ export function WaitlistForm({
     const outcome = await submitWaitlist({ name: cleanName, email: cleanEmail, spaceType: null, estado: estado || null });
     setSending(false);
     if (outcome === "duplicate") {
-      setError("¡Este correo ya forma parte de los Primeros Patieros en Del Patio al Plato!");
+      setError("¡Este correo ya forma parte de los Del Patieros en Del Patio al Plato!");
       return;
     }
     if (outcome === "error") {
@@ -80,7 +80,7 @@ export function WaitlistForm({
         <p className="eyebrow">Un primer paso</p>
         <h3>Gracias por acercarte, {name}.</h3>
         <p>Qué bonito encontrar a alguien con ganas de cultivar.</p>
-        <p className="demo-note">¡Listo! Ya formas parte de los <b>Primeros Patieros</b> en Del Patio al Plato. Te avisamos en cuanto esté listo para ti y cuando llegue Soluciones DPaP.</p>
+        <p className="demo-note">¡Listo! Ya formas parte de los <b>Del Patieros</b> en Del Patio al Plato. Te avisamos en cuanto esté listo para ti y cuando llegue Soluciones DPaP.</p>
       </div>
     );
   }

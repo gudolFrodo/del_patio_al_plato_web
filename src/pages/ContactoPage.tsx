@@ -43,7 +43,7 @@ export default function ContactoPage() {
   useEffect(() => { setReady(true); }, []);
 
   useEffect(() => {
-    document.title = "Contacto · Comunidad de patieros · Del Patio al Plato";
+    document.title = "Contacto · Comunidad de Del Patieros · Del Patio al Plato";
     const description = "Escríbele a la comunidad de Del Patio al Plato. Déjanos tu correo, el título y tu mensaje; te respondemos con calma.";
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.body.classList.add("is-contacto");
@@ -129,12 +129,12 @@ export default function ContactoPage() {
     <main id="contenido">
       <section className="contacto-hero wrap hero-enter" id="inicio">
         <div className="contacto-copy">
-          <p className="eyebrow">Comunidad de patieros</p>
+          <p className="eyebrow">Comunidad de Del Patieros</p>
           <h1>Escríbenos</h1>
           <p className="contacto-lead">Este es el buzón de la comunidad de <strong>Del Patio al Plato</strong>. Comparte tu duda, tu cosecha o lo que quieras contarnos. Te leemos con calma y te respondemos a tu correo.</p>
           <ul className="contacto-points">
             <li><i aria-hidden="true" /><span>Un espacio cercano para hablar de tu huerto en casa.</span></li>
-            <li><i aria-hidden="true" /><span>Tu mensaje llega directo a la comunidad de patieros.</span></li>
+            <li><i aria-hidden="true" /><span>Tu mensaje llega directo a la comunidad de Del Patieros.</span></li>
             <li><i aria-hidden="true" /><span>Cuidamos tus datos y te compartimos novedades, recursos útiles y avisos de la comunidad. Puedes darte de baja en un solo clic.</span></li>
           </ul>
           <SocialLinks className="contacto-social" />

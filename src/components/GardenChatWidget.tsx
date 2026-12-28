@@ -63,7 +63,7 @@ const DOUBLE_TAP_MS = 280;
 const SINGLE_TAP_MS = 280;
 
 const INFO_EMAIL = "info@delpatioalplato.com";
-const PATIEROS_EMAIL = "patieros@delpatioalplato.com";
+const DEL_PATIEROS_EMAIL = "delpatieros@delpatioalplato.com";
 
 const FALLBACK_CHIPS: ChatChip[] = [
   { label: "Curso «Mi primer huerto en casa»" },
@@ -75,7 +75,7 @@ const FALLBACK_CHIPS: ChatChip[] = [
 const ANSWERS = {
   brand: {
     reply:
-      "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de patieros. Si quieres sumarte desde ahora, únete a los Primeros Patieros. Te avisamos en cuanto esté listo para ti.",
+      "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de Del Patieros. Si quieres sumarte desde ahora, únete a los Del Patieros. Te avisamos en cuanto esté listo para ti.",
     cta: { label: "Escribir a la comunidad", href: CONTACTO_PATH },
   },
   course: {
@@ -105,7 +105,7 @@ const ANSWERS = {
   },
   contact: {
     reply:
-      `Con gusto te acompaño. Si tu duda es muy específica, técnica de tu planta o de soporte, escríbenos a ${INFO_EMAIL}. Para temas de la comunidad de patieros, el correo es ${PATIEROS_EMAIL}.`,
+      `Con gusto te acompaño. Si tu duda es muy específica, técnica de tu planta o de soporte, escríbenos a ${INFO_EMAIL}. Para temas de la comunidad de Del Patieros, el correo es ${DEL_PATIEROS_EMAIL}.`,
     cta: { label: "Escribir a soporte", href: `mailto:${INFO_EMAIL}` },
   },
   fallback: {
@@ -125,10 +125,10 @@ const QUICK_TOPICS: QuickTopic[] = [
 
 function matchReply(input: string): ChatAnswer {
   const q = input.toLowerCase();
-  if (/patiero|primeros patieros|comunidad|qui[eé]nes somos|qui[eé]n(es)? (son|fund)|fundador|rodolfo|ximena|qu[eé] es del patio|momentos verdes|huertos urbanos/.test(q)) {
+  if (/del patieros|patiero|comunidad|qui[eé]nes somos|qui[eé]n(es)? (son|fund)|fundador|rodolfo|ximena|qu[eé] es del patio|momentos verdes|huertos urbanos/.test(q)) {
     return ANSWERS.brand;
   }
-  if (/patiero@|comunidad de patieros/.test(q)) {
+  if (/delpatieros@|patiero@|comunidad de (del )?patieros/.test(q)) {
     return ANSWERS.brand;
   }
   if (/planta|hoja|plaga|amarill|hongo|pulg[oó]n|mancha|enferm|soporte|contacto|correo|humano|ayuda t[eé]cnica|mi planta/.test(q)) {
