@@ -49,7 +49,7 @@ const includes = [
   <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
   <><strong>Acceso inmediato a todo el curso</strong>, a tu ritmo y en tu espacio.</>,
   <><strong>Garantía de satisfacción de 30 días.</strong></>,
-  <>Orientación opcional con <strong>Del Patio al Plato Soluciones</strong>.</>,
+  <>Orientación opcional con <strong>Soluciones DPaP</strong>.</>,
 ];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [

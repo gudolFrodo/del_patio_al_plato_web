@@ -48,6 +48,10 @@ const VIEW_PAD = 16;
 const DOCK_PEEK_RATIO = 0.48;
 const SNAP_MS = 550;
 const DOCK_MS = 750;
+const EDGE_PUSH_PX = 24;
+const FLICK_VX = 0.85;
+const DOUBLE_TAP_MS = 280;
+const SINGLE_TAP_MS = 280;
 
 const INFO_EMAIL = "info@delpatioalplato.com";
 const PATIEROS_EMAIL = "patieros@delpatioalplato.com";
@@ -67,7 +71,7 @@ const ANSWERS = {
   },
   course: {
     reply:
-      "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de 30 días sin letras chiquitas.",
+      "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de 30 días sin letras chiquitas. Si más adelante quieres ahorrarte vueltas, Soluciones DPaP tendrá opciones listas.",
     cta: { label: "Ver el curso", href: COURSE_PATH },
   },
   ebook: {
@@ -204,6 +208,29 @@ function clampPos(x: number, y: number, size = launcherSize()): ChatPos {
     x: Math.min(Math.max(VIEW_PAD, x), maxX),
     y: Math.min(Math.max(VIEW_PAD, y), maxY),
   };
+}
+
+function dragClampPos(x: number, y: number, size = launcherSize()): ChatPos {
+  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - VIEW_PAD);
+  const minX = -Math.round(size * 0.55);
+  const maxX = window.innerWidth - Math.round(size * 0.45);
+  return {
+    x: Math.min(Math.max(minX, x), maxX),
+    y: Math.min(Math.max(VIEW_PAD, y), maxY),
+  };
+}
+
+function shouldDockEdge(x: number, pointerX: number, vx: number, size = launcherSize()): DockEdge | null {
+  const vw = window.innerWidth;
+  const nearRight = x + size / 2 >= vw - 88 || pointerX >= vw - 72;
+  const nearLeft = x + size / 2 <= 88 || pointerX <= 72;
+  const pastRight = pointerX >= vw - EDGE_PUSH_PX || x + size >= vw - 4;
+  const pastLeft = pointerX <= EDGE_PUSH_PX || x <= 4;
+  const flickRight = vx >= FLICK_VX && nearRight;
+  const flickLeft = vx <= -FLICK_VX && nearLeft;
+  if ((nearRight && pastRight) || flickRight) return "right";
+  if ((nearLeft && pastLeft) || flickLeft) return "left";
+  return null;
 }
 
 function dockPos(edge: DockEdge, y: number, size = launcherSize()): ChatPos {
@@ -360,6 +387,8 @@ export function GardenChatWidget() {
   const edgeRef = useRef(edge);
   const motionRef = useRef<number | null>(null);
   const spinTimerRef = useRef<number | null>(null);
+  const tapTimerRef = useRef<number | null>(null);
+  const lastTapRef = useRef(0);
   posRef.current = pos;
   hiddenRef.current = hidden;
   edgeRef.current = edge;
@@ -417,6 +446,7 @@ export function GardenChatWidget() {
     return () => {
       stopMotion();
       if (spinTimerRef.current != null) window.clearTimeout(spinTimerRef.current);
+      if (tapTimerRef.current != null) window.clearTimeout(tapTimerRef.current);
     };
   }, []);
 
@@ -441,9 +471,9 @@ export function GardenChatWidget() {
     };
   }, []);
 
-  const hideWidget = () => {
+  const hideWidget = (forcedEdge?: DockEdge) => {
     stopMotion();
-    const nextEdge = nearestEdge(posRef.current.x);
+    const nextEdge = forcedEdge ?? nearestEdge(posRef.current.x);
     const docked = dockPos(nextEdge, posRef.current.y);
     setOpen(false);
     setHidden(true);
@@ -497,13 +527,18 @@ export function GardenChatWidget() {
     const threshold = hiddenRef.current ? DOCK_DRAG_THRESHOLD : DRAG_THRESHOLD;
     if (!drag.moved && Math.hypot(dx, dy) <= threshold) return;
     drag.moved = true;
+    if (tapTimerRef.current != null) {
+      window.clearTimeout(tapTimerRef.current);
+      tapTimerRef.current = null;
+    }
+    lastTapRef.current = 0;
     if (hiddenRef.current) {
       hiddenRef.current = false;
       setHidden(false);
     }
     setDragging(true);
     setOpen(false);
-    setPos(clampPos(drag.origX + dx, drag.origY + dy));
+    setPos(dragClampPos(drag.origX + dx, drag.origY + dy));
   };
 
   const endDrag = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -512,14 +547,51 @@ export function GardenChatWidget() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     drag.pointerId = -1;
     if (drag.moved) {
-      const next = clampPos(posRef.current.x, posRef.current.y);
-      const nextEdge = nearestEdge(next.x);
-      const snapped = snapPos(next.x, next.y);
-      setEdge(nextEdge);
-      animatePos(snapped, SNAP_MS, SNAP_EASE, clampPos);
-      persistNow(snapped, false, nextEdge);
+      const size = launcherSize();
+      const dockEdge = shouldDockEdge(posRef.current.x, e.clientX, drag.vx, size);
+      if (dockEdge) {
+        hideWidget(dockEdge);
+      } else {
+        const next = clampPos(posRef.current.x, posRef.current.y);
+        const nextEdge = nearestEdge(next.x);
+        const snapped = snapPos(next.x, next.y);
+        setHidden(false);
+        setEdge(nextEdge);
+        animatePos(snapped, SNAP_MS, SNAP_EASE, clampPos);
+        persistNow(snapped, false, nextEdge);
+      }
     }
     setDragging(false);
+  };
+
+  const clearTapTimer = () => {
+    if (tapTimerRef.current != null) {
+      window.clearTimeout(tapTimerRef.current);
+      tapTimerRef.current = null;
+    }
+  };
+
+  const handleLauncherTap = () => {
+    const now = Date.now();
+    if (now - lastTapRef.current <= DOUBLE_TAP_MS) {
+      clearTapTimer();
+      lastTapRef.current = 0;
+      if (hiddenRef.current) restoreWidget();
+      else hideWidget();
+      return;
+    }
+    lastTapRef.current = now;
+    clearTapTimer();
+    tapTimerRef.current = window.setTimeout(() => {
+      tapTimerRef.current = null;
+      lastTapRef.current = 0;
+      if (hiddenRef.current) {
+        restoreWidget();
+        return;
+      }
+      triggerSpin();
+      setOpen((v) => !v);
+    }, SINGLE_TAP_MS);
   };
 
   const triggerSpin = () => {
@@ -535,16 +607,11 @@ export function GardenChatWidget() {
   };
 
   const onLauncherClick = () => {
-    if (hiddenRef.current) {
-      restoreWidget();
-      return;
-    }
     if (dragRef.current.moved) {
       dragRef.current.moved = false;
       return;
     }
-    triggerSpin();
-    setOpen((v) => !v);
+    handleLauncherTap();
   };
 
   const pushExchange = (userText: string, answer: ChatAnswer) => {
@@ -696,10 +763,14 @@ export function GardenChatWidget() {
           type="button"
           className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}${hidden ? " is-docked" : ""}${spinning ? " is-spinning" : ""}`}
           onPointerDown={onLauncherPointerDown}
-          onPointerMove={onLauncherPointerMove}
+          onPointerMove={(e) => {
+            if (dragRef.current.pointerId === e.pointerId) e.preventDefault();
+            onLauncherPointerMove(e);
+          }}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onClick={onLauncherClick}
+          onDoubleClick={(e) => e.preventDefault()}
           aria-expanded={open}
           aria-label={hidden ? "Mostrar asistente Del Patio al Plato" : open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
         >

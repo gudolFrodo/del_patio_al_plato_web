@@ -80,7 +80,7 @@ export function WaitlistForm({
         <p className="eyebrow">Un primer paso</p>
         <h3>Gracias por acercarte, {name}.</h3>
         <p>Qué bonito encontrar a alguien con ganas de cultivar.</p>
-        <p className="demo-note">¡Listo! Ya formas parte de los <b>Primeros Patieros</b> en Del Patio al Plato. Te avisamos en cuanto esté listo para ti y cuando llegue Del Patio al Plato Soluciones.</p>
+        <p className="demo-note">¡Listo! Ya formas parte de los <b>Primeros Patieros</b> en Del Patio al Plato. Te avisamos en cuanto esté listo para ti y cuando llegue Soluciones DPaP.</p>
       </div>
     );
   }

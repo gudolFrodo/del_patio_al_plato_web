@@ -56,18 +56,18 @@ const courseIncludes = [
 const deliverables = ["Acceso de por vida", "Garantía de 30 días", "A tu ritmo, en tu espacio", "Sin kit obligatorio"];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "1. ¿Necesito comprar un kit?", a: <>No. Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, <span className="brand-name">Del Patio al Plato</span> Soluciones tendrá opciones listas, pero <strong>nunca es obligatorio</strong>.</> },
+  { q: "1. ¿Necesito comprar un kit?", a: <>No. Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, <strong>Soluciones DPaP</strong> tendrá opciones listas, pero <strong>nunca es obligatorio</strong>.</> },
   { q: "2. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
   { q: "3. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas <strong>a tu propio ritmo</strong>.</> },
   { q: "4. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>germinados en frasco, 5–7 días</strong> · <strong>microgreens, 7–14 días</strong> · <strong>cilantro, 21–28 días</strong>.</>, safety: true },
-  { q: "5. ¿Qué hacen con mis datos si me uno a los Primeros Patieros?", a: <>Los usamos <strong>solo para avisarte</strong> en cuanto esté listo para ti y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones. <strong>Nada de spam</strong> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
+  { q: "5. ¿Qué hacen con mis datos si me uno a los Primeros Patieros?", a: <>Los usamos <strong>solo para avisarte</strong> en cuanto esté listo para ti y cuando llegue <strong>Soluciones DPaP</strong>. <strong>Nada de spam</strong> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
 ];
 
 const HOME_NAV = [
   { href: "#historia", label: "Historia" },
   { href: "#como-funciona", label: "Cómo funciona" },
   { href: "#curso", label: "Curso" },
-  { href: "#soluciones", label: "Soluciones" },
+  { href: "#soluciones", label: "Soluciones DPaP" },
   { href: "#preguntas", label: "Preguntas" },
   { href: "#acceso-fundador", label: "Primeros Patieros", cta: true },
 ];
@@ -100,8 +100,8 @@ function HomePage() {
     <main id="contenido">
       <section className="hero wrap hero-enter" id="inicio">
         <div className="hero-copy">
+          <h1 className="hero-title hero-brand-line"><span className="hero-brand">Del Patio al Plato</span><span className="hero-brand-sep" aria-hidden="true"> · </span><span className="hero-huertos">Huertos Urbanos</span></h1>
           <p className="hero-eyebrow"><span className="hero-eyebrow-dash" aria-hidden="true" /><span><em>Pequeños Espacios,</em> <strong>Grandes Sabores</strong></span><HeroLeaf /></p>
-          <h1 className="hero-title"><span className="hero-brand">Del Patio al Plato</span><span className="hero-huertos">Huertos Urbanos</span></h1>
           <p className="hero-lead">Tu comida puede empezar mucho más cerca de ti.</p>
           <p className="hero-description">Cultiva en casa <strong>una parte de lo que comes</strong>, aunque tengas <strong>poco espacio</strong>. En un <strong>balcón, patio, azotea</strong> o la ventana de tu cocina — paso a paso, en <strong>videos cortos y animados</strong>.</p>
           <div className="hero-actions">
@@ -124,7 +124,7 @@ function HomePage() {
           <div className="waitlist-copy reveal">
             <p className="eyebrow">Primeros Patieros</p>
             <h2>Tu próximo comienzo puede ser <em>una semilla.</em></h2>
-            <p>Estamos echando raíces. Déjanos tu <strong>nombre</strong> y tu <strong>correo</strong> para sumarte a nuestra comunidad de <strong>patieros</strong>: te avisamos en cuanto esté listo para ti y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
+            <p>Estamos echando raíces. Déjanos tu <strong>nombre</strong> y tu <strong>correo</strong> para sumarte a nuestra comunidad de <strong>patieros</strong>: te avisamos en cuanto esté listo para ti y cuando llegue <strong>Soluciones DPaP</strong>.</p>
             <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
           </div>
           <div className="form-panel reveal">
@@ -222,8 +222,8 @@ function HomePage() {
       <section className="store-section section-space wrap" id="soluciones">
         <div className="store-head reveal">
           <div>
-            <p className="eyebrow"><span className="brand-name">Del Patio al Plato</span> Soluciones</p>
-            <h2><span className="brand-name">Del Patio al Plato</span> Soluciones <span className="coming-tag"><span /> Próximamente</span></h2>
+            <p className="eyebrow">Soluciones DPaP</p>
+            <h2>Soluciones DPaP <span className="coming-tag"><span /> Próximamente</span></h2>
             <p className="section-description">Primero aprendes a hacerlo <strong>con lo que ya tienes en casa</strong>: un frasco, una charola, una maceta. Y cuando quieras <strong>ahorrarte vueltas</strong>, <span className="brand-name">Del Patio al Plato</span> te soluciona lo esencial para cada etapa. <strong>Sin obligaciones.</strong></p>
           </div>
           <div className="store-photos">
