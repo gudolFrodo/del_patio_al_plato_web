@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus } from "lucide-react";
 import { COURSE_URL } from "@/lib/course-link";
-import { BESTIA_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
+import { BESTIA_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isContactoPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
 import { STORE_KITS, kitHref } from "@/lib/store";
 import { EbookCover } from "@/components/EbookCover";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
@@ -13,6 +13,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { usePageChrome } from "@/hooks/usePageChrome";
 import CheckoutPage from "@/pages/CheckoutPage";
+import ContactoPage from "@/pages/ContactoPage";
 import CoursePage from "@/pages/CoursePage";
 import EbookPage from "@/pages/EbookPage";
 import LaBestiaPage from "@/pages/LaBestiaPage";
@@ -62,10 +63,10 @@ const courseIncludes = [
 const deliverables = ["Acceso de por vida", "Garantía de 30 días", "A tu ritmo, en tu espacio", "Sin kit obligatorio"];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "1. ¿Necesito comprar un kit?", a: <>Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, visita <a href="/soluciones_dpap"><strong>Soluciones DPaP</strong></a>. El kit es opcional.</> },
-  { q: "2. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
-  { q: "3. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas <strong>a tu propio ritmo</strong>.</> },
-  { q: "4. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>germinados en frasco, 5–7 días</strong> · <strong>microgreens, 7–14 días</strong> · <strong>cilantro, 21–28 días</strong>.</>, safety: true },
+  { q: "1. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
+  { q: "2. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas <strong>a tu propio ritmo</strong>.</> },
+  { q: "3. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>germinados en frasco, 5–7 días</strong> · <strong>microgreens, 7–14 días</strong> · <strong>cilantro, 21–28 días</strong>.</>, safety: true },
+  { q: "4. ¿Necesito comprar un kit?", a: <>Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, visita <a href="/soluciones_dpap"><strong>Soluciones DPaP</strong></a>. El kit es opcional.</> },
   { q: "5. ¿Qué hacen con mis datos si me uno a los Primeros Patieros?", a: <>Los usamos <strong>solo para avisarte</strong> en cuanto esté listo para ti y cuando llegue <strong>Soluciones DPaP</strong>. <strong>Nada de spam</strong> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
 ];
 
@@ -266,6 +267,7 @@ export default function App() {
     if (isCoursePath(path)) return <CoursePage />;
     if (isStorePath(path)) return <StorePage />;
     if (isBestiaPath(path)) return <LaBestiaPage />;
+    if (isContactoPath(path)) return <ContactoPage />;
     if (isLegacyEbookPath(path)) {
       window.location.replace(`${EBOOK_PATH}${window.location.search}${window.location.hash}`);
       return null;

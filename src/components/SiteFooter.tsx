@@ -1,5 +1,6 @@
 import { Imagotipo } from "@/components/BrandMarks";
 import type { NavLink } from "@/components/SiteHeader";
+import { CONTACTO_PATH } from "@/lib/routes";
 
 export function SiteFooter({
   links,
@@ -27,6 +28,7 @@ export function SiteFooter({
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Del Patio al Plato · delpatioalplato.com</span>
+          <a href={CONTACTO_PATH}>Contacto</a>
           <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>
           <a href={topHref} className="to-top">Volver a la raíz ↑</a>
         </div>

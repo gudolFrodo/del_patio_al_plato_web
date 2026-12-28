@@ -4,9 +4,11 @@ import { ArrowRight, Minus, Send, X } from "lucide-react";
 import {
   CHECKOUT_COURSE_PATH,
   CHECKOUT_GUIDE_PATH,
+  CONTACTO_PATH,
   COURSE_PATH,
   EBOOK_PATH,
   isCheckoutPath,
+  isContactoPath,
   isCoursePath,
   isEbookPath,
   isGuideCheckoutPath,
@@ -74,7 +76,7 @@ const ANSWERS = {
   brand: {
     reply:
       "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de patieros. Si quieres sumarte desde ahora, únete a los Primeros Patieros. Te avisamos en cuanto esté listo para ti.",
-    cta: { label: "Escribir a la comunidad", href: `mailto:${PATIEROS_EMAIL}` },
+    cta: { label: "Escribir a la comunidad", href: CONTACTO_PATH },
   },
   course: {
     reply:
@@ -186,6 +188,15 @@ function resolveChatHref(href: string) {
   }
 
   if (isStorePath(path)) {
+    if (href === "#curso") return COURSE_PATH;
+    if (href === "#acceso-fundador") return "/#acceso-fundador";
+    if (href === "#como-funciona") return "/#como-funciona";
+    if (href === "#soluciones") return STORE_PATH;
+    if (href === "#preguntas") return "/#preguntas";
+    return href;
+  }
+
+  if (isContactoPath(path)) {
     if (href === "#curso") return COURSE_PATH;
     if (href === "#acceso-fundador") return "/#acceso-fundador";
     if (href === "#como-funciona") return "/#como-funciona";
@@ -729,7 +740,7 @@ export function GardenChatWidget() {
       spinTimerRef.current = window.setTimeout(() => {
         setSpinning(false);
         spinTimerRef.current = null;
-      }, 560);
+      }, 760);
     });
   };
 

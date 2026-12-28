@@ -9,6 +9,7 @@ const SPA_ROUTES = [
   "mi_primer_huerto",
   "tu_primer_brote",
   "tu_primera_cosecha",
+  "contacto",
   "semilla",
   "checkout",
   "checkout_curso",
