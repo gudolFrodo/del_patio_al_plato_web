@@ -382,6 +382,7 @@ function isChatMessagesTarget(target: EventTarget | null) {
 
 export function GardenChatWidget() {
   const [open, setOpen] = useState(false);
+  const [minimized, setMinimized] = useState(false);
   const [input, setInput] = useState("");
   const [hidden, setHidden] = useState(false);
   const [edge, setEdge] = useState<DockEdge>("right");
@@ -541,6 +542,7 @@ export function GardenChatWidget() {
     const nextEdge = forcedEdge ?? nearestEdge(posRef.current.x);
     const docked = dockPos(nextEdge, posRef.current.y);
     setOpen(false);
+    setMinimized(true);
     setHidden(true);
     setEdge(nextEdge);
     animatePos(docked, DOCK_MS, DOCK_EASE, (_x, y) => dockPos(nextEdge, y));
@@ -601,6 +603,7 @@ export function GardenChatWidget() {
     }
     setDragging(true);
     setOpen(false);
+    setMinimized(true);
     setPos(dragClampPos(drag.origX + dx, drag.origY + dy));
   };
 
@@ -653,8 +656,13 @@ export function GardenChatWidget() {
       }
       triggerSpin();
       setOpen((v) => {
-        if (!v) lockedScrollYRef.current = window.scrollY;
-        return !v;
+        if (!v) {
+          lockedScrollYRef.current = window.scrollY;
+          setMinimized(false);
+          return true;
+        }
+        setMinimized(true);
+        return false;
       });
     }, SINGLE_TAP_MS);
   };
@@ -752,7 +760,10 @@ export function GardenChatWidget() {
             <button
               type="button"
               className="dpap-chat-close"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                setMinimized(true);
+              }}
               aria-label="Cerrar asistente"
             >
               <X size={18} />
@@ -767,7 +778,10 @@ export function GardenChatWidget() {
                   <a
                     href={resolveChatHref(m.cta.href)}
                     className="dpap-msg-cta"
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      setOpen(false);
+                      setMinimized(true);
+                    }}
                   >
                     {m.cta.label} <ArrowRight size={14} />
                   </a>
@@ -819,7 +833,10 @@ export function GardenChatWidget() {
         </section>
       )}
 
-      <div className="dpap-chat-launcher-wrap" style={{ width: size, height: size }}>
+      <div
+        className={`dpap-chat-launcher-wrap${minimized && !open ? " is-minimized" : ""}`}
+        style={{ width: size, height: size }}
+      >
         {!hidden && (
           <button
             type="button"
@@ -836,7 +853,7 @@ export function GardenChatWidget() {
         )}
         <button
           type="button"
-          className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}${hidden ? " is-docked" : ""}${spinning ? " is-spinning" : ""}`}
+          className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}${hidden ? " is-docked" : ""}${spinning ? " is-spinning" : ""}${minimized && !open ? " is-minimized" : ""}`}
           onPointerDown={onLauncherPointerDown}
           onPointerMove={(e) => {
             if (dragRef.current.pointerId === e.pointerId) e.preventDefault();
