@@ -134,7 +134,7 @@ export default function ContactoPage() {
           <ul className="contacto-points">
             <li><i aria-hidden="true" /><span>Un espacio cercano para hablar de tu huerto en casa.</span></li>
             <li><i aria-hidden="true" /><span>Tu mensaje llega directo a la comunidad de patieros.</span></li>
-            <li><i aria-hidden="true" /><span>Cuidamos tus datos y te compartimos novedades y recursos de nuestra comunidad. Puedes darte de baja en un solo clic.</span></li>
+            <li><i aria-hidden="true" /><span>Cuidamos tus datos y te compartimos novedades, recursos útiles y avisos de la comunidad. Puedes darte de baja en un solo clic.</span></li>
           </ul>
         </div>
 
@@ -234,7 +234,7 @@ export default function ContactoPage() {
                 {sending && <span className="spinner" aria-hidden="true" />}
                 {!ready ? "Preparando formulario…" : sending ? "Enviando tu mensaje…" : "Enviar mensaje"} {!sending && <ArrowRight size={18} />}
               </button>
-              <p className="demo-note">Al enviar aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Cuidamos tus datos y te compartimos novedades y recursos de nuestra comunidad. Puedes darte de baja en un solo clic.</p>
+              <p className="demo-note">Al enviar aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Cuidamos tus datos y te compartimos novedades, recursos útiles y avisos de la comunidad. Puedes darte de baja en un solo clic.</p>
             </form>
           )}
         </div>
