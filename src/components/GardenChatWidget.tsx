@@ -32,7 +32,7 @@ const QUICK_TOPICS: QuickTopic[] = [
   {
     label: "¿Qué incluye el curso?",
     reply:
-      "Son 92 videos animados cortos (3–8 min) en 13 módulos desde cero, 20 infografías «Hazlo tú» + 1 guía de bono, calendario de siembra para México, plano de cajón 60×60 cm, quiz, insignias, certificado final, acceso de por vida y garantía de 30 días.",
+      "Son 92 videos animados cortos (3–8 min) en 13 módulos desde cero, 20 infografías «Hazlo tú» + 1 guía de bono, calendario de siembra para México, plano de cajón 60×60 cm, repasos prácticos, 13 insignias de avance y certificado, acceso de por vida y garantía de 30 días.",
     cta: { label: "Ir al curso", href: "#curso" },
   },
   {
@@ -75,7 +75,7 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
   if (/precio|costo|cuesta|pagar|garant[ií]a|curso|m[oó]dulo|incluye|inscri|certificado|vida/.test(q)) {
     return {
       reply:
-        "El curso incluye 92 videos animados en 13 módulos, 20 infografías «Hazlo tú» + 1 guía de bono, quiz, insignias, certificado final, acceso de por vida y garantía de 30 días.",
+        "El curso incluye 92 videos animados en 13 módulos, 20 infografías «Hazlo tú» + 1 guía de bono, repasos prácticos, 13 insignias de avance y certificado, acceso de por vida y garantía de 30 días.",
       cta: { label: "Ir al curso", href: "#curso" },
     };
   }
@@ -84,6 +84,14 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
       "Con gusto te ayudo. Puedes ver todo lo que incluye el curso animado o dejar tu nombre y correo en Acceso fundador para recibir el aviso de apertura.",
     cta: { label: "Ir al curso", href: "#curso" },
   };
+}
+
+function resolveChatHref(href: string) {
+  const onCourse = typeof window !== "undefined" && window.location.pathname.includes("mi_primer_huerto");
+  if (!onCourse) return href;
+  if (href === "#curso") return "#temario";
+  if (href === "#como-funciona" || href === "#soluciones") return `/${href}`;
+  return href;
 }
 
 function launcherSize() {
@@ -330,7 +338,7 @@ export function GardenChatWidget() {
                 <p>{m.text}</p>
                 {m.cta && (
                   <a
-                    href={m.cta.href}
+                    href={resolveChatHref(m.cta.href)}
                     className="dpap-msg-cta"
                     onClick={() => setOpen(false)}
                   >
