@@ -161,12 +161,11 @@ function HomePage() {
           <div className="story-heading reveal">
             <div className="story-copy">
               <p className="eyebrow story-eyebrow">Nuestra historia</p>
-              <h2>Todo empezó con una maceta en casa.</h2>
+              <h2>Todo empezó en casa, con «La Bestia».</h2>
               <div className="story-intro">
-                <p className="story-lead"><strong>Todo empezó con una maceta, un poco de tierra y la sorpresa de cortar algo que tú mismo viste crecer.</strong></p>
-                <p>En <strong>Del Patio al Plato</strong> descubrimos que no hace falta un rancho ni un jardín enorme para cambiar cómo vives tu comida. Basta un <strong>rincón con luz</strong>, una semilla y unos minutos al día para bajar el ritmo, meter las manos a la tierra y volver a sentir <strong>orgullo de lo que llega a tu mesa</strong>.</p>
+                <p className="story-lead">Así bautizamos a nuestro primer sistema de hidroponía: <strong>“La Bestia”</strong>. Eran tubos de PVC que ya venían pegados, así que los serruchamos y los rearmamos en casa en forma de <strong>pirámide en cascada</strong>. Entre agua, tierra y mucha curiosidad, vivimos la sorpresa de cortar por primera vez algo que nosotros mismos vimos crecer.</p>
+                <p>Desde entonces, en <strong>Del Patio al Plato</strong> comprobamos que basta un <strong>rincón con luz</strong>, una semilla y unos minutos al día para bajar el ritmo, meter las manos a la tierra y volver a sentir <strong>orgullo de lo que llega a tu mesa</strong>.</p>
                 <p>Pasamos por lo mismo que casi todos al empezar: consejos hechos para otros climas, plantas que se secan sin explicación y la idea de que cultivar en casa es solo para expertos. Por eso reunimos años de <strong>prueba, error y cosechas reales</strong> para volverlo algo claro, alcanzable y disfrutable desde el primer brote.</p>
-                <p>No se trata de producirlo todo ni de hacerlo perfecto. Se trata de <strong>sembrar algo tuyo</strong>, saborear la diferencia de lo recién cortado y llevar, a tu ritmo, un pedacito de vida <strong>del patio al plato</strong>. Así, con calma, vamos tejiendo nuestra comunidad de <strong>patieros</strong>: quienes cultivan en casa, se acompañan y celebran cada cosecha.</p>
               </div>
             </div>
             <Photo className="story-photo" name="foto_real_chiles_colores" alt="Chiles de colores rojo, amarillo y verde creciendo en un cajón de cultivo" width={438} height={554} />
