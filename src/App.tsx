@@ -197,7 +197,7 @@ function HomePage() {
             <p className="course-kicker">{t("Acceso al curso", "Course access")}</p>
             <p className="course-title">{t("Empieza hoy", "Start today")}</p>
             <p className="course-sub">{t("A tu ritmo. En tu espacio.", "At your pace. In your space.")}</p>
-            <p className="diff-label">{t("Lo que te llevas", "What you take with you")}</p>
+            <p className="diff-label">{t("Lo que te llevas", "What you get")}</p>
             <ul className="deliverables">{deliverables.map(d => <li key={d}><span className="check-dot orange"><Check size={12} strokeWidth={3} /></span>{d}</li>)}</ul>
             <a className="button primary-button course-link" href={courseHref}>{t("Ir al curso", "Go to the course")} <ArrowRight size={18} /></a>
             <p className="course-dest">{t("Únete a los DelPatieros. Te avisamos en cuanto esté listo para ti.", "Join the DelPatieros. We will write when it is ready for you.")}</p>
