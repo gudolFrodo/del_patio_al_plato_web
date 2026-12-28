@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const WORDMARK_VISIBLE_MS = 10000;
+const WORDMARK_VISIBLE_MS = 4000;
 const WORDMARK_HIDDEN_MS = 20000;
 
 export function usePageChrome() {

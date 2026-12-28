@@ -41,9 +41,15 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "¿Y si no es para mí?", a: <>Tienes <strong>garantía de 30 días</strong>. Si no es para ti, te devolvemos tu pago.</> },
 ];
 
+const guideVsCourseFaq: { q: string; a: ReactNode } = {
+  q: "¿Cuál es la diferencia entre la guía Tu Primera Cosecha y el curso Mi primer huerto en casa?",
+  a: <>La guía <strong>Tu Primera Cosecha</strong> es la guía escrita práctica para leer a tu ritmo, consultar tablas de tiempos y arrancar tus primeros cultivos desde hoy. El curso <strong>Mi primer huerto en casa</strong> es el recorrido completo en videos cortos y animados, dividido en cuatro fases paso a paso, acompañado de comunidad para acompañarte desde la primera semilla hasta tu cosecha en casa.</>,
+};
+
 export default function EbookPage({ variant }: { variant: "cosecha" | "semilla" }) {
   const { compact, privacyOpen, setPrivacyOpen, menuOpen, setMenuOpen, introVisible } = usePageChrome();
   const isSeed = variant === "semilla";
+  const pageFaqs = isSeed ? faqs : [...faqs, guideVsCourseFaq];
 
   useEffect(() => {
     document.title = isSeed
@@ -147,7 +153,7 @@ export default function EbookPage({ variant }: { variant: "cosecha" | "semilla" 
             <h2>Resolvemos tus<br />dudas, <em>paso a paso</em></h2>
           </div>
           <div className="faq-list">
-            {faqs.map((f, i) => (
+            {pageFaqs.map((f, i) => (
               <details className="faq reveal" key={f.q} open={i === 0}>
                 <summary>
                   <span>{f.q}</span>

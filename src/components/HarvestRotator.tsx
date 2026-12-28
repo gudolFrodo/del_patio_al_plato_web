@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const CROPS = [
-  { crop: "Germinados", min: 5, max: 7 },
+  { crop: "Germinados", min: 5, max: 12 },
   { crop: "Microgreens", min: 8, max: 16 },
   { crop: "Rábano", min: 25, max: 35 },
   { crop: "Lechuga", min: 30, max: 45 },
@@ -150,7 +150,7 @@ export function HarvestRotator() {
   }, [reduced]);
 
   return (
-    <div className="harvest">
+    <div className="harvest" id="tiempos-cosecha">
       <div className="harvest-head">
         <span className="harvest-label">Primera cosecha</span>
         <p className="harvest-question">¿En cuánto tiempo cosechas?</p>

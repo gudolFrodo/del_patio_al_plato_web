@@ -113,7 +113,7 @@ export function WaitlistForm({
         {sending && <span className="spinner" aria-hidden="true" />}
         {!ready ? "Preparando formulario…" : sending ? "Guardando tu lugar…" : submitLabel} {!sending && <ArrowRight size={18} />}
       </button>
-      <p className="demo-note">Al registrarte aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Usaremos tu nombre y correo solo para avisarte de Del Patio al Plato.</p>
+      <p className="demo-note">Al registrarte aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Cuidamos tus datos y te compartimos novedades, recursos útiles y avisos de la comunidad. Puedes darte de baja en un solo clic.</p>
     </form>
   );
 }

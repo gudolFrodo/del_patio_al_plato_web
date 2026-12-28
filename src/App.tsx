@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus } from "lucide-react";
 import { COURSE_URL } from "@/lib/course-link";
-import { BESTIA_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
+import { BESTIA_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isContactoPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
 import { STORE_KITS, kitHref } from "@/lib/store";
 import { EbookCover } from "@/components/EbookCover";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
@@ -13,6 +13,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { usePageChrome } from "@/hooks/usePageChrome";
 import CheckoutPage from "@/pages/CheckoutPage";
+import ContactoPage from "@/pages/ContactoPage";
 import CoursePage from "@/pages/CoursePage";
 import EbookPage from "@/pages/EbookPage";
 import LaBestiaPage from "@/pages/LaBestiaPage";
@@ -62,11 +63,11 @@ const courseIncludes = [
 const deliverables = ["Acceso de por vida", "Garantía de 30 días", "A tu ritmo, en tu espacio", "Sin kit obligatorio"];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "1. ¿Necesito comprar un kit?", a: <>Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, visita <a href="/soluciones_dpap"><strong>Soluciones DPaP</strong></a>. El kit es opcional.</> },
-  { q: "2. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
-  { q: "3. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas <strong>a tu propio ritmo</strong>.</> },
-  { q: "4. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>germinados en frasco, 5–7 días</strong> · <strong>microgreens, 7–14 días</strong> · <strong>cilantro, 21–28 días</strong>.</>, safety: true },
-  { q: "5. ¿Qué hacen con mis datos si me uno a los Primeros Patieros?", a: <>Los usamos <strong>solo para avisarte</strong> en cuanto esté listo para ti y cuando llegue <strong>Soluciones DPaP</strong>. <strong>Nada de spam</strong> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
+  { q: "1. ¿Necesito mucho espacio?", a: <>Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>. Observa cuántas horas de luz recibe ese rincón: con esa pista eliges mejor qué sembrar primero. El camino está pensado para <strong>espacios reales de casa</strong>, con un frasco, una charola, una maceta o un cajón pequeño, y avanzas con calma donde ya vives.</> },
+  { q: "2. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta para acompañar lo que crece: miras humedad, luz y el avance de tus plantas. Cada video es <strong>corto</strong>, así que lo ves cuando te acomode y lo retomas cuando lo necesites. Avanzas <strong>a tu propio ritmo</strong>, en tu espacio y con tu agenda, y esa revisión diaria te ayuda a cuidar lo sembrado con calma.</> },
+  { q: "3. ¿En cuánto tiempo veo mi primera cosecha?", a: <>El tiempo de tu primera cosecha depende del <strong>cultivo</strong>, de tu <strong>clima o zona</strong> y de la <strong>luz que recibe tu espacio</strong>. En el tablero de tiempos verás ejemplos reales: <strong>germinados en frasco, 5 a 12 días</strong>; <strong>microgreens, 8 a 16 días</strong>; <strong>cilantro, 21 a 28 días</strong>. Las hortalizas de fruto como <strong>calabacita, pepino o jitomate</strong> toman un poco más, alrededor de <strong>50 a 90 días</strong> según el clima y la luz. Por eso en el curso combinas cultivos rápidos con los de ciclo largo: empiezas a cosechar desde los primeros días mientras lo demás crece. <a href="#tiempos-cosecha">Consulta el tablero de tiempos por cultivo ↑</a></>, safety: true },
+  { q: "4. ¿Necesito comprar un kit?", a: <>Primero aprendes <strong>con lo que ya tienes en casa</strong>: un frasco, una charola o una maceta. Así empiezas hoy, con materiales sencillos y pasos claros para ver crecer tus primeras siembras. Si más adelante quieres ahorrarte vueltas, visita <a href="/soluciones_dpap"><strong>Soluciones DPaP</strong></a>; el kit es <strong>opcional</strong> y tú eliges cuándo dar ese paso.</> },
+  { q: "5. ¿Qué hacen con mis datos si me uno a los Primeros Patieros?", a: <>En <strong>Del Patio al Plato</strong> sabemos lo valiosa que es tu privacidad, por eso <strong>cuidamos y respetamos tus datos</strong>. Usamos tu correo para compartirte <strong>novedades, recursos útiles y avisos de nuestra comunidad</strong>, con <strong>baja en un solo clic</strong> cuando quieras. Más detalles en nuestro <a href="#aviso-de-privacidad" data-privacy><strong>Aviso de privacidad</strong></a>.</> },
 ];
 
 const HOME_NAV = [
@@ -266,6 +267,7 @@ export default function App() {
     if (isCoursePath(path)) return <CoursePage />;
     if (isStorePath(path)) return <StorePage />;
     if (isBestiaPath(path)) return <LaBestiaPage />;
+    if (isContactoPath(path)) return <ContactoPage />;
     if (isLegacyEbookPath(path)) {
       window.location.replace(`${EBOOK_PATH}${window.location.search}${window.location.hash}`);
       return null;
