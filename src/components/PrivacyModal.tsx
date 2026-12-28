@@ -21,7 +21,7 @@ export function PrivacyModal({ onClose }: { onClose: () => void }) {
         <h3>Responsable</h3>
         <p><b>Del Patio al Plato</b> (RDC), responsable de delpatioalplato.com, con domicilio en Ciudad de México, México (domicilio físico para notificaciones disponible previa solicitud en <a href="mailto:info@delpatioalplato.com">info@delpatioalplato.com</a>), es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normativa aplicable.</p>
         <h3>Qué datos recabamos</h3>
-        <p>Cuando te unes a los <b>Del Patieros</b>, solicitamos tu <b>nombre</b> y tu <b>correo electrónico</b>. De forma opcional, puedes indicar el <b>estado</b> donde vives. Si apartas un pedido de <b>Soluciones DPaP</b>, también pedimos tu <b>WhatsApp o teléfono</b>, tu <b>estado</b> y tu <b>ciudad</b> para confirmar la reserva.</p>
+        <p>Cuando te unes a los <b>DelPatieros</b>, solicitamos tu <b>nombre</b> y tu <b>correo electrónico</b>. De forma opcional, puedes indicar el <b>estado</b> donde vives. Si apartas un pedido de <b>Soluciones DPaP</b>, también pedimos tu <b>WhatsApp o teléfono</b>, tu <b>estado</b> y tu <b>ciudad</b> para confirmar la reserva.</p>
         <h3>Para qué los usamos</h3>
         <p>Usamos tu correo para compartirte novedades, recursos útiles y avisos de nuestra comunidad, con baja en un solo clic cuando quieras.</p>
         <h3>Cómo los protegemos</h3>

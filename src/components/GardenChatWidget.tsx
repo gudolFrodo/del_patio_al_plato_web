@@ -76,7 +76,7 @@ const FALLBACK_CHIPS: ChatChip[] = [
 const ANSWERS = {
   brand: {
     reply:
-      "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de Del Patieros. Si quieres sumarte desde ahora, únete a los Del Patieros. Te avisamos en cuanto esté listo para ti.",
+      "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de DelPatieros. Si quieres sumarte desde ahora, únete a los DelPatieros. Te avisamos en cuanto esté listo para ti.",
     cta: { label: "Escribir a la comunidad", href: CONTACTO_PATH },
   },
   course: {
@@ -106,7 +106,7 @@ const ANSWERS = {
   },
   contact: {
     reply:
-      `Con gusto te acompaño. Si tu duda es muy específica, técnica de tu planta o de soporte, escríbenos a ${INFO_EMAIL}. Para temas de la comunidad de Del Patieros, el correo es ${DEL_PATIEROS_EMAIL}.`,
+      `Con gusto te acompaño. Si tu duda es muy específica, técnica de tu planta o de soporte, escríbenos a ${INFO_EMAIL}. Para temas de la comunidad de DelPatieros, el correo es ${DEL_PATIEROS_EMAIL}.`,
     cta: { label: "Escribir a soporte", href: `mailto:${INFO_EMAIL}` },
   },
   fallback: {
@@ -126,7 +126,7 @@ const QUICK_TOPICS: QuickTopic[] = [
 
 function matchReply(input: string): ChatAnswer {
   const q = input.toLowerCase();
-  if (/del patieros|patiero|comunidad|qui[eé]nes somos|qui[eé]n(es)? (son|fund)|fundador|rodolfo|ximena|qu[eé] es del patio|momentos verdes|huertos urbanos/.test(q)) {
+  if (/delpatieros|del patieros|patiero|comunidad|qui[eé]nes somos|qui[eé]n(es)? (son|fund)|fundador|rodolfo|ximena|qu[eé] es del patio|momentos verdes|huertos urbanos/.test(q)) {
     return ANSWERS.brand;
   }
   if (/delpatieros@|patiero@|comunidad de (del )?patieros/.test(q)) {

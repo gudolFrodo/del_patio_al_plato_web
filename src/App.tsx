@@ -67,7 +67,7 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "2. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta para acompañar lo que crece: miras humedad, luz y el avance de tus plantas. Cada video es <strong>corto</strong>, así que lo ves cuando te acomode y lo retomas cuando lo necesites. Avanzas <strong>a tu propio ritmo</strong>, en tu espacio y con tu agenda, y esa revisión diaria te ayuda a cuidar lo sembrado con calma.</> },
   { q: "3. ¿En cuánto tiempo veo mi primera cosecha?", a: <>El tiempo de tu primera cosecha depende del <strong>cultivo</strong>, de tu <strong>clima o zona</strong> y de la <strong>luz que recibe tu espacio</strong>. En el tablero de tiempos verás ejemplos reales: <strong>germinados en frasco, 5 a 12 días</strong>; <strong>microgreens, 8 a 16 días</strong>; <strong>cilantro, 21 a 28 días</strong>. Las hortalizas de fruto como <strong>calabacita, pepino o jitomate</strong> toman un poco más, alrededor de <strong>50 a 90 días</strong> según el clima y la luz. Por eso en el curso combinas cultivos rápidos con los de ciclo largo: empiezas a cosechar desde los primeros días mientras lo demás crece. <a href="#tiempos-cosecha">Consulta el tablero de tiempos por cultivo ↑</a></>, safety: true },
   { q: "4. ¿Necesito comprar un kit?", a: <>Primero aprendes <strong>con lo que ya tienes en casa</strong>: un frasco, una charola o una maceta. Así empiezas hoy, con materiales sencillos y pasos claros para ver crecer tus primeras siembras. Si más adelante quieres ahorrarte vueltas, visita <a href="/soluciones_dpap"><strong>Soluciones DPaP</strong></a>; el kit es <strong>opcional</strong> y tú eliges cuándo dar ese paso.</> },
-  { q: "5. ¿Qué hacen con mis datos si me uno a los Del Patieros?", a: <>En <strong>Del Patio al Plato</strong> sabemos lo valiosa que es tu privacidad, por eso <strong>cuidamos y respetamos tus datos</strong>. Usamos tu correo para compartirte <strong>novedades, recursos útiles y avisos de nuestra comunidad</strong>, con <strong>baja en un solo clic</strong> cuando quieras. Más detalles en nuestro <a href="#aviso-de-privacidad" data-privacy><strong>Aviso de privacidad</strong></a>.</> },
+  { q: "5. ¿Qué hacen con mis datos si me uno a los DelPatieros?", a: <>En <strong>Del Patio al Plato</strong> sabemos lo valiosa que es tu privacidad, por eso <strong>cuidamos y respetamos tus datos</strong>. Usamos tu correo para compartirte <strong>novedades, recursos útiles y avisos de nuestra comunidad</strong>, con <strong>baja en un solo clic</strong> cuando quieras. Más detalles en nuestro <a href="#aviso-de-privacidad" data-privacy><strong>Aviso de privacidad</strong></a>.</> },
 ];
 
 const HOME_NAV = [
@@ -84,7 +84,7 @@ const HOME_NAV = [
   },
   { href: "#preguntas", label: "FAQ" },
   { href: CONTACTO_PATH, label: "Contacto" },
-  { href: "#acceso-fundador", label: "Del Patieros", cta: true },
+  { href: "#acceso-fundador", label: "DelPatieros", cta: true },
 ];
 
 const HOME_FOOTER = [
@@ -129,7 +129,7 @@ function HomePage() {
           <p className="hero-description">Cultiva en casa <strong>una parte de lo que comes</strong>, aunque tengas <strong>poco espacio</strong>. En un <strong>balcón, patio, azotea</strong> o la ventana de tu cocina — paso a paso, en <strong>videos cortos y animados</strong>.</p>
           <div className="hero-actions">
             <a className="button hero-primary" href="#curso">Ir al curso <ArrowRight size={18} /></a>
-            <a className="button secondary-button" href="#acceso-fundador">Del Patieros</a>
+            <a className="button secondary-button" href="#acceso-fundador">DelPatieros</a>
           </div>
         </div>
         <div className="hero-art">
@@ -146,12 +146,12 @@ function HomePage() {
         <section className="waitlist-section">
           <div className="wrap">
             <div className="waitlist-intro reveal">
-              <h2 className="waitlist-heading">Del Patieros</h2>
+              <h2 className="waitlist-heading">DelPatieros</h2>
             </div>
             <div className="waitlist-grid">
               <div className="waitlist-copy reveal">
                 <p className="eyebrow">Crezcamos juntos</p>
-                <p>Estamos echando raíces con el curso y <strong>Soluciones DPaP</strong>. Súmate a nuestra comunidad de <strong>Del Patieros</strong> y te avisamos en cuanto todo esté listo para ti.</p>
+                <p>Estamos echando raíces con el curso y <strong>Soluciones DPaP</strong>. Súmate a nuestra comunidad de <strong>DelPatieros</strong> y te avisamos en cuanto todo esté listo para ti.</p>
                 <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
               </div>
               <div className="form-panel reveal">
@@ -193,7 +193,7 @@ function HomePage() {
                 <p className="story-lead"><strong>Todo empezó con una maceta, un poco de tierra y la sorpresa de cortar algo que tú mismo viste crecer.</strong></p>
                 <p>En <strong>Del Patio al Plato</strong> descubrimos que no hace falta un rancho ni un jardín enorme para cambiar cómo vives tu comida. Basta un <strong>rincón con luz</strong>, una semilla y unos minutos al día para bajar el ritmo, meter las manos a la tierra y volver a sentir <strong>orgullo de lo que llega a tu mesa</strong>.</p>
                 <p>Pasamos por lo mismo que casi todos al empezar: consejos hechos para otros climas, plantas que se secan sin explicación y la idea de que cultivar en casa es solo para expertos. Por eso reunimos años de <strong>prueba, error y cosechas reales</strong> para volverlo algo claro, alcanzable y disfrutable desde el primer brote.</p>
-                <p>No se trata de producirlo todo ni de hacerlo perfecto. Se trata de <strong>sembrar algo tuyo</strong>, saborear la diferencia de lo recién cortado y llevar, a tu ritmo, un pedacito de vida <strong>del patio al plato</strong>. Así, con calma, vamos tejiendo nuestra comunidad de <strong>Del Patieros</strong>: quienes cultivan en casa, se acompañan y celebran cada cosecha.</p>
+                <p>No se trata de producirlo todo ni de hacerlo perfecto. Se trata de <strong>sembrar algo tuyo</strong>, saborear la diferencia de lo recién cortado y llevar, a tu ritmo, un pedacito de vida <strong>del patio al plato</strong>. Así, con calma, vamos tejiendo nuestra comunidad de <strong>DelPatieros</strong>: quienes cultivan en casa, se acompañan y celebran cada cosecha.</p>
               </div>
             </div>
             <Photo className="story-photo" name="foto_real_chiles_colores" alt="Chiles de colores rojo, amarillo y verde creciendo en un cajón de cultivo" width={438} height={554} />
@@ -242,8 +242,8 @@ function HomePage() {
             <p className="diff-label">Lo que te llevas</p>
             <ul className="deliverables">{deliverables.map(d => <li key={d}><span className="check-dot orange"><Check size={12} strokeWidth={3} /></span>{d}</li>)}</ul>
             <a className="button primary-button course-link" href={courseHref}>Ir al curso <ArrowRight size={18} /></a>
-            <p className="course-dest">Únete a los Del Patieros. Te avisamos en cuanto esté listo para ti.</p>
-            <a className="course-founder" href="#acceso-fundador">Del Patieros <ArrowRight size={14} /></a>
+            <p className="course-dest">Únete a los DelPatieros. Te avisamos en cuanto esté listo para ti.</p>
+            <a className="course-founder" href="#acceso-fundador">DelPatieros <ArrowRight size={14} /></a>
           </div>
         </div>
       </section>
