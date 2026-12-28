@@ -64,5 +64,42 @@ export function usePageChrome() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
+  useEffect(() => {
+    const alignWaitlistLanding = () => {
+      if (window.location.hash !== "#acceso-fundador") return;
+      const landing = document.querySelector<HTMLElement>(".acceso-landing");
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const banner = landing?.querySelector<HTMLElement>(".manifesto-strip");
+      if (!landing || !header || !banner) return;
+      const delta = banner.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+      if (Math.abs(delta) > 0.5) window.scrollBy(0, delta);
+    };
+
+    let settleTimer = 0;
+    const scheduleAlign = () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(alignWaitlistLanding, 90);
+    };
+
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[href='#acceso-fundador']");
+      if (!link) return;
+      window.setTimeout(alignWaitlistLanding, 480);
+      window.setTimeout(alignWaitlistLanding, 820);
+    };
+
+    document.addEventListener("click", onClick);
+    window.addEventListener("scrollend", scheduleAlign);
+    window.addEventListener("hashchange", scheduleAlign);
+    if (window.location.hash === "#acceso-fundador") scheduleAlign();
+
+    return () => {
+      window.clearTimeout(settleTimer);
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("scrollend", scheduleAlign);
+      window.removeEventListener("hashchange", scheduleAlign);
+    };
+  }, []);
+
   return { compact, privacyOpen, setPrivacyOpen, menuOpen, setMenuOpen, introVisible };
 }

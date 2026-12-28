@@ -88,7 +88,7 @@ export default function EbookPage({ variant }: { variant: "cosecha" | "semilla" 
             <a className="button secondary-button" href="#incluye">Lo que incluye</a>
           </div>
         </div>
-        <EbookCover />
+        <EbookCover pilotVideo={!isSeed} />
       </section>
 
       <div className="manifesto-strip">

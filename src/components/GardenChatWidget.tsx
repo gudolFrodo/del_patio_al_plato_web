@@ -17,6 +17,7 @@ import {
   normalizePath,
   STORE_PATH,
 } from "@/lib/routes";
+import { ISOTIPO_SRC } from "@/lib/brand";
 
 type ChatCta = { label: string; href: string };
 type ChatChip = { label: string };
@@ -815,7 +816,7 @@ export function GardenChatWidget() {
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
               <span className="dpap-chat-avatar">
-                <img src="/logo_dpap_isotipo.png" alt="" width={36} height={36} />
+                <img src={ISOTIPO_SRC} alt="" width={36} height={36} />
               </span>
               <div>
                 <strong>Del Patio al Plato</strong>
@@ -931,7 +932,7 @@ export function GardenChatWidget() {
           aria-expanded={open}
           aria-label={hidden ? "Mostrar asistente Del Patio al Plato" : open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
         >
-          <img src="/logo_dpap_isotipo.png" alt="Asistente Del Patio al Plato" width={62} height={62} />
+          <img src={ISOTIPO_SRC} alt="Asistente Del Patio al Plato" width={62} height={62} />
         </button>
       </div>
     </div>
