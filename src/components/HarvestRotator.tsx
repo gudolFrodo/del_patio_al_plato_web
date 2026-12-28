@@ -150,7 +150,7 @@ export function HarvestRotator() {
   }, [reduced]);
 
   return (
-    <div className="harvest">
+    <div className="harvest" id="tiempos-cosecha">
       <div className="harvest-head">
         <span className="harvest-label">Primera cosecha</span>
         <p className="harvest-question">¿En cuánto tiempo cosechas?</p>
