@@ -7,7 +7,7 @@ export function usePageChrome() {
   const [introVisible, setIntroVisible] = useState(true);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroVisible(false), 5000);
+    const timer = window.setTimeout(() => setIntroVisible(false), 2800);
     return () => window.clearTimeout(timer);
   }, []);
 
