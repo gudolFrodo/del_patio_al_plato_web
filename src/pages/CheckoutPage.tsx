@@ -38,7 +38,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
   useEffect(() => {
     document.title = isCourse
       ? "Inscripción · Mi primer huerto en casa · Del Patio al Plato"
-      : "Inscripción · Tu primer brote · Del Patio al Plato";
+      : "Inscripción · Tu Primer Brote · Del Patio al Plato";
     document.body.classList.add("is-checkout");
     return () => document.body.classList.remove("is-checkout");
   }, [isCourse]);
@@ -61,7 +61,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
           <span className="hero-eyebrow-dash" aria-hidden="true" />
           <span>Cultiva lo que comes, cosecha salud</span>
         </p>
-        <h1>{isCourse ? "Mi primer huerto en casa" : "Tu primer brote"}</h1>
+        <h1>{isCourse ? "Mi primer huerto en casa" : "Tu Primer Brote"}</h1>
         <p className="checkout-lead">
           {isCourse
             ? <>Completa tus datos para apartar tu <strong>Acceso fundador</strong> al curso.</>
@@ -72,7 +72,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
       <section className="wrap checkout-grid">
         <article className="checkout-card">
           <p className="eyebrow"><span /> Lo que recibes</p>
-          <h2>{isCourse ? "Curso «Mi primer huerto en casa»" : "Ebook «Tu primer brote»"}</h2>
+          <h2>{isCourse ? "Curso «Mi primer huerto en casa»" : "Ebook «Tu Primer Brote»"}</h2>
           <ul className="checkout-list">
             {(isCourse ? COURSE_ITEMS : GUIDE_ITEMS).map((item, i) => (
               <li key={i}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{item}</span></li>
