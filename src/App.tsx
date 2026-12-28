@@ -179,7 +179,7 @@ function HomePage() {
             <div className="method-head-copy">
               <p className="eyebrow">Cómo funciona</p>
               <h2>Así funciona el método: <span className="method-steps-inline">Cuatro pasos sencillos</span></h2>
-              <p className="method-quote">Un camino ordenado para quienes empiezan su primer huerto desde cero, paso a paso y a su ritmo.</p>
+              <p className="method-quote">Un camino ordenado para acompañarte desde tu primera semilla hasta tu primera cosecha.</p>
             </div>
             <figure className="method-progression"><Photo name="foto_real_maduracion_jitomates" alt="Evolución real de maduración de jitomates cosechados en casa: de verde a rojo maduro" width={547} height={302} /></figure>
           </div>
@@ -195,7 +195,7 @@ function HomePage() {
             <h2>Curso «Del Patio al Plato»:<br /><em>paso a paso y en animación</em></h2>
             <p className="course-lead">Un curso <strong>100% animado</strong>, visual y paso a paso desde cero, para cultivar <strong>sin miedo</strong> y aunque tengas poco espacio. <strong>Videos cortos</strong>, para avanzar <strong>a tu ritmo</strong>.</p>
             <ul className="course-checks">{courseChecks.map((c, i) => <li key={i}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{c}</span></li>)}</ul>
-            <p className="course-path">Un camino ordenado para quienes empiezan su primer huerto desde cero, paso a paso y a su ritmo.</p>
+            <p className="course-path">Un camino ordenado para acompañarte desde tu primera semilla hasta tu primera cosecha.</p>
             <p className="includes-label">Lo que incluye</p>
             <ul className="course-includes">{courseIncludes.map((c, i) => <li key={i}>{c}</li>)}</ul>
           </div>
