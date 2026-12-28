@@ -1,15 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { BookOpen, Volume2, VolumeX, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { BookOpen, Play, X } from "lucide-react";
 import { Imagotipo } from "@/components/BrandMarks";
 
-const PILOT_VIDEO_SRC = "/videos/ad1_piloto_v7_fatima_mx.mp4";
+const PILOT_VIDEO_SRC = "/videos/ad1_piloto_v7_fatima_mx.mp4?v=20261228b";
 const PILOT_POSTER_SRC = "/videos/ad1_piloto_v7_fatima_mx_poster.jpg";
-
-function canHoverOpen() {
-  return typeof window !== "undefined"
-    && window.innerWidth > 760
-    && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-}
 
 export function EbookCover({
   title = "Tu Primera Cosecha",
@@ -22,20 +16,12 @@ export function EbookCover({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [open, setOpen] = useState(false);
-  const [muted, setMuted] = useState(true);
 
-  const playVideo = async (withSound: boolean) => {
+  const playFromGesture = () => {
     const video = videoRef.current;
     if (!video) return;
-    video.muted = !withSound;
-    setMuted(!withSound);
-    try {
-      await video.play();
-    } catch {
-      video.muted = true;
-      setMuted(true);
-      try { await video.play(); } catch { /* autoplay can still be blocked until a gesture */ }
-    }
+    video.muted = false;
+    void video.play();
   };
 
   const closeVideo = () => {
@@ -43,42 +29,31 @@ export function EbookCover({
     if (video) {
       video.pause();
       video.currentTime = 0;
-      video.muted = true;
     }
-    setMuted(true);
     setOpen(false);
   };
 
-  const openVideo = (withSound: boolean) => {
+  const openVideo = () => {
     setOpen(true);
-    window.requestAnimationFrame(() => {
-      void playVideo(withSound);
-      if (!canHoverOpen()) {
-        videoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
+    playFromGesture();
   };
-
-  useEffect(() => {
-    if (!open) return;
-    void playVideo(!canHoverOpen());
-  }, [open]);
 
   const cover = (
     <div
       className="ebook-cover"
       role={pilotVideo ? "button" : undefined}
       tabIndex={pilotVideo ? 0 : undefined}
-      aria-label={pilotVideo ? "Abrir el video de Fátima en la cocina" : undefined}
+      aria-expanded={pilotVideo ? open : undefined}
+      aria-label={pilotVideo ? "Ver video de Tu Primera Cosecha" : undefined}
       onClick={() => {
-        if (!pilotVideo || canHoverOpen()) return;
-        openVideo(true);
+        if (!pilotVideo || open) return;
+        openVideo();
       }}
       onKeyDown={(event) => {
         if (!pilotVideo) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          openVideo(!canHoverOpen());
+          if (!open) openVideo();
         }
       }}
     >
@@ -89,6 +64,12 @@ export function EbookCover({
       <div className="ebook-cover-copy">
         <p className="ebook-cover-title">{title}</p>
         <p className="ebook-cover-sub">{subtitle}</p>
+        {pilotVideo ? (
+          <span className="ebook-cover-play">
+            <Play size={13} strokeWidth={2.4} fill="currentColor" aria-hidden="true" />
+            Ver video
+          </span>
+        ) : null}
       </div>
       <div className="ebook-cover-logo-wrap">
         <Imagotipo className="ebook-cover-logo" eager />
@@ -99,42 +80,29 @@ export function EbookCover({
   if (!pilotVideo) return cover;
 
   return (
-    <div
-      className={`ebook-pilot-stage${open ? " is-open" : ""}`}
-      onMouseEnter={() => { if (canHoverOpen()) openVideo(false); }}
-      onMouseLeave={() => { if (canHoverOpen()) closeVideo(); }}
-    >
+    <div className={`ebook-pilot-stage${open ? " is-open" : ""}`}>
       {cover}
       <div className="ebook-pilot-player">
         <video
-          ref={videoRef}
-          muted={muted}
+          ref={(node) => {
+            videoRef.current = node;
+            if (node) node.muted = false;
+          }}
+          muted={false}
           playsInline
-          preload="metadata"
+          preload="none"
           poster={PILOT_POSTER_SRC}
-          width={1080}
-          height={1920}
-          controls={!muted || !canHoverOpen()}
-          loop
+          width={720}
+          height={1280}
+          controls
+          loop={false}
+          onEnded={() => {
+            const video = videoRef.current;
+            if (video) video.currentTime = 0;
+          }}
         >
           <source src={PILOT_VIDEO_SRC} type="video/mp4" />
         </video>
-        <button
-          type="button"
-          className="ebook-pilot-unmute"
-          onClick={(event) => {
-            event.stopPropagation();
-            const video = videoRef.current;
-            if (!video) return;
-            const nextMuted = !video.muted;
-            video.muted = nextMuted;
-            setMuted(nextMuted);
-            if (video.paused) void video.play();
-          }}
-        >
-          {muted ? <VolumeX size={16} strokeWidth={2.2} /> : <Volume2 size={16} strokeWidth={2.2} />}
-          {muted ? "Activar sonido" : "Silenciar"}
-        </button>
         <button
           type="button"
           className="ebook-pilot-close"

@@ -6,13 +6,14 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SocialLinks } from "@/components/SocialLinks";
 import { usePageChrome } from "@/hooks/usePageChrome";
-import { COURSE_PATH, EBOOK_PATH } from "@/lib/routes";
+import { CONTACTO_PATH, COURSE_PATH, EBOOK_PATH } from "@/lib/routes";
 import { submitContacto } from "@/lib/supabase_contacto";
 
 const CONTACTO_NAV = [
   { href: "/", label: "Inicio" },
   { href: EBOOK_PATH, label: "Tu Primera Cosecha" },
   { href: COURSE_PATH, label: "Curso" },
+  { href: CONTACTO_PATH, label: "Contacto" },
 ];
 
 const MENSAJE_MAX = 1000;
@@ -243,7 +244,7 @@ export default function ContactoPage() {
       </section>
     </main>
 
-    <SiteFooter links={CONTACTO_NAV} topHref="#inicio" />
+    <SiteFooter links={CONTACTO_NAV.filter(link => link.href !== CONTACTO_PATH)} topHref="#inicio" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;

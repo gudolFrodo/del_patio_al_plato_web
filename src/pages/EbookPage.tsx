@@ -6,12 +6,13 @@ import { PrivacyModal } from "@/components/PrivacyModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { usePageChrome } from "@/hooks/usePageChrome";
-import { CHECKOUT_GUIDE_PATH } from "@/lib/routes";
+import { CHECKOUT_GUIDE_PATH, CONTACTO_PATH } from "@/lib/routes";
 
 const EBOOK_NAV = [
   { href: "/", label: "Inicio" },
   { href: "#incluye", label: "Lo que incluye" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "#preguntas", label: "FAQ" },
+  { href: CONTACTO_PATH, label: "Contacto" },
   { href: CHECKOUT_GUIDE_PATH, label: "Quiero mi guía", cta: true },
 ];
 
@@ -34,7 +35,7 @@ const cards = [
 ];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "¿Necesito comprar muchas cosas?", a: <>No. El ebook empieza con <strong>la opción casera</strong>: un frasco, una charola o una maceta que quizá ya tienes en casa.</> },
+  { q: "¿Qué materiales necesito para empezar?", a: <><strong>Muy poco y fácil de conseguir.</strong> Empiezas con lo básico —un frasco de vidrio, una charola o una maceta, semillas y sustrato sencillo— y la guía te dice exactamente qué elegir según tu espacio y presupuesto.</> },
   { q: "¿Necesito experiencia previa?", a: <>Tampoco. Está pensado <strong>desde cero</strong>, con pasos cortos e ilustrados.</> },
   { q: "¿Cuánto tiempo al día necesito?", a: <>Con <strong>una revisión breve al día</strong> puedes acompañar tus germinados y revisar humedad y luz.</> },
   { q: "¿En qué formato lo recibo?", a: <>La recibes en <strong>formato digital</strong>, para leerla en tu celular, tableta o computadora.</> },
@@ -167,7 +168,7 @@ export default function EbookPage({ variant }: { variant: "cosecha" | "semilla" 
       </section>
     </main>
 
-    <SiteFooter links={EBOOK_NAV.filter(link => !link.cta)} topHref="#inicio" />
+    <SiteFooter links={EBOOK_NAV.filter(link => !link.cta && link.href !== CONTACTO_PATH)} topHref="#inicio" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;

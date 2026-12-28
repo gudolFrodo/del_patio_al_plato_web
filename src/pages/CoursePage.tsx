@@ -7,12 +7,13 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { usePageChrome } from "@/hooks/usePageChrome";
-import { CHECKOUT_COURSE_PATH } from "@/lib/routes";
+import { CHECKOUT_COURSE_PATH, CONTACTO_PATH } from "@/lib/routes";
 
 const COURSE_NAV = [
   { href: "/", label: "Inicio" },
   { href: "#temario", label: "Las fases" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "#preguntas", label: "FAQ" },
+  { href: CONTACTO_PATH, label: "Contacto" },
   { href: "#acceso-fundador", label: "Del Patieros", cta: true },
 ];
 
@@ -203,7 +204,7 @@ export default function CoursePage() {
       </section>
     </main>
 
-    <SiteFooter links={COURSE_NAV.filter(link => !link.cta)} topHref="#inicio" />
+    <SiteFooter links={COURSE_NAV.filter(link => !link.cta && link.href !== CONTACTO_PATH)} topHref="#inicio" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;

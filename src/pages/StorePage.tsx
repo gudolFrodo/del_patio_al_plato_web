@@ -8,7 +8,7 @@ import { PrivacyModal } from "@/components/PrivacyModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { usePageChrome } from "@/hooks/usePageChrome";
-import { STORE_PATH } from "@/lib/routes";
+import { CONTACTO_PATH, STORE_PATH } from "@/lib/routes";
 import { CATALOG_FILTERS, STORE_KITS, STORE_PRODUCTS, formatMxn, type CatalogFilter } from "@/lib/store";
 
 const STORE_NAV = [
@@ -16,6 +16,7 @@ const STORE_NAV = [
   { href: `${STORE_PATH}#kits`, label: "Kits" },
   { href: `${STORE_PATH}#catalogo`, label: "Catálogo" },
   { href: "/mi_primer_huerto", label: "Curso" },
+  { href: CONTACTO_PATH, label: "Contacto" },
 ];
 
 const STORE_FOOTER = [
