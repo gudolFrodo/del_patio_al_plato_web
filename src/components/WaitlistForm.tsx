@@ -113,7 +113,7 @@ export function WaitlistForm({
         {sending && <span className="spinner" aria-hidden="true" />}
         {!ready ? "Preparando formulario…" : sending ? "Guardando tu lugar…" : submitLabel} {!sending && <ArrowRight size={18} />}
       </button>
-      <p className="demo-note">Al registrarte aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Cuidamos tus datos y nos mantenemos en comunicación contigo. Si prefieres dejar de recibir nuestros mensajes, puedes darte de baja en un solo clic.</p>
+      <p className="demo-note">Al registrarte aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Cuidamos tus datos y te compartimos novedades y recursos de nuestra comunidad. Puedes darte de baja en un solo clic.</p>
     </form>
   );
 }

@@ -112,7 +112,7 @@ export function CartDrawer() {
               {sending ? "Apartando tu pedido…" : "Apartar pedido"}
             </button>
             <button type="button" className="cart-back" onClick={() => { setStep("cart"); setError(""); }}>Volver al carrito</button>
-            <p className="demo-note">Cuidamos tus datos y nos mantenemos en comunicación contigo para confirmar esta reserva. Si prefieres dejar de recibir nuestros mensajes, puedes darte de baja en un solo clic. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</p>
+            <p className="demo-note">Cuidamos tus datos y te compartimos novedades y recursos de nuestra comunidad. Puedes darte de baja en un solo clic. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</p>
           </form>
         ) : (
           <>
