@@ -229,7 +229,7 @@ export default function App() {
     <main id="contenido">
       <section className="hero wrap hero-enter" id="inicio">
         <div className="hero-copy">
-          <p className="hero-eyebrow"><HeroLeaf /><span>Pequeños espacios, <strong>grandes raíces</strong></span></p>
+          <p className="hero-eyebrow"><span className="hero-eyebrow-dash" aria-hidden="true" /><span><em>Pequeños espacios,</em> <strong>grandes raíces</strong></span><HeroLeaf /></p>
           <h1 className="hero-title"><span className="hero-brand">Del Patio al Plato</span><span className="hero-huertos">Huertos Urbanos</span></h1>
           <p className="hero-lead">Tu comida puede empezar mucho más cerca de ti.</p>
           <p className="hero-description">Cultiva en casa una parte de lo que comes, aunque tengas poco espacio. En un balcón, patio, azotea o la ventana de tu cocina — paso a paso, en videos cortos y animados.</p>

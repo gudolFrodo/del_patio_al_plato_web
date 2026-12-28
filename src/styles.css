@@ -78,10 +78,12 @@ em { font-style: italic; color: #C85A32; font-weight: 600; }
 .hero { display: grid; grid-template-columns: 1.18fr .82fr; gap: 48px; align-items: center; padding-top: 44px; padding-bottom: 52px; background: #FFFFFF; }
 .hero-enter { animation: heroFade .3s ease-out both; }
 @keyframes heroFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-family: var(--serif); font-style: normal; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -.2px; color: #C85A32; }
-.hero-eyebrow .hero-leaf { width: 18px; height: 18px; flex: none; color: #C85A32; }
-.hero-eyebrow span { color: #C85A32; font-style: normal; }
-.hero-eyebrow strong { font-weight: 700; font-style: normal; color: #C85A32; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-family: var(--serif); font-style: normal; font-weight: 500; font-size: 15px; line-height: 1.25; letter-spacing: -.1px; color: #C85A32; }
+.hero-eyebrow-dash { width: 22px; height: 1.5px; flex: none; background: #C85A32; }
+.hero-eyebrow .hero-leaf { width: 15px; height: 15px; flex: none; color: #428036; }
+.hero-eyebrow span { color: #C85A32; }
+.hero-eyebrow em { font-style: italic; font-weight: 500; color: #C85A32; }
+.hero-eyebrow strong { font-weight: 700; font-style: normal; color: #428036; }
 h1.hero-title { display: flex; flex-direction: column; gap: 4px; margin: 0 0 18px; font-family: var(--serif); font-style: normal; font-weight: 600; letter-spacing: -1.1px; line-height: 1.05; }
 .hero-brand { font-family: var(--serif); font-style: normal; font-weight: 600; color: #1B4332; font-size: clamp(40px, 4.5vw, 58px); }
 .hero-huertos { font-family: var(--serif); font-style: normal; font-weight: 600; color: #428036; font-size: clamp(32px, 3.5vw, 46px); }
@@ -107,8 +109,8 @@ h1.hero-title { display: flex; flex-direction: column; gap: 4px; margin: 0 0 18p
 .hero-photo { position: absolute; right: -10px; bottom: -34px; width: 42%; aspect-ratio: 518 / 512; border-radius: 18px; overflow: hidden; border: 6px solid var(--cream); box-shadow: 0 14px 30px rgba(27,67,50,.16); background: #F3EFE4; }
 .hero-photo img { object-fit: contain; }
 
-.manifesto-strip { background: #FAF7F0; color: #3E4C45; display: flex; justify-content: center; align-items: center; gap: 26px; padding: 18px 24px; font-family: var(--serif); font-style: italic; font-size: clamp(17px, 1.6vw, 22px); text-align: center; border-top: 1px solid #E4DDCF; border-bottom: 1px solid #E4DDCF; }
-.strip-dot { color: #C85A32; font-style: normal; }
+.manifesto-strip { background: #1B4332; color: #FAF7F0; display: flex; justify-content: center; align-items: center; gap: 26px; padding: 18px 24px; font-family: var(--serif); font-style: italic; font-size: clamp(17px, 1.6vw, 22px); text-align: center; }
+.strip-dot { color: #D9A441; font-style: normal; }
 
 /* Historia */
 .story-heading { display: grid; grid-template-columns: 1fr 1.05fr 300px; gap: 40px; align-items: center; }
@@ -341,7 +343,8 @@ legend span { font-weight: 600; color: #3E4C45; }
   .site-header nav a { padding: 10px 4px; }
   .site-header nav .nav-cta { text-align: center; margin-top: 6px; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 28px; padding-bottom: 40px; }
-  .hero-eyebrow { margin-bottom: 12px; font-size: 16px; }
+  .hero-eyebrow { margin-bottom: 12px; font-size: 14px; }
+  .hero-eyebrow-dash { width: 18px; }
   h1.hero-title { margin-bottom: 14px; letter-spacing: -.8px; }
   .hero-brand { font-size: clamp(34px, 9vw, 42px); }
   .hero-huertos { font-size: clamp(26px, 7.2vw, 32px); }
