@@ -112,7 +112,7 @@ export function CartDrawer() {
               {sending ? "Apartando tu pedido…" : "Apartar pedido"}
             </button>
             <button type="button" className="cart-back" onClick={() => { setStep("cart"); setError(""); }}>Volver al carrito</button>
-            <p className="demo-note">En Del Patio al Plato nos comprometemos a proteger tus datos porque sabemos lo importante que es tu privacidad y tu tranquilidad. Tu información se queda bajo nuestro resguardo y te escribimos para confirmar esta reserva de Soluciones DPaP. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</p>
+            <p className="demo-note">Cuidamos tus datos y nos mantenemos en comunicación contigo para confirmar esta reserva. Si prefieres dejar de recibir nuestros mensajes, puedes darte de baja en un solo clic. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</p>
           </form>
         ) : (
           <>

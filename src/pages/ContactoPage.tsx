@@ -134,7 +134,7 @@ export default function ContactoPage() {
           <ul className="contacto-points">
             <li><i aria-hidden="true" /><span>Un espacio cercano para hablar de tu huerto en casa.</span></li>
             <li><i aria-hidden="true" /><span>Tu mensaje llega directo a la comunidad de patieros.</span></li>
-            <li><i aria-hidden="true" /><span>En Del Patio al Plato nos comprometemos a proteger tus datos. Tu información se queda bajo nuestro resguardo y te escribimos para responderte.</span></li>
+            <li><i aria-hidden="true" /><span>Cuidamos tus datos y nos mantenemos en comunicación contigo. Puedes darte de baja en un solo clic.</span></li>
           </ul>
         </div>
 
@@ -234,7 +234,7 @@ export default function ContactoPage() {
                 {sending && <span className="spinner" aria-hidden="true" />}
                 {!ready ? "Preparando formulario…" : sending ? "Enviando tu mensaje…" : "Enviar mensaje"} {!sending && <ArrowRight size={18} />}
               </button>
-              <p className="demo-note">Al enviar aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. En Del Patio al Plato nos comprometemos a proteger tus datos porque sabemos lo importante que es tu privacidad y tu tranquilidad. Tu información se queda bajo nuestro resguardo y te escribimos para responderte. Además, puedes ajustar tus preferencias o salir cuando quieras.</p>
+              <p className="demo-note">Al enviar aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Cuidamos tus datos y nos mantenemos en comunicación contigo. Si prefieres dejar de recibir nuestros mensajes, puedes darte de baja en un solo clic.</p>
             </form>
           )}
         </div>
