@@ -229,19 +229,14 @@ export default function App() {
     <main id="contenido">
       <section className="hero wrap hero-enter" id="inicio">
         <div className="hero-copy">
-          <p className="hero-eyebrow"><HeroLeaf /><span>Del Patio al Plato · Huertos Urbanos</span></p>
-          <h1 className="hero-title">Pequeños espacios, <strong>grandes raíces</strong></h1>
-          <p className="hero-lead"><strong>Tu comida puede empezar mucho más cerca de ti.</strong></p>
+          <p className="hero-eyebrow"><HeroLeaf /><span>Pequeños espacios, <strong>grandes raíces</strong></span></p>
+          <h1 className="hero-title"><span className="hero-brand">Del Patio al Plato</span><span className="hero-huertos">Huertos Urbanos</span></h1>
+          <p className="hero-lead">Tu comida puede empezar mucho más cerca de ti.</p>
           <p className="hero-description">Cultiva en casa una parte de lo que comes, aunque tengas poco espacio. En un balcón, patio, azotea o la ventana de tu cocina — paso a paso, en videos cortos y animados.</p>
           <div className="hero-actions">
             <a className="button hero-primary" href="#curso">Ir al curso <ArrowRight size={18} /></a>
             <a className="button secondary-button" href="#acceso-fundador">Acceso fundador</a>
           </div>
-          <ul className="hero-trust">
-            <li><i aria-hidden="true" /> Sin kit obligatorio · primero lo casero</li>
-            <li><i aria-hidden="true" /> Una revisión breve al día</li>
-            <li><i aria-hidden="true" /> Primera cosecha en 5–7 días</li>
-          </ul>
         </div>
         <div className="hero-art">
           <div className="art-arch">
@@ -386,7 +381,7 @@ export default function App() {
         <div className="store-head reveal">
           <div>
             <p className="eyebrow"><span className="brand-name">Del Patio al Plato</span> Soluciones</p>
-            <h2><span className="brand-name">Del Patio al Plato</span> te soluciona <span className="coming-tag"><span /> Próximamente</span></h2>
+            <h2><span className="brand-name">Del Patio al Plato</span> Soluciones <span className="coming-tag"><span /> Próximamente</span></h2>
             <p className="section-description">Primero aprendes a hacerlo <b>con lo que ya tienes en casa</b>: un frasco, una charola, una maceta. Y cuando quieras <b>ahorrarte vueltas</b>, <span className="brand-name">Del Patio al Plato</span> te soluciona lo esencial para cada etapa. <b>Sin obligaciones.</b></p>
           </div>
           <div className="store-photos">

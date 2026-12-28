@@ -99,9 +99,29 @@ function clampPos(x: number, y: number, size = launcherSize()): ChatPos {
   };
 }
 
+function dockPos(edge: DockEdge, y: number, size = launcherSize()): ChatPos {
+  const peek = Math.round(size * 0.35);
+  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - VIEW_PAD);
+  return {
+    x: edge === "left" ? peek - size : window.innerWidth - peek,
+    y: Math.min(Math.max(VIEW_PAD, y), maxY),
+  };
+}
+
+function nearestEdge(x: number, size = launcherSize()): DockEdge {
+  return x + size / 2 < window.innerWidth / 2 ? "left" : "right";
+}
+
+function snapIfNearEdge(pos: ChatPos, size = launcherSize()): ChatPos {
+  const snapZone = 56;
+  if (pos.x <= snapZone) return clampPos(20, pos.y, size);
+  if (pos.x + size >= window.innerWidth - snapZone) return clampPos(window.innerWidth - size - 20, pos.y, size);
+  return pos;
+}
+
 function defaultPos(): ChatPos {
   const size = launcherSize();
-  const inset = window.innerWidth <= 760 ? 12 : 20;
+  const inset = 20;
   return clampPos(window.innerWidth - size - inset, window.innerHeight - size - inset, size);
 }
 
@@ -135,7 +155,7 @@ export function GardenChatWidget() {
   const [input, setInput] = useState("");
   const [hidden, setHidden] = useState(false);
   const [edge, setEdge] = useState<DockEdge>("right");
-  const [pos, setPos] = useState<ChatPos>({ x: 0, y: 0 });
+  const [pos, setPos] = useState<ChatPos>(() => (typeof window === "undefined" ? { x: 0, y: 0 } : defaultPos()));
   const [ready, setReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([
@@ -165,7 +185,7 @@ export function GardenChatWidget() {
     const next = stored ? clampPos(stored.x, stored.y) : defaultPos();
     setPos(next);
     setHidden(Boolean(stored?.hidden));
-    setEdge(stored?.edge ?? (next.x + launcherSize() / 2 < window.innerWidth / 2 ? "left" : "right"));
+    setEdge(stored?.edge ?? "right");
     setReady(true);
   }, []);
 
@@ -185,7 +205,7 @@ export function GardenChatWidget() {
   };
 
   const hideWidget = () => {
-    const nextEdge: DockEdge = posRef.current.x + launcherSize() / 2 < window.innerWidth / 2 ? "left" : "right";
+    const nextEdge = nearestEdge(posRef.current.x);
     setOpen(false);
     setHidden(true);
     setEdge(nextEdge);
@@ -193,8 +213,10 @@ export function GardenChatWidget() {
   };
 
   const restoreWidget = () => {
+    const restored = clampPos(posRef.current.x, posRef.current.y);
+    setPos(restored);
     setHidden(false);
-    persistNow(posRef.current, false, edgeRef.current);
+    persistNow(restored, false, edgeRef.current);
   };
 
   const onLauncherPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -227,8 +249,8 @@ export function GardenChatWidget() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     drag.pointerId = -1;
     if (drag.moved) {
-      const next = clampPos(posRef.current.x, posRef.current.y);
-      const nextEdge: DockEdge = next.x + launcherSize() / 2 < window.innerWidth / 2 ? "left" : "right";
+      const next = snapIfNearEdge(clampPos(posRef.current.x, posRef.current.y));
+      const nextEdge = nearestEdge(next.x);
       setPos(next);
       setEdge(nextEdge);
       persistNow(next, false, nextEdge);
@@ -269,30 +291,18 @@ export function GardenChatWidget() {
 
   if (!ready) return null;
 
-  if (hidden) {
-    return (
-      <button
-        type="button"
-        className={`dpap-chat-dock is-${edge}`}
-        onClick={restoreWidget}
-        aria-label="Mostrar asistente Del Patio al Plato"
-      >
-        <img src="/logo_dpap_isotipo.png" alt="" width={18} height={18} />
-      </button>
-    );
-  }
-
   const size = typeof window === "undefined" ? 62 : launcherSize();
-  const panelBelow = pos.y < window.innerHeight / 2;
-  const panelLeft = pos.x < window.innerWidth / 2;
+  const docked = hidden ? dockPos(edge, pos.y, size) : pos;
+  const panelBelow = docked.y < window.innerHeight / 2;
+  const panelLeft = docked.x < window.innerWidth / 2;
 
   return (
     <div
-      className={`dpap-chat-root${dragging ? " is-dragging" : ""}${panelBelow ? " panel-below" : ""}${panelLeft ? " panel-left" : " panel-right"}`}
-      style={{ left: pos.x, top: pos.y }}
+      className={`dpap-chat-root${dragging ? " is-dragging" : ""}${hidden ? ` is-docked is-${edge}` : ""}${panelBelow ? " panel-below" : ""}${panelLeft ? " panel-left" : " panel-right"}`}
+      style={{ left: docked.x, top: docked.y }}
       aria-live="polite"
     >
-      {open && (
+      {open && !hidden && (
         <section className="dpap-chat-panel" role="dialog" aria-label="Asistente Del Patio al Plato">
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
@@ -361,26 +371,26 @@ export function GardenChatWidget() {
       <div className="dpap-chat-launcher-wrap" style={{ width: size, height: size }}>
         <button
           type="button"
-          className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}`}
-          onPointerDown={onLauncherPointerDown}
-          onPointerMove={onLauncherPointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-          onClick={onLauncherClick}
+          className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}${hidden ? " is-docked" : ""}`}
+          onPointerDown={hidden ? undefined : onLauncherPointerDown}
+          onPointerMove={hidden ? undefined : onLauncherPointerMove}
+          onPointerUp={hidden ? undefined : endDrag}
+          onPointerCancel={hidden ? undefined : endDrag}
+          onClick={hidden ? restoreWidget : onLauncherClick}
           aria-expanded={open}
-          aria-label={open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
+          aria-label={hidden ? "Mostrar asistente Del Patio al Plato" : open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
         >
           <span className="dpap-launcher-ring" aria-hidden="true" />
           <img src="/logo_dpap_isotipo.png" alt="Asistente Del Patio al Plato" width={36} height={36} />
         </button>
-        <button
+        {!hidden && <button
           type="button"
           className="dpap-chat-hide"
           onClick={hideWidget}
           aria-label="Esconder asistente"
         >
           <X size={12} strokeWidth={2.6} />
-        </button>
+        </button>}
       </div>
     </div>
   );
