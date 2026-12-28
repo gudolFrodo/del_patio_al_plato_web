@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Check } from "lucide-react";
+import { GardenChatWidget } from "@/components/GardenChatWidget";
 import { PrivacyModal } from "@/components/PrivacyModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -10,18 +11,18 @@ import { CHECKOUT_COURSE_PATH, CHECKOUT_GUIDE_PATH, COURSE_PATH, EBOOK_PATH } fr
 type Offer = "course" | "guide";
 
 const COURSE_ITEMS = [
-  "92 videos animados cortos, de 3 a 8 minutos, en 13 módulos.",
-  "Más de 50 guías descargables y listas para imprimir.",
-  "Repasos prácticos, 13 insignias de avance y certificado.",
-  "Acceso inmediato a todo el curso.",
-  "Garantía de satisfacción de 30 días.",
+  <><strong>92 videos animados cortos</strong> en 13 módulos.</>,
+  <><strong>Más de 50 guías descargables</strong> y listas para imprimir.</>,
+  <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
+  <><strong>Acceso inmediato a todo el curso.</strong></>,
+  <><strong>Garantía de satisfacción de 30 días.</strong></>,
 ];
 
 const GUIDE_ITEMS = [
-  "Guía digital para leer en celular, tableta o computadora.",
-  "Paso a paso de germinados en frasco y microgreens.",
-  "Fichas de cultivo, calendario para México y listas imprimibles.",
-  "Garantía de satisfacción de 30 días.",
+  <>Guía digital para leer en <strong>celular, tableta o computadora</strong>.</>,
+  <>Paso a paso de <strong>germinados en frasco y microgreens</strong>.</>,
+  <>Fichas de cultivo, <strong>calendario para México</strong> y listas imprimibles.</>,
+  <><strong>Garantía de satisfacción de 30 días.</strong></>,
 ];
 
 export default function CheckoutPage({ offer }: { offer: Offer }) {
@@ -63,8 +64,8 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
         <h1>{isCourse ? "Mi primer huerto en casa" : "Tu primer brote"}</h1>
         <p className="checkout-lead">
           {isCourse
-            ? "Completa tus datos para apartar tu Acceso fundador al curso."
-            : "Completa tus datos para pedir la guía digital."}
+            ? <>Completa tus datos para apartar tu <strong>Acceso fundador</strong> al curso.</>
+            : <>Completa tus datos para pedir la <strong>guía digital</strong>.</>}
         </p>
       </section>
 
@@ -73,8 +74,8 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
           <p className="eyebrow"><span /> Lo que recibes</p>
           <h2>{isCourse ? "Curso «Mi primer huerto en casa»" : "Ebook «Tu primer brote»"}</h2>
           <ul className="checkout-list">
-            {(isCourse ? COURSE_ITEMS : GUIDE_ITEMS).map(item => (
-              <li key={item}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{item}</span></li>
+            {(isCourse ? COURSE_ITEMS : GUIDE_ITEMS).map((item, i) => (
+              <li key={i}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{item}</span></li>
             ))}
           </ul>
           {isCourse ? (
@@ -94,7 +95,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
           <a className="checkout-back" href={backHref}>{isCourse ? "← Volver a la página del curso" : "← Volver a la página de la guía"}</a>
         </article>
 
-        <article className="checkout-card">
+        <article className="checkout-card" id="datos">
           <p className="eyebrow"><span /> Tus datos</p>
           <div className="form-panel checkout-form-panel">
             <WaitlistForm
@@ -109,5 +110,6 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
 
     <SiteFooter links={nav.filter(link => !link.cta)} topHref="#contenido" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
+    <GardenChatWidget />
   </>;
 }

@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowRight, Send, X } from "lucide-react";
-import { isCheckoutPath } from "@/lib/routes";
+import { ArrowRight, Minus, Send, X } from "lucide-react";
+import {
+  CHECKOUT_GUIDE_PATH,
+  COURSE_PATH,
+  EBOOK_PATH,
+  isCheckoutPath,
+  isCoursePath,
+  isEbookPath,
+  isGuideCheckoutPath,
+  isSeedPath,
+  normalizePath,
+} from "@/lib/routes";
 
 type ChatMsg = {
   id: number;
@@ -22,6 +32,8 @@ type StoredChat = { x: number; y: number; hidden: boolean; edge: DockEdge };
 const STORAGE_KEY = "dpap-chat-widget";
 const DRAG_THRESHOLD = 6;
 const VIEW_PAD = 8;
+const FRICTION = 0.92;
+const MIN_INERTIA = 0.18;
 
 const QUICK_TOPICS: QuickTopic[] = [
   {
@@ -33,7 +45,7 @@ const QUICK_TOPICS: QuickTopic[] = [
   {
     label: "¿Qué incluye el curso?",
     reply:
-      "Son 92 videos animados cortos (3–8 min) en 13 módulos desde cero, 20 infografías «Hazlo tú» + 1 guía de bono, calendario de siembra para México, plano de cajón 60×60 cm, repasos prácticos, 13 insignias de avance y certificado, acceso de por vida y garantía de 30 días.",
+      "Son 92 videos animados cortos en 13 módulos desde cero, 20 infografías «Hazlo tú» + 1 guía extra, calendario de siembra para México, plano de cajón 60×60 cm, repasos prácticos, 13 insignias de avance y certificado, y garantía de 30 días.",
     cta: { label: "Ir al curso", href: "#curso" },
   },
   {
@@ -69,14 +81,14 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
   if (/cosecha|d[ií]as|tiempo|cu[aá]nto|tarda|minuto|diario|revisi[oó]n/.test(q)) {
     return {
       reply:
-        "Con una revisión breve al día basta. Cosechas germinados en 5–7 días, microgreens en 7–14 días y cilantro en 21–28 días. Los videos duran de 3 a 8 minutos para ir a tu ritmo.",
+        "Con una revisión breve al día basta. Cosechas germinados en 5–7 días, microgreens en 7–14 días y cilantro en 21–28 días. Los videos cortos te dejan avanzar a tu ritmo.",
       cta: { label: "Ir al curso", href: "#curso" },
     };
   }
   if (/precio|costo|cuesta|pagar|garant[ií]a|curso|m[oó]dulo|incluye|inscri|certificado|vida/.test(q)) {
     return {
       reply:
-        "El curso incluye 92 videos animados en 13 módulos, 20 infografías «Hazlo tú» + 1 guía de bono, repasos prácticos, 13 insignias de avance y certificado, acceso de por vida y garantía de 30 días.",
+        "El curso incluye 92 videos animados cortos en 13 módulos, 20 infografías «Hazlo tú» + 1 guía extra, repasos prácticos, 13 insignias de avance y certificado, y garantía de 30 días.",
       cta: { label: "Ir al curso", href: "#curso" },
     };
   }
@@ -87,8 +99,12 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
   };
 }
 
+function currentPath() {
+  return typeof window === "undefined" ? "/" : normalizePath(window.location.pathname);
+}
+
 function onCoursePage() {
-  return typeof window !== "undefined" && window.location.pathname.includes("mi_primer_huerto");
+  return isCoursePath(currentPath());
 }
 
 function courseSafeReply(reply: string) {
@@ -97,9 +113,33 @@ function courseSafeReply(reply: string) {
 }
 
 function resolveChatHref(href: string) {
-  if (!onCoursePage()) return href;
-  if (href === "#curso") return "#temario";
-  if (href === "#como-funciona" || href === "#soluciones") return `/${href}`;
+  const path = currentPath();
+  if (href.startsWith("http") || href.startsWith("mailto:")) return href;
+
+  if (isCoursePath(path)) {
+    if (href === "#curso") return "#temario";
+    if (href === "#acceso-fundador") return "#acceso-fundador";
+    if (href === "#como-funciona" || href === "#soluciones" || href === "#preguntas") return `/${href}`;
+    return href;
+  }
+
+  if (isEbookPath(path) || isSeedPath(path)) {
+    if (href === "#curso") return COURSE_PATH;
+    if (href === "#acceso-fundador") return CHECKOUT_GUIDE_PATH;
+    if (href === "#como-funciona") return "/#como-funciona";
+    if (href === "#soluciones") return "#incluye";
+    if (href === "#preguntas") return "#preguntas";
+    return href;
+  }
+
+  if (isCheckoutPath(path)) {
+    if (href === "#curso") return isGuideCheckoutPath(path) ? EBOOK_PATH : COURSE_PATH;
+    if (href === "#acceso-fundador") return "#datos";
+    if (href === "#como-funciona") return "/#como-funciona";
+    if (href === "#soluciones") return "/#soluciones";
+    return href.startsWith("#") ? `/${href}` : href;
+  }
+
   return href;
 }
 
@@ -117,7 +157,7 @@ function clampPos(x: number, y: number, size = launcherSize()): ChatPos {
 }
 
 function dockPos(edge: DockEdge, y: number, size = launcherSize()): ChatPos {
-  const peek = Math.round(size * 0.35);
+  const peek = Math.max(18, Math.round(size * 0.38));
   const maxY = Math.max(VIEW_PAD, window.innerHeight - size - VIEW_PAD);
   return {
     x: edge === "left" ? peek - size : window.innerWidth - peek,
@@ -127,13 +167,6 @@ function dockPos(edge: DockEdge, y: number, size = launcherSize()): ChatPos {
 
 function nearestEdge(x: number, size = launcherSize()): DockEdge {
   return x + size / 2 < window.innerWidth / 2 ? "left" : "right";
-}
-
-function snapIfNearEdge(pos: ChatPos, size = launcherSize()): ChatPos {
-  const snapZone = 56;
-  if (pos.x <= snapZone) return clampPos(20, pos.y, size);
-  if (pos.x + size >= window.innerWidth - snapZone) return clampPos(window.innerWidth - size - 20, pos.y, size);
-  return pos;
 }
 
 function defaultPos(): ChatPos {
@@ -188,22 +221,45 @@ export function GardenChatWidget() {
     startY: 0,
     origX: 0,
     origY: 0,
+    lastX: 0,
+    lastY: 0,
+    lastT: 0,
+    vx: 0,
+    vy: 0,
     moved: false,
   });
   const posRef = useRef(pos);
   const hiddenRef = useRef(hidden);
   const edgeRef = useRef(edge);
+  const inertiaRef = useRef<number | null>(null);
   posRef.current = pos;
   hiddenRef.current = hidden;
   edgeRef.current = edge;
 
+  const persistNow = (nextPos: ChatPos, nextHidden = hiddenRef.current, nextEdge = edgeRef.current) => {
+    writeStored({ ...nextPos, hidden: nextHidden, edge: nextEdge });
+  };
+
+  const stopInertia = () => {
+    if (inertiaRef.current != null) {
+      cancelAnimationFrame(inertiaRef.current);
+      inertiaRef.current = null;
+    }
+  };
+
   useEffect(() => {
-    // Always pin to the bottom-right corner. Ignore any saved drag coordinates
-    // so a position stored on another viewport cannot land on the header or a card.
-    setPos(defaultPos());
-    setHidden(false);
-    setEdge("right");
+    const stored = readStored();
+    if (stored) {
+      const nextEdge = stored.edge;
+      const restored = stored.hidden ? dockPos(nextEdge, stored.y) : clampPos(stored.x, stored.y);
+      setPos(restored);
+      setHidden(stored.hidden);
+      setEdge(nextEdge);
+    } else {
+      setPos(defaultPos());
+    }
     setReady(true);
+    return () => stopInertia();
   }, []);
 
   useEffect(() => {
@@ -212,38 +268,77 @@ export function GardenChatWidget() {
   }, [ready, pos, hidden, edge]);
 
   useEffect(() => {
-    const onResize = () => setPos((prev) => clampPos(prev.x, prev.y));
+    const onResize = () => {
+      setPos((prev) => (hiddenRef.current ? dockPos(edgeRef.current, prev.y) : clampPos(prev.x, prev.y)));
+    };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const persistNow = (nextPos: ChatPos, nextHidden = hiddenRef.current, nextEdge = edgeRef.current) => {
-    writeStored({ ...nextPos, hidden: nextHidden, edge: nextEdge });
-  };
-
   const hideWidget = () => {
+    stopInertia();
     const nextEdge = nearestEdge(posRef.current.x);
+    const docked = dockPos(nextEdge, posRef.current.y);
     setOpen(false);
     setHidden(true);
     setEdge(nextEdge);
-    persistNow(posRef.current, true, nextEdge);
+    setPos(docked);
+    persistNow(docked, true, nextEdge);
   };
 
   const restoreWidget = () => {
-    const restored = clampPos(posRef.current.x, posRef.current.y);
+    const restored = clampPos(
+      edgeRef.current === "left" ? 20 : window.innerWidth - launcherSize() - 20,
+      posRef.current.y,
+    );
     setPos(restored);
     setHidden(false);
     persistNow(restored, false, edgeRef.current);
   };
 
+  const runInertia = (vx: number, vy: number) => {
+    stopInertia();
+    let x = posRef.current.x;
+    let y = posRef.current.y;
+    let velX = vx;
+    let velY = vy;
+    const step = () => {
+      velX *= FRICTION;
+      velY *= FRICTION;
+      x += velX;
+      y += velY;
+      const next = clampPos(x, y);
+      if (next.x !== x) velX = 0;
+      if (next.y !== y) velY = 0;
+      x = next.x;
+      y = next.y;
+      setPos(next);
+      if (Math.hypot(velX, velY) > MIN_INERTIA) {
+        inertiaRef.current = requestAnimationFrame(step);
+      } else {
+        inertiaRef.current = null;
+        persistNow(next, false, nearestEdge(next.x));
+        setEdge(nearestEdge(next.x));
+      }
+    };
+    inertiaRef.current = requestAnimationFrame(step);
+  };
+
   const onLauncherPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (hiddenRef.current) return;
     if (e.button !== 0 && e.pointerType === "mouse") return;
+    stopInertia();
     dragRef.current = {
       pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
       origX: posRef.current.x,
       origY: posRef.current.y,
+      lastX: e.clientX,
+      lastY: e.clientY,
+      lastT: performance.now(),
+      vx: 0,
+      vy: 0,
       moved: false,
     };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -254,9 +349,17 @@ export function GardenChatWidget() {
     if (drag.pointerId !== e.pointerId) return;
     const dx = e.clientX - drag.startX;
     const dy = e.clientY - drag.startY;
+    const now = performance.now();
+    const dt = Math.max(8, now - drag.lastT);
+    drag.vx = ((e.clientX - drag.lastX) / dt) * 16;
+    drag.vy = ((e.clientY - drag.lastY) / dt) * 16;
+    drag.lastX = e.clientX;
+    drag.lastY = e.clientY;
+    drag.lastT = now;
     if (!drag.moved && Math.hypot(dx, dy) <= DRAG_THRESHOLD) return;
     drag.moved = true;
     setDragging(true);
+    setOpen(false);
     setPos(clampPos(drag.origX + dx, drag.origY + dy));
   };
 
@@ -266,16 +369,21 @@ export function GardenChatWidget() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     drag.pointerId = -1;
     if (drag.moved) {
-      const next = snapIfNearEdge(clampPos(posRef.current.x, posRef.current.y));
+      const next = clampPos(posRef.current.x, posRef.current.y);
       const nextEdge = nearestEdge(next.x);
       setPos(next);
       setEdge(nextEdge);
       persistNow(next, false, nextEdge);
+      if (Math.hypot(drag.vx, drag.vy) > 0.6) runInertia(drag.vx, drag.vy);
     }
     setDragging(false);
   };
 
   const onLauncherClick = () => {
+    if (hiddenRef.current) {
+      restoreWidget();
+      return;
+    }
     if (dragRef.current.moved) {
       dragRef.current.moved = false;
       return;
@@ -307,16 +415,18 @@ export function GardenChatWidget() {
   };
 
   if (!ready) return null;
-  if (typeof window !== "undefined" && isCheckoutPath(window.location.pathname)) return null;
 
   const size = typeof window === "undefined" ? 62 : launcherSize();
+  const panelLeft = pos.x + size / 2 < (typeof window === "undefined" ? 0 : window.innerWidth / 2);
+  const panelBelow = pos.y < 280;
 
   return (
     <div
-      className="dpap-chat-root panel-right"
+      className={`dpap-chat-root${panelLeft ? " panel-left" : " panel-right"}${panelBelow ? " panel-below" : ""}${dragging ? " is-dragging" : ""}${hidden ? ` is-docked is-${edge}` : ""}`}
+      style={{ left: pos.x, top: pos.y, width: size, height: size, right: "auto", bottom: "auto" }}
       aria-live="polite"
     >
-      {open && (
+      {open && !hidden && (
         <section className="dpap-chat-panel" role="dialog" aria-label="Asistente Del Patio al Plato">
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
@@ -383,12 +493,30 @@ export function GardenChatWidget() {
       )}
 
       <div className="dpap-chat-launcher-wrap" style={{ width: size, height: size }}>
+        {!hidden && (
+          <button
+            type="button"
+            className="dpap-chat-hide"
+            aria-label="Esconder asistente"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              hideWidget();
+            }}
+          >
+            <Minus size={14} />
+          </button>
+        )}
         <button
           type="button"
-          className={`dpap-chat-launcher${open ? " is-open" : ""}`}
-          onClick={() => setOpen(v => !v)}
+          className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}${hidden ? " is-docked" : ""}`}
+          onPointerDown={onLauncherPointerDown}
+          onPointerMove={onLauncherPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onClick={onLauncherClick}
           aria-expanded={open}
-          aria-label={open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
+          aria-label={hidden ? "Mostrar asistente Del Patio al Plato" : open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
         >
           <span className="dpap-launcher-ring" aria-hidden="true" />
           <img src="/logo_dpap_isotipo.png" alt="Asistente Del Patio al Plato" width={36} height={36} />

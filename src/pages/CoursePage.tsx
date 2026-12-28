@@ -19,38 +19,46 @@ const COURSE_NAV = [
 const phases = [
   {
     kicker: "Fase 1 · De la semilla a la raíz",
-    text: "Prepara tu espacio, un sustrato vivo y recipientes simples para empezar con el pie derecho desde el primer día.",
+    image: "/ilustraciones_fases/fase_1_semilla_raiz.webp",
+    alt: "Ilustración botánica de una semilla que echa raíz",
+    text: <>Prepara tu <strong>espacio</strong>, un sustrato vivo y recipientes simples para empezar con el pie derecho desde el primer día.</>,
   },
   {
     kicker: "Fase 2 · De la raíz al brote",
-    text: "Tus primeras siembras, germinados en frasco y brotes frescos listos para cortar en pocos días.",
+    image: "/ilustraciones_fases/fase_2_raiz_brote.webp",
+    alt: "Ilustración botánica de una raíz que se convierte en brote",
+    text: <>Tus primeras siembras, <strong>germinados en frasco</strong> y brotes frescos listos para cortar en pocos días.</>,
   },
   {
     kicker: "Fase 3 · Del brote a la cosecha",
-    text: "Riego sin ahogar, sol real y cuidado natural de tus plantas para verlas crecer fuertes y sanas.",
+    image: "/ilustraciones_fases/fase_3_brote_cosecha.webp",
+    alt: "Ilustración botánica de una planta que llega a la cosecha",
+    text: <>Riego sin ahogar, <strong>sol real</strong> y cuidado natural de tus plantas para verlas crecer fuertes y sanas.</>,
   },
   {
     kicker: "Fase 4 · De tu patio a tu plato",
-    text: "Cosecha continua, semillas propias y un huerto que se sostiene solo temporada tras temporada.",
+    image: "/ilustraciones_fases/fase_4_patio_plato.webp",
+    alt: "Ilustración de cosecha en un plato, del patio a la mesa",
+    text: <>Cosecha continua, <strong>semillas propias</strong> y un huerto que se sostiene solo temporada tras temporada.</>,
   },
 ];
 
 const includes = [
-  "92 videos animados cortos, de 3 a 8 minutos, en 13 módulos.",
-  "Más de 50 guías descargables y listas para imprimir.",
-  "Repasos prácticos, 13 insignias de avance y certificado.",
-  "Acceso inmediato a todo el curso, a tu ritmo y en tu espacio.",
-  "Garantía de satisfacción de 30 días.",
-  "Orientación opcional con Del Patio al Plato Soluciones.",
+  <><strong>92 videos animados cortos</strong> en 13 módulos.</>,
+  <><strong>Más de 50 guías descargables</strong> y listas para imprimir.</>,
+  <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
+  <><strong>Acceso inmediato a todo el curso</strong>, a tu ritmo y en tu espacio.</>,
+  <><strong>Garantía de satisfacción de 30 días.</strong></>,
+  <>Orientación opcional con <strong>Del Patio al Plato Soluciones</strong>.</>,
 ];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "¿Necesito experiencia previa?", a: <>No. El curso está hecho <b>desde cero</b>, con un camino ordenado y videos cortos de 3 a 8 minutos.</> },
-  { q: "¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <b>un balcón, un patio, una azotea o la ventana de tu cocina</b>.</> },
-  { q: "¿Cuánto tiempo me toma al día?", a: <>Con <b>una revisión breve al día</b> basta. Cada video dura entre <b>3 y 8 minutos</b>, así que avanzas a tu propio ritmo.</> },
-  { q: "¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <b>microgreens de rábano, 8–12 días</b> · <b>cilantro, 21–28 días</b>. Los germinados en frasco suelen verse en 5–7 días.</>, safety: true },
-  { q: "¿Cuándo puedo empezar?", a: <>Tienes <b>acceso inmediato a todo el curso</b>, para volver a cada módulo cuando lo necesites.</> },
-  { q: "¿Qué pasa si no es para mí?", a: <>Tienes <b>garantía de 30 días</b>. Si el curso no es para ti, te devolvemos tu pago.</> },
+  { q: "¿Necesito experiencia previa?", a: <>No. El curso está hecho <strong>desde cero</strong>, con un camino ordenado y <strong>videos cortos</strong>.</> },
+  { q: "¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
+  { q: "¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas a tu propio ritmo.</> },
+  { q: "¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>microgreens de rábano, 8–12 días</strong> · <strong>cilantro, 21–28 días</strong>. Los germinados en frasco suelen verse en 5–7 días.</>, safety: true },
+  { q: "¿Cuándo puedo empezar?", a: <>Tienes <strong>acceso inmediato a todo el curso</strong>, para volver a cada módulo cuando lo necesites.</> },
+  { q: "¿Qué pasa si no es para mí?", a: <>Tienes <strong>garantía de 30 días</strong>. Si el curso no es para ti, te devolvemos tu pago.</> },
 ];
 
 function CourseVideoCard() {
@@ -66,7 +74,7 @@ function CourseVideoCard() {
             </svg>
           </span>
         </div>
-        <figcaption className="course-video-label">Video de presentación · 6–8 min · Próximamente</figcaption>
+        <figcaption className="course-video-label">Video de presentación · Próximamente</figcaption>
       </div>
     </figure>
   );
@@ -77,7 +85,7 @@ export default function CoursePage() {
 
   useEffect(() => {
     document.title = "Mi primer huerto en casa · Del Patio al Plato";
-    const description = "Cultiva tus primeros alimentos frescos en tu balcón, patio, azotea o ventana de cocina — paso a paso, con videos cortos y animados de 3 a 8 minutos y una revisión breve al día.";
+    const description = "Cultiva tus primeros alimentos frescos en tu balcón, patio, azotea o ventana de cocina — paso a paso, con videos cortos y animados y una revisión breve al día.";
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.body.classList.add("is-course");
     return () => document.body.classList.remove("is-course");
@@ -103,7 +111,7 @@ export default function CoursePage() {
             <span><em>Curso en línea</em> · <strong>Del Patio al Plato</strong></span>
           </p>
           <h1 className="course-hero-title">Mi primer huerto en casa</h1>
-          <p className="hero-description course-hero-subtitle">Cultiva tus primeros alimentos frescos en tu balcón, patio, azotea o ventana de cocina — paso a paso, con videos cortos y animados de 3 a 8 minutos y una revisión breve al día.</p>
+          <p className="hero-description course-hero-subtitle">Cultiva tus primeros alimentos frescos en tu <strong>balcón, patio, azotea o ventana de cocina</strong> — paso a paso, con <strong>videos cortos y animados</strong> y una revisión breve al día.</p>
           <div className="hero-actions">
             <a className="button hero-primary" href={CHECKOUT_COURSE_PATH}>Quiero mi acceso fundador <ArrowRight size={18} /></a>
             <a className="button secondary-button" href="#temario">Ver las 4 fases</a>
@@ -130,6 +138,9 @@ export default function CoursePage() {
         <div className="course-phase-grid">
           {phases.map((phase, i) => (
             <article className="course-phase-card reveal" style={{ transitionDelay: `${i * 70}ms` }} key={phase.kicker}>
+              <div className="course-phase-art">
+                <img src={phase.image} alt={phase.alt} width={900} height={675} loading={i < 2 ? "eager" : "lazy"} decoding="async" />
+              </div>
               <p className="course-phase-kicker">{phase.kicker}</p>
               <p className="course-phase-text">{phase.text}</p>
             </article>
@@ -143,8 +154,8 @@ export default function CoursePage() {
             <p className="eyebrow"><span /> Qué incluye</p>
             <h2>Todo lo que te llevas</h2>
             <ul>
-              {includes.map(item => (
-                <li key={item}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{item}</span></li>
+              {includes.map((item, i) => (
+                <li key={i}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{item}</span></li>
               ))}
             </ul>
           </div>
@@ -184,7 +195,7 @@ export default function CoursePage() {
                 </summary>
                 <div className="faq-body">
                   <p>{f.a}</p>
-                  {f.safety ? <p className="faq-safety"><b>Nota de seguridad:</b> antes de comer germinados crudos, lávalos y enjuágalos con agua limpia; usa siempre semillas para germinar y agua potable, y consúmelos frescos. Por precaución, niñas y niños pequeños, personas mayores, embarazadas y personas con defensas bajas deberían evitar comerlos crudos.</p> : null}
+                  {f.safety ? <p className="faq-safety"><strong>Nota de seguridad:</strong> antes de comer germinados crudos, lávalos y enjuágalos con agua limpia; usa siempre semillas para germinar y agua potable, y consúmelos frescos. Por precaución, niñas y niños pequeños, personas mayores, embarazadas y personas con defensas bajas deberían evitar comerlos crudos.</p> : null}
                 </div>
               </details>
             ))}
