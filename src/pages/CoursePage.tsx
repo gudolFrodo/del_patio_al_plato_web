@@ -11,7 +11,7 @@ import { CHECKOUT_COURSE_PATH } from "@/lib/routes";
 
 const COURSE_NAV = [
   { href: "/", label: "Inicio" },
-  { href: "#temario", label: "Temario" },
+  { href: "#temario", label: "Las fases" },
   { href: "#preguntas", label: "Preguntas" },
   { href: "#acceso-fundador", label: "Primeros Patieros", cta: true },
 ];
@@ -132,8 +132,7 @@ export default function CoursePage() {
 
       <section className="course-temario section-space wrap" id="temario">
         <div className="course-temario-head reveal">
-          <p className="eyebrow"><span /> Temario 2.0</p>
-          <h2>Las 4 fases del curso</h2>
+          <h2>Las cuatro fases del curso</h2>
         </div>
         <div className="course-phase-grid">
           {phases.map((phase, i) => (

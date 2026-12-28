@@ -742,7 +742,7 @@ export function GardenChatWidget() {
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
               <span className="dpap-chat-avatar">
-                <img src="/logo_dpap_isotipo.png" alt="" width={28} height={28} />
+                <img src="/logo_dpap_isotipo.png" alt="" width={36} height={36} />
               </span>
               <div>
                 <strong>Del Patio al Plato</strong>

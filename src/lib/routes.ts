@@ -1,5 +1,6 @@
 export const COURSE_PATH = "/mi_primer_huerto";
 export const EBOOK_PATH = "/tu_primera_cosecha";
+export const BESTIA_PATH = "/la_bestia";
 export const LEGACY_EBOOK_PATH = "/tu_primer_brote";
 export const SEED_PATH = "/semilla";
 export const STORE_PATH = "/soluciones_dpap";
@@ -35,6 +36,11 @@ export function isSeedPath(pathname: string) {
 export function isStorePath(pathname: string) {
   const path = normalizePath(pathname);
   return path === STORE_PATH || path === "/soluciones-dpap";
+}
+
+export function isBestiaPath(pathname: string) {
+  const path = normalizePath(pathname);
+  return path === BESTIA_PATH || path === "/la-bestia";
 }
 
 export function isCourseCheckoutPath(pathname: string) {
