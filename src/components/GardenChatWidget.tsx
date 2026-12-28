@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowRight, Send, X } from "lucide-react";
+import { isCheckoutPath } from "@/lib/routes";
 
 type ChatMsg = {
   id: number;
@@ -32,7 +33,7 @@ const QUICK_TOPICS: QuickTopic[] = [
   {
     label: "¿Qué incluye el curso?",
     reply:
-      "Son 92 videos animados cortos (3–8 min) en 13 módulos desde cero, 20 infografías «Hazlo tú» + 1 guía de bono, calendario de siembra para México, plano de cajón 60×60 cm, quiz, insignias, certificado final, acceso de por vida y garantía de 30 días.",
+      "Son 92 videos animados cortos (3–8 min) en 13 módulos desde cero, 20 infografías «Hazlo tú» + 1 guía de bono, calendario de siembra para México, plano de cajón 60×60 cm, repasos prácticos, 13 insignias de avance y certificado, acceso de por vida y garantía de 30 días.",
     cta: { label: "Ir al curso", href: "#curso" },
   },
   {
@@ -75,7 +76,7 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
   if (/precio|costo|cuesta|pagar|garant[ií]a|curso|m[oó]dulo|incluye|inscri|certificado|vida/.test(q)) {
     return {
       reply:
-        "El curso incluye 92 videos animados en 13 módulos, 20 infografías «Hazlo tú» + 1 guía de bono, quiz, insignias, certificado final, acceso de por vida y garantía de 30 días.",
+        "El curso incluye 92 videos animados en 13 módulos, 20 infografías «Hazlo tú» + 1 guía de bono, repasos prácticos, 13 insignias de avance y certificado, acceso de por vida y garantía de 30 días.",
       cta: { label: "Ir al curso", href: "#curso" },
     };
   }
@@ -84,6 +85,14 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
       "Con gusto te ayudo. Puedes ver todo lo que incluye el curso animado o dejar tu nombre y correo en Acceso fundador para recibir el aviso de apertura.",
     cta: { label: "Ir al curso", href: "#curso" },
   };
+}
+
+function resolveChatHref(href: string) {
+  const onCourse = typeof window !== "undefined" && window.location.pathname.includes("mi_primer_huerto");
+  if (!onCourse) return href;
+  if (href === "#curso") return "#temario";
+  if (href === "#como-funciona" || href === "#soluciones") return `/${href}`;
+  return href;
 }
 
 function launcherSize() {
@@ -181,11 +190,11 @@ export function GardenChatWidget() {
   edgeRef.current = edge;
 
   useEffect(() => {
-    const stored = readStored();
-    const next = stored ? clampPos(stored.x, stored.y) : defaultPos();
-    setPos(next);
-    setHidden(Boolean(stored?.hidden));
-    setEdge(stored?.edge ?? "right");
+    // Always pin to the bottom-right corner. Ignore any saved drag coordinates
+    // so a position stored on another viewport cannot land on the header or a card.
+    setPos(defaultPos());
+    setHidden(false);
+    setEdge("right");
     setReady(true);
   }, []);
 
@@ -290,19 +299,16 @@ export function GardenChatWidget() {
   };
 
   if (!ready) return null;
+  if (typeof window !== "undefined" && isCheckoutPath(window.location.pathname)) return null;
 
   const size = typeof window === "undefined" ? 62 : launcherSize();
-  const docked = hidden ? dockPos(edge, pos.y, size) : pos;
-  const panelBelow = docked.y < window.innerHeight / 2;
-  const panelLeft = docked.x < window.innerWidth / 2;
 
   return (
     <div
-      className={`dpap-chat-root${dragging ? " is-dragging" : ""}${hidden ? ` is-docked is-${edge}` : ""}${panelBelow ? " panel-below" : ""}${panelLeft ? " panel-left" : " panel-right"}`}
-      style={{ left: docked.x, top: docked.y }}
+      className="dpap-chat-root panel-right"
       aria-live="polite"
     >
-      {open && !hidden && (
+      {open && (
         <section className="dpap-chat-panel" role="dialog" aria-label="Asistente Del Patio al Plato">
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
@@ -330,7 +336,7 @@ export function GardenChatWidget() {
                 <p>{m.text}</p>
                 {m.cta && (
                   <a
-                    href={m.cta.href}
+                    href={resolveChatHref(m.cta.href)}
                     className="dpap-msg-cta"
                     onClick={() => setOpen(false)}
                   >
@@ -371,26 +377,14 @@ export function GardenChatWidget() {
       <div className="dpap-chat-launcher-wrap" style={{ width: size, height: size }}>
         <button
           type="button"
-          className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}${hidden ? " is-docked" : ""}`}
-          onPointerDown={hidden ? undefined : onLauncherPointerDown}
-          onPointerMove={hidden ? undefined : onLauncherPointerMove}
-          onPointerUp={hidden ? undefined : endDrag}
-          onPointerCancel={hidden ? undefined : endDrag}
-          onClick={hidden ? restoreWidget : onLauncherClick}
+          className={`dpap-chat-launcher${open ? " is-open" : ""}`}
+          onClick={() => setOpen(v => !v)}
           aria-expanded={open}
-          aria-label={hidden ? "Mostrar asistente Del Patio al Plato" : open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
+          aria-label={open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
         >
           <span className="dpap-launcher-ring" aria-hidden="true" />
           <img src="/logo_dpap_isotipo.png" alt="Asistente Del Patio al Plato" width={36} height={36} />
         </button>
-        {!hidden && <button
-          type="button"
-          className="dpap-chat-hide"
-          onClick={hideWidget}
-          aria-label="Esconder asistente"
-        >
-          <X size={12} strokeWidth={2.6} />
-        </button>}
       </div>
     </div>
   );

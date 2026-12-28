@@ -153,22 +153,24 @@ h1.hero-title-brand { font-size: clamp(44px, 5.2vw, 72px); line-height: 1.02; le
 .course-panel h2 em { color: #F0B79E; }
 .course-lead { color: #DCE8DF; font-size: 17.5px; margin-top: 14px; }
 .video { margin-top: 24px; }
+.video-frame-editorial { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #1B4332; }
+.video-logo { width: 120px; height: auto; background: #FAF7F0; border-radius: 16px; padding: 8px; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 70% 20%, #3E7C5C 0%, #1F4D38 45%, #143326 100%); border: 1px solid rgba(232,240,234,.25); }
 .video-scene { position: absolute; inset: 0; }
-.video-sun { position: absolute; top: 12%; right: 10%; width: 54px; height: 54px; border-radius: 50%; background: #E9BE55; opacity: .9; animation: sunPulse 4s ease-in-out infinite; }
+.video-sun { position: absolute; top: 12%; right: 10%; width: 54px; height: 54px; border-radius: 50%; background: #E9BE55; opacity: .9;  }
 @keyframes sunPulse { 0%,100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.08); opacity: 1; } }
 .video-soil { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: #6B4A32; border-top: 4px solid #7E5A3E; }
 .video-sprout { position: absolute; left: 50%; bottom: 20%; width: 90px; height: 120px; transform: translateX(-50%); }
-.video-stem { position: absolute; left: 43px; bottom: 0; width: 5px; height: 80px; background: #9FD3A8; border-radius: 4px; transform-origin: bottom; animation: grow 5s ease-in-out infinite; }
+.video-stem { position: absolute; left: 43px; bottom: 0; width: 5px; height: 80px; background: #9FD3A8; border-radius: 4px; transform-origin: bottom;  }
 .video-leaf { position: absolute; width: 44px; height: 26px; background: #7FC08E; border-radius: 100% 0 100% 0; }
-.video-leaf.l { left: 2px; bottom: 52px; transform-origin: right bottom; animation: sway 3.2s ease-in-out infinite; }
-.video-leaf.r { right: 2px; bottom: 66px; border-radius: 0 100% 0 100%; transform-origin: left bottom; animation: swayR 3.2s ease-in-out infinite; }
+.video-leaf.l { left: 2px; bottom: 52px; transform-origin: right bottom;  }
+.video-leaf.r { right: 2px; bottom: 66px; border-radius: 0 100% 0 100%; transform-origin: left bottom;  }
 @keyframes grow { 0% { transform: scaleY(.25); } 40%,100% { transform: scaleY(1); } }
 @keyframes sway { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(6deg); } }
 @keyframes swayR { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(-6deg); } }
 .video-jar { position: absolute; left: 14%; bottom: 18%; width: 62px; height: 78px; border: 3px solid rgba(232,240,234,.7); border-radius: 8px 8px 14px 14px; background: rgba(232,240,234,.10); }
 .video-jar::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 6px; height: 22px; border-radius: 4px; background: repeating-linear-gradient(90deg, #D9C58A 0 4px, transparent 4px 8px); }
-.video-jar i { position: absolute; left: 50%; bottom: 26px; width: 3px; height: 26px; background: #BFE3C0; transform-origin: bottom; animation: grow 5s ease-in-out infinite .6s; }
+.video-jar i { position: absolute; left: 50%; bottom: 26px; width: 3px; height: 26px; background: #BFE3C0; transform-origin: bottom;  }
 .video-caption { position: absolute; left: 18px; top: 16%; font-family: var(--serif); font-style: italic; color: #fff; font-size: clamp(18px, 2vw, 26px); text-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .video-play { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; border: 0; background: rgba(250,247,240,.94); color: var(--forest); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,.25); transition: transform .2s; }
 .video-play:hover { transform: translate(-50%, -50%) scale(1.06); }
@@ -628,7 +630,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
 <div class="variant" data-variant="ebook">
   <section class="hero wrap" id="inicio">
     <div class="hero-copy">
-      <h1 class="hero-title-brand"><svg class="hero-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21c0-6-3-10-8-12 1 6 4 10 8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Pequeños espacios, <em>grandes raíces</em></h1>
+      <h1 class="hero-title-brand">Del Patio al Plato · Huertos Urbanos</h1>
       <p class="hero-subtitle">Tu primera cosecha de <b>germinados en frasco en 5–7 días</b>, explicada paso a paso.</p>
       <p class="hero-description">Un ebook práctico para empezar a cultivar en casa <b>una parte de lo que comes</b>, aunque tengas poco espacio: un balcón, un patio, una azotea o la ventana de tu cocina. Con lo que ya tienes a la mano y <b>una revisión breve al día</b>.</p>
       <ul class="hero-chips">
@@ -637,17 +639,17 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <li><i></i><span><b>Tiempos reales</b> de cada cultivo.</span></li>
       </ul>
       <div class="hero-actions">
-        <a class="button primary-button" href="#registro">Quiero mi guía →</a>
+        <a class="button primary-button" href="/checkout_guia" target="_top">Quiero mi guía →</a>
         <a class="button secondary-button" href="#mira-por-dentro">Mira por dentro</a>
       </div>
       <ul class="micro"><li>Descarga inmediata</li><li>Se lee en celular</li><li>Empiezas con lo que tienes</li></ul>
-      <p class="launch-line"><b>Primera edición</b> · ~88 páginas · <span class="ph">[Precio Por confirmar]</span> MXN · Precio de primera edición hasta el <span class="ph">[Por confirmar]</span>.</p>
+      <p class="launch-line"><b>Primera edición</b> · ~88 páginas · $390 MXN · Precio de primera edición.</p>
     </div>
     <div class="hero-art">
       <div class="product-stage" aria-label="La guía y algunas de sus páginas">
         <div class="page peek p2" aria-hidden="true"><span class="pg-kicker">Anexo A</span><h4>Calendario de siembra para México</h4><table><tr><th>Temporada</th><th>Qué sembrar</th></tr><tr><td>Todo el año</td><td>Germinados en frasco y microgreens</td></tr><tr><td>Primavera</td><td>Rábano, lechuga, jitomate cherry</td></tr><tr><td>Verano</td><td>Cilantro, cebolla de rabo</td></tr><tr><td>Otoño</td><td>Lechuga, rábano</td></tr></table><p class="pg-note">Ajusta según el clima de tu región.</p><span class="pg-foot">DEL PATIO AL PLATO</span></div>
         <div class="page peek p1" aria-hidden="true"><span class="pg-kicker">Ficha de cultivo · Principiante</span><h4>Rábano</h4><table><tr><th>Dónde</th><td>Maceta o cajón</td></tr><tr><th>Sol</th><td>Sol directo o semisombra</td></tr><tr><th>Siembra</th><td>Directa, a poca profundidad</td></tr><tr><th>Cosecha</th><td>Cuando la raíz asoma y está firme</td></tr></table><p class="pg-note">Error común: sembrar muy junto. Deja espacio para que la raíz engorde.</p><span class="pg-foot">DEL PATIO AL PLATO</span></div>
-        <div class="ebook-cover" aria-label="Portada ilustrativa de la guía"><span class="cover-kicker">Ebook</span><h3>Mi primera cosecha en casa</h3><span class="cover-sub">Pequeños espacios, grandes raíces</span><img src="/logo_dpap_imagotipo.png" alt="" /><span class="cover-foot">DEL PATIO AL PLATO</span></div>
+        <div class="ebook-cover" aria-label="Portada ilustrativa de la guía"><span class="cover-kicker">Ebook</span><h3>Mi primera cosecha en casa</h3><span class="cover-sub">Huertos urbanos en casa</span><img src="/logo_dpap_imagotipo.png" alt="" /><span class="cover-foot">DEL PATIO AL PLATO</span></div>
         <figure class="hero-photo-badge"><img src="/fotos/foto_real_jitomates_cherry_cosecha.webp" alt="Jitomates cherry cosechados en casa" /></figure>
       </div>
     </div>
@@ -679,8 +681,8 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <div>
           <p class="eyebrow">Mira por dentro</p>
           <h2>Mira lo que incluye <em>por dentro</em></h2>
-          <p style="margin-top:14px;color:var(--body);font-size:17.5px">Fichas de cultivo, calendario para México y listas para imprimir. Páginas de muestra maquetadas con la estructura propuesta de la guía; las páginas finales quedan <span class="ph">[Por confirmar]</span>.</p>
-          <p class="inside-meta">~88 páginas · Pensada para México · Título oficial de la guía <span class="ph">[Por confirmar]</span></p>
+          <p style="margin-top:14px;color:var(--body);font-size:17.5px">Fichas de cultivo, calendario para México y listas para imprimir. Páginas de muestra maquetadas con la estructura propuesta de la guía; las páginas finales siguen el mismo tono claro de la guía.</p>
+          <p class="inside-meta">~88 páginas · Pensada para México · Título oficial: Tu primer brote</p>
         </div>
         <div>
           <ul class="inside-index">
@@ -706,7 +708,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <div class="page"><span class="pg-kicker">Paso a paso</span><h4>Microgreens en charola</h4><ol class="pg-steps"><li>Humedece el sustrato.</li><li>Reparte las semillas.</li><li>Cubre y mantén húmedo.</li><li>Lleva a la luz cuando broten.</li><li>Cosecha en 7–14 días.</li></ol><span class="pg-foot">DEL PATIO AL PLATO</span></div>
       </div>
       <div class="inside-accion">
-        <a class="button primary-button" href="#registro">Quiero mi guía →</a>
+        <a class="button primary-button" href="/checkout_guia" target="_top">Quiero mi guía →</a>
         <ul class="micro" style="margin-top:0"><li>Descarga inmediata</li><li>Se lee en celular</li><li>Empiezas con lo que tienes</li></ul>
       </div>
     </div>
@@ -738,8 +740,8 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <details class="faq" open><summary>¿Necesito comprar muchas cosas?</summary><div class="faq-body"><p>No. El ebook empieza con <b>la opción casera</b>: un frasco, una charola o una maceta que quizá ya tienes en casa.</p></div></details>
         <details class="faq"><summary>¿Necesito experiencia previa?</summary><div class="faq-body"><p>Tampoco. Está pensado <b>desde cero</b>, con pasos cortos e ilustrados.</p></div></details>
         <details class="faq"><summary>¿Cuánto tiempo al día necesito?</summary><div class="faq-body"><p>Con <b>una revisión breve al día</b> puedes acompañar tus germinados y revisar humedad y luz.</p></div></details>
-        <details class="faq"><summary>¿En qué formato lo recibo y cómo me llega?</summary><div class="faq-body"><p>Formato y forma de entrega <span class="ph">[Por confirmar]</span>. La idea es que puedas leerla en tu celular, tableta o computadora.</p></div></details>
-        <details class="faq"><summary>¿Y si no es para mí?</summary><div class="faq-body"><p>Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p></div></details>
+        <details class="faq"><summary>¿En qué formato lo recibo y cómo me llega?</summary><div class="faq-body"><p>La recibes en formato digital, para leerla en tu celular, tableta o computadora.</p></div></details>
+        <details class="faq"><summary>¿Y si no es para mí?</summary><div class="faq-body"><p>Garantía de 30 días. Si no es para ti, te devolvemos tu pago.</p></div></details>
         <details class="faq"><summary>¿Necesito comprar semillas especiales?</summary><div class="faq-body"><p>No hace falta empezar con nada especial. La guía explica la <b>opción casera primero</b> y qué conviene revisar al elegir semillas.</p></div></details>
         <details class="faq"><summary>¿Los germinados son seguros para todos?</summary><div class="faq-body"><p>Los germinados en frasco piden higiene y cuidado: usa semillas para germinar, enjuaga con frecuencia y mantén el frasco limpio. Por precaución, niñas y niños pequeños, personas mayores, embarazadas y personas con defensas bajas deberían evitar comerlos crudos. Ante cualquier duda de salud, consulta a un profesional.</p></div></details>
       </div>
@@ -767,8 +769,8 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <div>
           <p class="eyebrow">Primera edición</p>
           <h2>Tu primera cosecha,<br /><em>explicada paso a paso</em></h2>
-          <p class="price-big"><span class="ph">[Precio Por confirmar]</span> MXN</p>
-          <p class="launch-line">Precio de primera edición hasta el <span class="ph">[Por confirmar]</span>. Después, <span class="ph">[Precio Por confirmar]</span> MXN.</p>
+          <p class="price-big">$390 MXN</p>
+          <p class="launch-line">Precio de primera edición: $390 MXN.</p>
           <ul class="price-list">
             <li><span class="check-dot sage">✓</span><span>Una guía completa de <b>~88 páginas</b>, pensada para México.</span></li>
             <li><span class="check-dot sage">✓</span><span>Fichas de cultivo, calendario de siembra para México y listas imprimibles.</span></li>
@@ -776,9 +778,9 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
             <li><span class="check-dot sage">✓</span><span>Manejo responsable de cuidados y plagas.</span></li>
           </ul>
           <p class="anchor-line">Una guía pensada para México, con tiempos reales y cuidados explicados con calma.</p>
-          <button type="button" class="button primary-button buy-btn" data-msg="Aquí se abriría la página de compra segura en delpatioalplato.com/tu_comienzo.">Quiero mi guía →</button>
+          <button type="button" class="button primary-button buy-btn" data-msg="Continúa en delpatioalplato.com/checkout_guia.">Quiero mi guía →</button>
           <ul class="micro"><li>Descarga inmediata</li><li>Se lee en celular</li><li>Empiezas con lo que tienes</li></ul>
-          <p class="guarantee-line">Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p>
+          <p class="guarantee-line">Garantía de 30 días. Si no es para ti, te devolvemos tu pago.</p>
           <p class="buy-status" role="status"></p>
           <button type="button" class="notify-toggle" aria-expanded="false" aria-controls="aviso-ebook">¿Prefieres que te avisemos? Déjanos tu correo</button>
         </div>
@@ -853,7 +855,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
 <div class="variant" data-variant="curso ebook_alt" hidden>
   <section class="hero wrap" id="inicio">
     <div class="hero-copy">
-      <h1 class="hero-title-brand"><svg class="hero-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21c0-6-3-10-8-12 1 6 4 10 8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Pequeños espacios, <em>grandes raíces</em></h1>
+      <h1 class="hero-title-brand">Del Patio al Plato · Huertos Urbanos</h1>
       <p class="hero-description">Aprende a cultivar en casa <b>una parte de lo que comes</b>, aunque tengas poco espacio. <b>Paso a paso</b>, en videos cortos y animados de 3 a 8 minutos, empezando con lo que ya tienes a la mano.</p>
       <ul class="hero-chips">
         <li><i></i><span><b>Desde cero,</b> aunque nunca hayas sembrado.</span></li>
@@ -864,7 +866,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <a class="button primary-button" href="#curso" data-scroll-curso>Ir al curso →</a>
         <a class="button secondary-button" href="#video">Ver el video</a>
       </div>
-      <p class="launch-line"><b>Acceso Fundador</b> · <span class="ph">[Por confirmar]</span> MXN · Precio fundador hasta el <span class="ph">[Por confirmar]</span>.</p>
+      <p class="launch-line"><b>Acceso Fundador</b> · $790 MXN · Precio fundador de primera apertura.</p>
       <ul class="micro"><li>Desde cero</li><li>A tu ritmo</li><li>Empiezas con lo que tienes</li></ul>
     </div>
     <div class="hero-art">
@@ -884,22 +886,15 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
       <div class="course-copy">
         <p class="eyebrow">El curso · Aprender haciendo</p>
         <h2>Curso «Mi primer huerto en casa»:<br /><em>paso a paso y en animación</em></h2>
-        <p class="course-lead">Mira el video y conoce el curso por dentro: animación real, con el mismo estilo de las clases y la voz de Ignacio.</p>
+        <p class="course-lead">Conoce el curso por dentro: videos cortos y animados, paso a paso y a tu ritmo.</p>
         <p class="plan-line">El camino es sencillo: mira tu espacio, germina, cuida y cosecha.</p>
 
         <!-- Reproductor video 16:9 -->
         <div class="video" id="video">
-          <div class="video-frame">
-            <div class="video-scene" aria-hidden="true">
-              <span class="video-sun"></span>
-              <span class="video-jar"><i></i></span>
-              <span class="video-sprout"><span class="video-stem"></span><span class="video-leaf l"></span><span class="video-leaf r"></span></span>
-              <span class="video-soil"></span>
-              <span class="video-caption">Pequeños espacios, grandes raíces.</span>
-            </div>
-            <span class="video-badge">Video de presentación · 6–8 min · Animación con voz de Ignacio</span>
-            <button type="button" class="video-play" aria-label="Reproducir el video de presentación del curso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
-            <div class="video-controls"><span class="video-time">0:00</span><span class="video-progress"><span></span></span><span>7:40</span></div>
+          <div class="video-frame video-frame-editorial">
+            <img class="video-logo" src="/logo_dpap_imagotipo.png" alt="Del Patio al Plato" />
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>
+            <span class="video-badge">Video de presentación · 6–8 min · Próximamente</span>
           </div>
           <div class="video-meta"><span>Mira cómo es por dentro en unos 7 minutos.</span><span>Subtítulos incluidos</span></div>
           <div class="video-accion-mobile"><a class="button primary-button" href="#oferta">Inscribirme →</a></div>
@@ -916,14 +911,14 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <ul class="includes">
           <li><span class="check-dot sage">✓</span><span><b>92 videos animados</b> en 13 módulos.</span></li>
           <li><span class="check-dot sage">✓</span><span><b>16 infografías «Hazlo tú»</b> y calendario de siembra para México.</span></li>
-          <li><span class="check-dot sage">✓</span><span><b>Quiz</b> para repasar lo aprendido, incluido.</span></li>
+          <li><span class="check-dot sage">✓</span><span><b>Repasos prácticos, 13 insignias de avance y certificado.</b></span></li>
           <li><span class="check-dot sage">✓</span><span><b>Certificado de finalización</b> incluido.</span></li>
           <li><span class="check-dot sage">✓</span><span>Plano del cajón de 60×60 cm y guía de mitos vs. buenas prácticas.</span></li>
           <li><span class="check-dot sage">✓</span><span>Manejo responsable de plagas y cuidados.</span></li>
         </ul>
         <p class="later-note">Más adelante: comunidad, app y canal de ayuda.</p>
-        <details class="modules"><summary>Ver los 13 módulos</summary><p>Nombres finales de los módulos <span class="ph">[Por confirmar]</span>. El recorrido va de tu primera pregunta a tu primera cosecha, y sigue hacia macetas y cajón.</p></details>
-        <div class="module-rail" aria-label="Los 13 módulos del curso"><article class="module-card"><b>Módulo 1</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 2</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 3</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 4</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 5</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 6</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 7</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 8</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 9</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 10</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 11</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 12</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 13</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article></div>
+        <details class="modules"><summary>Ver los 13 módulos</summary><p>El recorrido va de tu primera pregunta a tu primera cosecha, y sigue hacia macetas y cajón.</p></details>
+        <div class="module-rail" aria-label="Los 13 módulos del curso"><article class="module-card"><b>Módulo 1</b><span>Bienvenida y tu primer logro rápido</span></article><article class="module-card"><b>Módulo 2</b><span>Conoce tu espacio</span></article><article class="module-card"><b>Módulo 3</b><span>La luz real de tu casa</span></article><article class="module-card"><b>Módulo 4</b><span>Recipientes</span></article><article class="module-card"><b>Módulo 5</b><span>Sustrato vivo</span></article><article class="module-card"><b>Módulo 6</b><span>Tu primera siembra</span></article><article class="module-card"><b>Módulo 7</b><span>Riego con criterio</span></article><article class="module-card"><b>Módulo 8</b><span>Nutrición natural</span></article><article class="module-card"><b>Módulo 9</b><span>Observación diaria</span></article><article class="module-card"><b>Módulo 10</b><span>Prevención tranquila de plagas</span></article><article class="module-card"><b>Módulo 11</b><span>Tu primera cosecha real</span></article><article class="module-card"><b>Módulo 12</b><span>Mantener el huerto vivo</span></article><article class="module-card"><b>Módulo 13</b><span>Guardar semillas y cocinar</span></article></div>
         <p class="season-line season-dark">Si empiezas esta semana, puedes ver tus primeros germinados en frasco en <b>5–7 días</b>.</p>
         <p class="course-landing-link"><a class="button secondary-button" href="/mi_primer_huerto" target="_top">Ir al curso →</a> <span class="dest-note">delpatioalplato.com/mi_primer_huerto</span></p>
       </div>
@@ -935,20 +930,20 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <p class="offer-sub">A tu ritmo. En tu espacio.</p>
         <div class="offer-price">
           <span>Precio fundador</span>
-          <span class="big"><span class="ph">[Por confirmar]</span> MXN</span>
-          <span>Precio normal: <span class="ph">[Por confirmar]</span></span>
-          <span>Precio fundador hasta el <span class="ph">[Por confirmar]</span>.</span>
+          <span class="big">$790 MXN</span>
+          <span>Precio regular: $1,290 MXN</span>
+          <span>Precio fundador de primera apertura.</span>
         </div>
         <ul class="offer-list">
           <li><span class="check-dot sage">✓</span><span>Acceso al curso en línea.</span></li>
-          <li><span class="check-dot sage">✓</span><span>Quiz y certificado incluidos.</span></li>
+          <li><span class="check-dot sage">✓</span><span>Repasos prácticos, 13 insignias de avance y certificado.</span></li>
           <li><span class="check-dot sage">✓</span><span>Calendario de siembra para México.</span></li>
           <li><span class="check-dot sage">✓</span><span>16 infografías «Hazlo tú».</span></li>
           <li><span class="check-dot sage">✓</span><span>Plano del cajón de 60×60 cm.</span></li>
         </ul>
         <button type="button" class="button primary-button inscripcion-btn">Inscribirme →</button>
-        <p class="guarantee-line">Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p>
-        <p class="offer-dest">Inscripción segura en <b>delpatioalplato.com/tu_comienzo</b>, donde completas tu inscripción.</p>
+        <p class="guarantee-line">Garantía de 30 días. Si no es para ti, te devolvemos tu pago.</p>
+        <p class="offer-dest">Inscripción segura en <b>delpatioalplato.com/checkout_curso</b>, donde completas tu inscripción.</p>
         <p class="offer-status" role="status"></p>
         <button type="button" class="ebook_alt-link" data-only="ebook_alt" hidden>¿Prefieres empezar con algo más ligero? Conoce el Ebook</button>
       </aside>
@@ -1024,19 +1019,6 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
     </div>
   </section>
 
-  <section class="read-alt">
-    <div class="wrap">
-      <div class="read-alt-card">
-        <div class="ebook-cover" aria-label="Portada ilustrativa de la guía"><span class="cover-kicker">Ebook</span><h3>Mi primera cosecha en casa</h3><span class="cover-sub">Pequeños espacios, grandes raíces</span><img src="/logo_dpap_imagotipo.png" alt="" /><span class="cover-foot">DEL PATIO AL PLATO</span></div>
-        <div>
-          <p class="eyebrow">Otra forma de empezar</p>
-          <h2>¿Prefieres empezar <em>leyendo</em>?</h2>
-          <p>La guía «Mi primera cosecha en casa» reúne lo esencial para tu primera cosecha de germinados en frasco en 5–7 días, paso a paso. Precio: <span class="ph">[Precio Por confirmar]</span> MXN.</p>
-        </div>
-        <div class="read-alt-action"><a class="button secondary-button" href="/tu_comienzo?producto=guia" target="_top">Quiero la guía →</a><span class="dest-note">delpatioalplato.com/semilla · delpatioalplato.com/tu_comienzo</span></div>
-      </div>
-    </div>
-  </section>
 
 <section class="section-space wrap" id="preguntas" style="padding-top:0">
     <div class="faq-grid">
@@ -1045,11 +1027,11 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         <details class="faq" open><summary>¿Necesito mucho espacio?</summary><div class="faq-body"><p>No. Puedes empezar en <b>un balcón, un patio, una azotea o la ventana de tu cocina</b>.</p></div></details>
         <details class="faq"><summary>¿Y si nunca he sembrado?</summary><div class="faq-body"><p>El curso está hecho <b>desde cero</b>, con un camino ordenado y videos cortos de 3 a 8 minutos.</p></div></details>
         <details class="faq"><summary>¿Cuánto tiempo al día necesito?</summary><div class="faq-body"><p>Con <b>una revisión breve al día</b> basta para cuidar lo que crece.</p></div></details>
-        <details class="faq"><summary>¿Cómo pago y cómo recibo el acceso?</summary><div class="faq-body"><p>La inscripción se completa en una <b>página de inscripción segura</b>. Ahí recibes tu acceso, el quiz y tu certificado al terminar.</p></div></details>
-        <details class="faq"><summary>¿Qué pasa si no es para mí?</summary><div class="faq-body"><p>Tienes <span class="ph">[Por confirmar]</span> días de garantía. Si no es para ti, te devolvemos tu pago.</p></div></details>
-        <details class="faq"><summary>¿Por cuánto tiempo tengo acceso?</summary><div class="faq-body"><p>Tiempo de acceso <span class="ph">[Por confirmar]</span>.</p></div></details>
+        <details class="faq"><summary>¿Cómo pago y cómo recibo el acceso?</summary><div class="faq-body"><p>La inscripción se completa en una <b>página de inscripción segura</b>. Ahí recibes tu acceso, tus repasos prácticos, tus 13 insignias de avance y tu certificado al terminar.</p></div></details>
+        <details class="faq"><summary>¿Qué pasa si no es para mí?</summary><div class="faq-body"><p>Tienes 30 días de garantía. Si no es para ti, te devolvemos tu pago.</p></div></details>
+        <details class="faq"><summary>¿Por cuánto tiempo tengo acceso?</summary><div class="faq-body"><p>Tienes acceso de por vida.</p></div></details>
         <details class="faq"><summary>¿Los germinados son seguros para todos?</summary><div class="faq-body"><p>Los germinados en frasco piden higiene y cuidado: usa semillas para germinar, enjuaga con frecuencia y mantén el frasco limpio. Por precaución, niñas y niños pequeños, personas mayores, embarazadas y personas con defensas bajas deberían evitar comerlos crudos. Ante cualquier duda de salud, consulta a un profesional.</p></div></details>
-        <details class="faq"><summary>¿Hasta cuándo dura el precio fundador?</summary><div class="faq-body"><p>El precio fundador estará disponible hasta el <span class="ph">[Por confirmar]</span>.</p></div></details>
+        <details class="faq"><summary>¿Hasta cuándo dura el precio fundador?</summary><div class="faq-body"><p>El precio fundador corresponde a la primera apertura del curso.</p></div></details>
       </div>
     </div>
   </section>
@@ -1077,31 +1059,31 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
   <div class="wrap">
     <div class="closing-accion" data-only="ebook">
       <h2>Tu primera cosecha puede empezar <em>esta semana.</em></h2>
-      <a class="button primary-button" href="#registro">Quiero mi guía →</a>
+      <a class="button primary-button" href="/checkout_guia" target="_top">Quiero mi guía →</a>
       <ul class="micro"><li>Descarga inmediata</li><li>Se lee en celular</li><li>Empiezas con lo que tienes</li></ul>
-      <p class="guarantee-line">Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p>
+      <p class="guarantee-line">Garantía de 30 días. Si no es para ti, te devolvemos tu pago.</p>
     </div>
     <div class="closing-accion" data-only="curso ebook_alt">
       <h2>Tu próximo comienzo puede ser <em>una semilla.</em></h2>
       <a class="button primary-button" href="#oferta">Inscribirme →</a>
       <p class="launch-line">Si empiezas esta semana, puedes ver tus primeros germinados en frasco en <b>5–7 días</b>.</p>
-      <p class="guarantee-line">Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p>
+      <p class="guarantee-line">Garantía de 30 días. Si no es para ti, te devolvemos tu pago.</p>
     </div>
     <p class="closing-course" data-only="curso ebook_alt">Curso «Mi primer huerto en casa»</p>
     <p class="closing-course" data-only="ebook"><span class="brand-name">Del Patio al Plato</span> · <span class="huertos-urbanos">Huertos Urbanos</span> &amp; Momentos Verdes</p>
-    <p class="closing-line">Pequeños espacios, grandes raíces</p>
+    <p class="closing-line">Huertos urbanos en casa</p>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <div class="footer-brand"><span class="footer-logo-plate"><img class="footer-logo" src="/logo_dpap_imagotipo.png" alt="Del Patio al Plato · Huertos Urbanos &amp; Momentos Verdes" /></span><div><span class="footer-name brand-name">Del Patio al Plato</span><p class="footer-descriptor"><span class="brand-name">Del Patio al Plato</span> · <span class="huertos-urbanos">Huertos Urbanos</span> &amp; Momentos Verdes</p><p>Pequeños espacios, grandes raíces</p></div></div>
+      <div class="footer-brand"><span class="footer-logo-plate"><img class="footer-logo" src="/logo_dpap_imagotipo.png" alt="Del Patio al Plato · Huertos Urbanos &amp; Momentos Verdes" /></span><div><span class="footer-name brand-name">Del Patio al Plato</span><p class="footer-descriptor"><span class="brand-name">Del Patio al Plato</span> · <span class="huertos-urbanos">Huertos Urbanos</span> &amp; Momentos Verdes</p><p>Huertos urbanos en casa</p></div></div>
       <nav class="footer-links" aria-label="Enlaces del pie de página">
         <a href="#beneficios" data-only="ebook">Qué incluye</a>
         <a href="#curso" data-only="curso ebook_alt">El curso</a>
         <a href="#preguntas">Preguntas</a>
-        <a href="#registro" data-only="ebook">Quiero mi guía</a>
+        <a href="/checkout_guia" target="_top" data-only="ebook">Quiero mi guía</a>
       </nav>
     </div>
     <div class="footer-bottom"><span>© 2026 Del Patio al Plato · <span id="footer-url">delpatioalplato.com/tu_primer_brote</span></span><a href="#inicio" class="to-top">Volver a la raíz ↑</a></div>
@@ -1116,7 +1098,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
       <div class="ebook-cover" aria-hidden="true">
         <span class="cover-kicker">Ebook</span>
         <h3>Mi primera cosecha en casa</h3>
-        <span class="cover-sub">Pequeños espacios, grandes raíces</span>
+        <span class="cover-sub">Huertos urbanos en casa</span>
         <img src="/logo_dpap_imagotipo.png" alt="" />
         <span class="cover-foot">DEL PATIO AL PLATO</span>
       </div>
@@ -1129,7 +1111,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
           <li><span class="check-dot sage">✓</span><span>Tiempos claros: microgreens 7–14 días, cilantro 21–28 días.</span></li>
         </ul>
         <div class="modal-samples" aria-label="Dos páginas de muestra de la guía"><div class="page"><span class="pg-kicker">Ficha de cultivo · Principiante</span><h4>Rábano</h4><table><tr><th>Dónde</th><td>Maceta o cajón</td></tr><tr><th>Sol</th><td>Sol directo o semisombra</td></tr><tr><th>Siembra</th><td>Directa, a poca profundidad</td></tr><tr><th>Cosecha</th><td>Cuando la raíz asoma y está firme</td></tr></table><p class="pg-note">Error común: sembrar muy junto. Deja espacio para que la raíz engorde.</p><span class="pg-foot">DEL PATIO AL PLATO</span></div><div class="page"><span class="pg-kicker">Anexo B · Imprimible</span><h4>Lista para empezar</h4><ul class="chk"><li>Un frasco limpio con tapa de malla</li><li>Semillas para germinar</li><li>Una charola y sustrato</li><li>Agua para enjuagar</li><li>Un lugar con luz indirecta</li><li>Una revisión breve al día</li></ul><span class="pg-foot">DEL PATIO AL PLATO</span></div></div>
-        <p class="modal-price"><span class="ph">[Precio Por confirmar]</span> MXN</p>
+        <p class="modal-price">$390 MXN</p>
         <p class="dest-note">delpatioalplato.com/semilla</p>
                 <div class="modal-actions">
           <button type="button" class="button primary-button" id="ebook_alt-accept">Quiero la guía →</button>
@@ -1143,9 +1125,9 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
 
 <!-- Botón fijo inferior (solo móvil) -->
 <div class="sticky-buy" id="sticky-buy" aria-hidden="true">
-  <span class="sticky-info" data-only="ebook">Primera edición<br /><span class="ph">[Precio Por confirmar]</span> MXN</span>
-  <span class="sticky-info" data-only="curso ebook_alt">Acceso Fundador<br /><span class="ph">[Por confirmar]</span> MXN</span>
-  <a class="button primary-button" href="#registro" data-only="ebook">Quiero mi guía →</a>
+  <span class="sticky-info" data-only="ebook">Primera edición<br />$390 MXN</span>
+  <span class="sticky-info" data-only="curso ebook_alt">Acceso Fundador<br />$790 MXN</span>
+  <a class="button primary-button" href="/checkout_guia" target="_top" data-only="ebook">Quiero mi guía →</a>
   <a class="button primary-button" href="#oferta" data-only="curso ebook_alt">Inscribirme →</a>
 </div>
 
@@ -1186,12 +1168,9 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
   tabs.forEach(function (t) { t.addEventListener("click", function () { setVariant(t.getAttribute("data-go"), true); }); });
   window.addEventListener("hashchange", function () {
     var h = location.hash.replace("#", "");
-    if (h === "curso" && (current === "curso" || current === "ebook_alt")) {
-      var target = document.getElementById("curso");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-    setVariant(h, false);
+    if (variants.indexOf(h) !== -1) { setVariant(h, false); return; }
+    var target = document.getElementById(h);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   document.querySelectorAll("[data-scroll-curso]").forEach(function (a) {
     a.addEventListener("click", function (e) {
@@ -1250,7 +1229,8 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
     function fmt(s) { var m = Math.floor(s / 60); var r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
     function start() {
       video.classList.add("is-playing");
-      status.textContent = "Aquí irá el video de presentación animado con la voz de Ignacio.";
+      if (status) status.textContent = "El video de presentación estará disponible próximamente.";
+      if (!bar || !time) return;
       clearInterval(timer);
       timer = setInterval(function () {
         secs += 5;
@@ -1259,7 +1239,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
         time.textContent = fmt(secs);
       }, 250);
     }
-    play.addEventListener("click", start);
+    if (play) play.addEventListener("click", start);
     video.querySelector(".video-frame").addEventListener("click", function (e) {
       if (!video.classList.contains("is-playing")) return;
       if (e.target.closest(".video-controls") || e.target.closest(".video-play")) return;
@@ -1271,7 +1251,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
   document.querySelectorAll(".inscripcion-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var st = btn.parentElement.querySelector(".offer-status");
-      (window.top || window).location.href = "/tu_comienzo?producto=curso";
+      (window.top || window).location.href = "/checkout_curso";
     });
   });
 
@@ -1304,7 +1284,7 @@ h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest)
   document.querySelectorAll(".buy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var st = btn.parentElement.querySelector(".buy-status");
-      (window.top || window).location.href = "/tu_comienzo?producto=guia";
+      (window.top || window).location.href = "/checkout_guia";
     });
   });
   var notifyToggle = document.querySelector(".notify-toggle");

@@ -1,14 +1,17 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus, X, BookOpen } from "lucide-react";
-import { submitWaitlist } from "@/lib/supabase_waitlist";
-import { validateWaitlist } from "@/lib/waitlist";
+import { type ReactNode } from "react";
+import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus, BookOpen } from "lucide-react";
 import { COURSE_URL } from "@/lib/course-link";
+import { isCourseCheckoutPath, isCoursePath, isGuideCheckoutPath } from "@/lib/routes";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
 import { HarvestRotator } from "@/components/HarvestRotator";
-
-// Logos oficiales de Del Patio al Plato.
-const ISOTIPO_SRC = "/logo_dpap_isotipo.png"; // header
-const IMAGOTIPO_SRC = "/logo_dpap_imagotipo.png"; // hero y footer
+import { HeroLeaf, Imagotipo } from "@/components/BrandMarks";
+import { PrivacyModal } from "@/components/PrivacyModal";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { WaitlistForm } from "@/components/WaitlistForm";
+import { usePageChrome } from "@/hooks/usePageChrome";
+import CheckoutPage from "@/pages/CheckoutPage";
+import CoursePage from "@/pages/CoursePage";
 
 const pillars = [
   { icon: Sprout, title: "Autosuficiencia alimenticia", text: <>Cultiva <b>una parte de lo que comes</b> y gana autonomía.</> },
@@ -44,7 +47,7 @@ const courseIncludes = [
   <><b>20 infografías «Hazlo tú» + 1 guía de bono</b> y el calendario de siembra para México.</>,
   <><b>Plano del cajón de 60×60 cm</b> para balcón, patio o azotea.</>,
   <><b>Guía de mitos vs. buenas prácticas.</b></>,
-  <><b>Quiz, retos, insignias y certificado final.</b></>,
+  <><b>Repasos prácticos, 13 insignias de avance y certificado.</b></>,
   <><b>Comunidad</b> para compartir tus cosechas.</>,
 ];
 
@@ -58,12 +61,13 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "5. ¿Qué hacen con mis datos si pido mi Acceso fundador?", a: <>Los usamos <b>solo para avisarte</b> cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones. <b>Nada de spam</b> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
 ];
 
-const mexicoStates = [
-  "Aguascalientes", "Baja California", "Baja California Sur", "Campeche", "Chiapas", "Chihuahua",
-  "Ciudad de México", "Coahuila", "Colima", "Durango", "Estado de México", "Guanajuato", "Guerrero",
-  "Hidalgo", "Jalisco", "Michoacán", "Morelos", "Nayarit", "Nuevo León", "Oaxaca", "Puebla",
-  "Querétaro", "Quintana Roo", "San Luis Potosí", "Sinaloa", "Sonora", "Tabasco", "Tamaulipas",
-  "Tlaxcala", "Veracruz", "Yucatán", "Zacatecas", "Fuera de México",
+const HOME_NAV = [
+  { href: "#historia", label: "Historia" },
+  { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "#curso", label: "Curso" },
+  { href: "#soluciones", label: "Soluciones" },
+  { href: "#preguntas", label: "Preguntas" },
+  { href: "#acceso-fundador", label: "Acceso fundador", cta: true },
 ];
 
 function Photo({ name, alt, className = "", eager = false, width, height }: { name: string; alt: string; className?: string; eager?: boolean; width: number; height: number }) {
@@ -75,163 +79,21 @@ function Photo({ name, alt, className = "", eager = false, width, height }: { na
   );
 }
 
-function Isotipo({ className = "" }: { className?: string }) {
-  return <img className={className} src={ISOTIPO_SRC} alt="" aria-hidden="true" width="1600" height="1600" />;
-}
-function Imagotipo({ className = "", eager = false }: { className?: string; eager?: boolean }) {
-  return <img className={className} src={IMAGOTIPO_SRC} alt="Logo oficial de Del Patio al Plato: semilla, plato, pala, tridente y listoncito" width="1600" height="1210" fetchPriority={eager ? "high" : "auto"} loading={eager ? "eager" : "lazy"} />;
-}
-
-function HeroLeaf() {
-  return (
-    <svg className="hero-leaf" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M12 21c0-6-3-10-8-12 1 6 4 10 8 12z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M12 21V9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function PrivacyModal({ onClose }: { onClose: () => void }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
-  }, [onClose]);
-  return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" onClick={e => e.stopPropagation()}>
-        <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label="Cerrar Aviso de privacidad"><X size={20} /></button>
-        <p className="eyebrow">DEL PATIO AL PLATO</p>
-        <h2 id="privacy-title">Aviso de privacidad</h2>
-        <h3>Responsable</h3>
-        <p><b>Del Patio al Plato</b> (RDC), responsable de delpatioalplato.com, con domicilio en Ciudad de México, México (domicilio físico para notificaciones disponible previa solicitud en <a href="mailto:info@delpatioalplato.com">info@delpatioalplato.com</a>), es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normativa aplicable.</p>
-        <h3>Qué datos recabamos</h3>
-        <p>Cuando pides tu <b>Acceso fundador</b>, solicitamos tu <b>nombre</b> y tu <b>correo electrónico</b>. De forma opcional, puedes indicar el <b>estado</b> donde vives.</p>
-        <h3>Para qué los usamos</h3>
-        <p>Usamos tus datos <b>solo para avisarte</b> de novedades de Del Patio al Plato, como la apertura del curso y la llegada de Del Patio al Plato Soluciones. No los vendemos ni los compartimos con terceros para fines distintos a los aquí descritos. No recabamos datos personales sensibles.</p>
-        <h3>Cómo los protegemos</h3>
-        <p>Los datos se guardan en un servicio de base de datos con acceso restringido. El sitio público solo permite registrar datos, no consultarlos.</p>
-        <h3>Tus derechos ARCO</h3>
-        <p>Puedes solicitar el <b>acceso, rectificación, cancelación u oposición</b> al uso de tus datos personales, así como revocar tu consentimiento o limitar su uso o divulgación, escribiendo a <a href="mailto:info@delpatioalplato.com"><b>info@delpatioalplato.com</b></a>. Tu solicitud deberá indicar tu nombre, el correo con el que te registraste y el derecho que deseas ejercer.</p>
-        <h3>Cambios a este aviso</h3>
-        <p>Cualquier cambio a este Aviso de privacidad se publicará en esta misma página.</p>
-        <p className="modal-updated">Última actualización: diciembre de 2026.</p>
-      </div>
-    </div>
-  );
-}
-
-export default function App() {
-  const [ready, setReady] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string }>({});
-  const [name, setName] = useState("");
-  const [sending, setSending] = useState(false);
-  const [compact, setCompact] = useState(false);
-  const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [introVisible, setIntroVisible] = useState(true);
-
-  useEffect(() => { setReady(true); }, []);
-
-  // Header brand: show the name briefly on load, then leave the logo mark.
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIntroVisible(false), 2800);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  // 1 · Header que se compacta suave al bajar.
-  useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // 3 · Entrada sutil de bloques, una sola vez.
-  useEffect(() => {
-    const items = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
-    if (!("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("is-visible")); return; }
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    items.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  // Aviso de privacidad: cualquier enlace [data-privacy] o #aviso-de-privacidad abre el modal.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-privacy], a[href='#aviso-de-privacidad']");
-      if (a) { e.preventDefault(); setPrivacyOpen(true); }
-    };
-    document.addEventListener("click", onClick);
-    if (window.location.hash === "#aviso-de-privacidad") setPrivacyOpen(true);
-    return () => document.removeEventListener("click", onClick);
-  }, []);
-
-  function validateField(field: "name" | "email", value: string) {
-    if (field === "name") return value.trim() ? undefined : "Cuéntanos tu nombre para poder saludarte.";
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? undefined : "Revisa tu correo electrónico; parece que falta algo.";
-  }
-  function onBlur(e: React.FocusEvent<HTMLInputElement>) {
-    const field = e.currentTarget.name as "name" | "email";
-    if (field !== "name" && field !== "email") return;
-    const value = e.currentTarget.value;
-    if (!value.trim() && field === "email") return;
-    setFieldErrors(prev => ({ ...prev, [field]: validateField(field, value) }));
-  }
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (sending) return;
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const cleanName = String(data.get("name") ?? "").trim();
-    const cleanEmail = String(data.get("email") ?? "").trim();
-    const estado = String(data.get("estado") ?? "").trim();
-    const result = validateWaitlist(cleanName, cleanEmail);
-    if (result) { setError(result); return; }
-    setSending(true);
-    setError("");
-    const outcome = await submitWaitlist({ name: cleanName, email: cleanEmail, spaceType: null, estado: estado || null });
-    setSending(false);
-    if (outcome === "duplicate") {
-      setError("¡Este correo ya tiene su Acceso fundador en Del Patio al Plato!");
-      return;
-    }
-    if (outcome === "error") {
-      setError("No pudimos guardar tus datos en este momento. Inténtalo de nuevo en unos minutos.");
-      return;
-    }
-    setName(cleanName);
-    setSubmitted(true);
-  }
-
+function HomePage() {
+  const { compact, privacyOpen, setPrivacyOpen, menuOpen, setMenuOpen, introVisible } = usePageChrome();
   const courseHref = COURSE_URL.trim() || "/mi_primer_huerto";
 
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
-    <header className={`site-header${compact ? " is-compact" : ""}`}>
-      <div className="wrap header-inner">
-        <a href="#inicio" className={`brand${introVisible ? " is-intro" : ""}`} aria-label="Del Patio al Plato, inicio"><span className="header-logo-wrap"><Isotipo className="header-logo" /></span><span className="header-brand-clip"><span className="brand-name header-brand-name">Del Patio al Plato</span></span></a>
-        <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav-principal" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? "Cerrar" : "Menú"}</button>
-        <nav id="nav-principal" aria-label="Navegación principal" className={menuOpen ? "is-open" : ""} onClick={() => setMenuOpen(false)}>
-          <a href="#historia">Historia</a>
-          <a href="#como-funciona">Cómo funciona</a>
-          <a href="#curso">Curso</a>
-          <a href="#soluciones">Soluciones</a>
-          <a href="#preguntas">Preguntas</a>
-          <a href="#acceso-fundador" className="nav-cta">Acceso fundador</a>
-        </nav>
-      </div>
-    </header>
+    <SiteHeader
+      compact={compact}
+      introVisible={introVisible}
+      menuOpen={menuOpen}
+      onToggleMenu={() => setMenuOpen(v => !v)}
+      onCloseMenu={() => setMenuOpen(false)}
+      brandHref="#inicio"
+      links={HOME_NAV}
+    />
 
     <main id="contenido">
       <section className="hero wrap hero-enter" id="inicio">
@@ -264,34 +126,7 @@ export default function App() {
             <ul className="waitlist-points"><li><i /><span><b>A tu ritmo.</b> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
           </div>
           <div className="form-panel reveal">
-            {submitted ? (
-              <div className="confirmation" role="status">
-                <span className="confirmation-icon"><svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><path className="check-draw" d="M14 27 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-                <p className="eyebrow">Un primer paso</p>
-                <h3>Gracias por acercarte, {name}.</h3>
-                <p>Qué bonito encontrar a alguien con ganas de cultivar.</p>
-                <p className="demo-note">¡Listo! Ya tienes tu <b>Acceso fundador</b> en Del Patio al Plato. Te avisaremos cuando abra el curso y cuando llegue Del Patio al Plato Soluciones.</p>
-              </div>
-            ) : (
-              <form onSubmit={submit} noValidate>
-                <h3>Hagamos espacio para lo que viene.</h3>
-                <p className="form-subtitle">Pide tu acceso fundador y te avisamos cuando abra el curso.</p>
-                <div className="form-row">
-                  <div><label htmlFor="name">Nombre</label><input id="name" name="name" autoComplete="given-name" placeholder="¿Cómo te llamas?" required onBlur={onBlur} aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? "name-error" : undefined} />{fieldErrors.name && <p className="field-error" id="name-error">{fieldErrors.name}</p>}</div>
-                  <div><label htmlFor="email">Correo electrónico</label><input id="email" name="email" type="email" autoComplete="email" placeholder="tu@correo.com" required onBlur={onBlur} aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "email-error" : undefined} />{fieldErrors.email && <p className="field-error" id="email-error">{fieldErrors.email}</p>}</div>
-                </div>
-                <div className="state-field">
-                  <label htmlFor="estado">¿En qué estado vives? <span>(opcional)</span></label>
-                  <select id="estado" name="estado" defaultValue="">
-                    <option value="">Elige tu estado</option>
-                    {mexicoStates.map(state => <option key={state} value={state}>{state}</option>)}
-                  </select>
-                </div>
-                {error && <p className="form-error" role="alert">{error}</p>}
-                <button className={`button forest-button form-submit${sending ? " is-loading" : ""}`} type="submit" disabled={!ready || sending}>{sending && <span className="spinner" aria-hidden="true" />}{!ready ? "Preparando formulario…" : sending ? "Guardando tu lugar…" : "Pide tu acceso fundador"} {!sending && <ArrowRight size={18} />}</button>
-                <p className="demo-note">Al registrarte aceptas nuestro <a href="#aviso-de-privacidad" data-privacy><b>Aviso de privacidad</b></a>. Usaremos tu nombre y correo solo para avisarte de Del Patio al Plato.</p>
-              </form>
-            )}
+            <WaitlistForm />
           </div>
         </div>
       </section>
@@ -313,7 +148,7 @@ export default function App() {
           <div className="ebook-cover" aria-hidden="true">
             <span className="ebook-cover-kicker">Ebook</span>
             <p className="ebook-cover-title">Tu primer brote</p>
-            <p className="ebook-cover-sub">Pequeños espacios, grandes raíces</p>
+            <p className="ebook-cover-sub">Una guía para empezar en casa</p>
             <Imagotipo className="ebook-cover-logo" />
             <span className="ebook-cover-foot">DEL PATIO AL PLATO</span>
             <BookOpen className="ebook-cover-icon" size={22} strokeWidth={1.6} />
@@ -406,16 +241,18 @@ export default function App() {
       </section>
     </main>
 
-    <footer className="site-footer">
-      <div className="wrap">
-        <div className="footer-top">
-          <div className="footer-brand"><span className="footer-logo-plate"><Imagotipo className="footer-logo" /></span><div><span className="footer-name brand-name">Del Patio al Plato</span><p className="footer-descriptor"><span className="brand-name">Del Patio al Plato</span> · <span className="desc-full">Huertos Urbanos &amp; Momentos Verdes</span><span className="desc-tight">Huertos Urbanos</span></p><p className="footer-claim">Pequeños espacios, grandes raíces</p></div></div>
-          <nav className="footer-links" aria-label="Enlaces del pie de página"><a href="#historia">Historia</a><a href="#como-funciona">Cómo funciona</a><a href="#curso">Curso</a><a href="#soluciones">Soluciones</a><a href="#preguntas">Preguntas</a><a href="#acceso-fundador">Acceso fundador</a></nav>
-        </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Del Patio al Plato · delpatioalplato.com</span><a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a><a href="#inicio" className="to-top">Volver a la raíz ↑</a></div>
-      </div>
-    </footer>
+    <SiteFooter links={HOME_NAV.filter(link => !link.cta)} topHref="#inicio" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;
+}
+
+export default function App() {
+  if (typeof window !== "undefined") {
+    const path = window.location.pathname;
+    if (isCoursePath(path)) return <CoursePage />;
+    if (isGuideCheckoutPath(path)) return <CheckoutPage offer="guide" />;
+    if (isCourseCheckoutPath(path)) return <CheckoutPage offer="course" />;
+  }
+  return <HomePage />;
 }
