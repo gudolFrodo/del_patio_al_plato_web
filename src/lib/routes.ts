@@ -16,6 +16,15 @@ export function isCoursePath(pathname: string) {
   return path === COURSE_PATH || path === "/mi-primer-huerto";
 }
 
+export function isEbookPath(pathname: string) {
+  const path = normalizePath(pathname);
+  return path === EBOOK_PATH || path === "/tu-primer-brote";
+}
+
+export function isSeedPath(pathname: string) {
+  return normalizePath(pathname) === SEED_PATH;
+}
+
 export function isCourseCheckoutPath(pathname: string) {
   const path = normalizePath(pathname);
   return path === CHECKOUT_PATH || path === CHECKOUT_COURSE_PATH || path === LEGACY_CHECKOUT_PATH || path === "/tu-comienzo";

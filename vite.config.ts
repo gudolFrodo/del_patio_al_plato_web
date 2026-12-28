@@ -5,7 +5,15 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import path from "node:path";
 
-const SPA_ROUTES = ["mi_primer_huerto", "checkout", "checkout_curso", "checkout_guia"];
+const SPA_ROUTES = [
+  "mi_primer_huerto",
+  "tu_primer_brote",
+  "semilla",
+  "checkout",
+  "checkout_curso",
+  "checkout_guia",
+  "tu_comienzo",
+];
 
 function isSpaRoute(url: string) {
   const clean = url.replace(/\/+$/, "") || "/";

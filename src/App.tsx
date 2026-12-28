@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
-import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus, BookOpen } from "lucide-react";
+import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus } from "lucide-react";
 import { COURSE_URL } from "@/lib/course-link";
-import { isCourseCheckoutPath, isCoursePath, isGuideCheckoutPath } from "@/lib/routes";
+import { isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isSeedPath } from "@/lib/routes";
+import { EbookCover } from "@/components/EbookCover";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
 import { HarvestRotator } from "@/components/HarvestRotator";
 import { HeroLeaf, Imagotipo } from "@/components/BrandMarks";
@@ -12,53 +13,54 @@ import { WaitlistForm } from "@/components/WaitlistForm";
 import { usePageChrome } from "@/hooks/usePageChrome";
 import CheckoutPage from "@/pages/CheckoutPage";
 import CoursePage from "@/pages/CoursePage";
+import EbookPage from "@/pages/EbookPage";
 
 const pillars = [
-  { icon: Sprout, title: "Autosuficiencia alimenticia", text: <>Cultiva <b>una parte de lo que comes</b> y gana autonomía.</> },
-  { icon: Heart, title: "El valor, más allá del precio", text: <>Descubre <b>lo que vale un alimento</b> al verlo crecer.</> },
-  { icon: Sun, title: "Volver a la naturaleza", text: <>Reconecta con <b>las plantas y sus ciclos vivos</b>.</> },
-  { icon: Leaf, title: "Más sano. Más rico. Más real.", text: <>Sabor recién cosechado, <b>sin químicos innecesarios</b>.</> },
-  { icon: Users, title: "Una comunidad que cultiva", text: <><b>Nadie aprende a solas:</b> comparte semillas y cosechas.</> },
+  { icon: Sprout, title: "Autosuficiencia alimenticia", text: <>Cultiva <strong>una parte de lo que comes</strong> y gana autonomía.</> },
+  { icon: Heart, title: "El valor, más allá del precio", text: <>Descubre <strong>lo que vale un alimento</strong> al verlo crecer.</> },
+  { icon: Sun, title: "Volver a la naturaleza", text: <>Reconecta con <strong>las plantas y sus ciclos vivos</strong>.</> },
+  { icon: Leaf, title: "Más sano. Más rico. Más real.", text: <>Sabor recién cosechado, <strong>sin químicos innecesarios</strong>.</> },
+  { icon: Users, title: "Una comunidad que cultiva", text: <><strong>Nadie aprende a solas:</strong> comparte semillas y cosechas.</> },
 ];
 
 const kits = [
-  { icon: Sprout, level: "Nivel 1 · Para empezar", title: "Kit inicial", text: <>Germinados y microgreens: <b>charolas, frasco con tapa de malla y semillas sin tratamiento</b> para tus primeras cosechas.</> },
-  { icon: ShoppingBag, level: "Nivel 2 · Para seguir creciendo", title: "Kit de insumos", text: <><b>Fibra de coco, agrolita y cajón estándar de 60×60 cm</b>, más recargas de semillas y sustratos.</> },
-  { icon: Droplets, level: "Nivel 3 · Para dar el siguiente paso", title: "Kit de automatización / riego", text: <><b>Riego por goteo o automatización básica e iluminación</b>, para cuando ya tengas práctica.</> },
+  { icon: Sprout, level: "Nivel 1 · Para empezar", title: "Kit inicial", text: <>Germinados y microgreens: <strong>charolas, frasco con tapa de malla y semillas sin tratamiento</strong> para tus primeras cosechas.</> },
+  { icon: ShoppingBag, level: "Nivel 2 · Para seguir creciendo", title: "Kit de insumos", text: <><strong>Fibra de coco, agrolita y cajón estándar de 60×60 cm</strong>, más recargas de semillas y sustratos.</> },
+  { icon: Droplets, level: "Nivel 3 · Para dar el siguiente paso", title: "Kit de automatización / riego", text: <><strong>Riego por goteo o automatización básica e iluminación</strong>, para cuando ya tengas práctica.</> },
 ];
 
 const steps = [
-  { title: "Mira tu espacio.", text: <>Descubre qué puedes sembrar con la luz que tienes, en tu balcón, patio, azotea o ventana.</> },
-  { title: "Empieza pequeño.", text: <>Tus primeras cosechas salen de un frasco o una charola, <b>con lo que ya tienes en casa</b>.</> },
-  { title: "Sigue el orden.", text: <>Videos cortos y animados, de <b>3 a 8 minutos</b>, en 13 módulos, y <b>una revisión breve al día</b> para cuidar lo que crece.</> },
-  { title: "Cosecha y crece.", text: <>Cada cultivo tiene su tiempo; aquí te lo decimos claro. Después, si quieres, pasas a la maceta o al cajón.</> },
+  { title: "Mira tu espacio.", text: <>Descubre qué puedes sembrar con la <strong>luz que tienes</strong>, en tu balcón, patio, azotea o ventana.</> },
+  { title: "Empieza pequeño.", text: <>Tus primeras cosechas salen de un frasco o una charola, <strong>con lo que ya tienes en casa</strong>.</> },
+  { title: "Sigue el orden.", text: <><strong>Videos cortos</strong> y animados, en 13 módulos, y <strong>una revisión breve al día</strong> para cuidar lo que crece.</> },
+  { title: "Cosecha y crece.", text: <>Cada cultivo tiene <strong>su tiempo</strong>; aquí te lo decimos claro. Después, si quieres, pasas a la maceta o al cajón.</> },
 ];
 
 const courseChecks = [
-  <><b>Desde cero</b>, aunque nunca hayas sembrado.</>,
-  <>Para <b>balcón, patio, azotea</b> o interior.</>,
-  <>Primero la <b>opción casera</b>; después, si quieres, nuestras soluciones.</>,
-  <>De la <b>primera pregunta</b> a la <b>primera cosecha</b>.</>,
+  <><strong>Desde cero</strong>, aunque nunca hayas sembrado.</>,
+  <>Para <strong>balcón, patio, azotea</strong> o interior.</>,
+  <>Primero la <strong>opción casera</strong>; después, si quieres, nuestras soluciones.</>,
+  <>De la <strong>primera pregunta</strong> a la <strong>primera cosecha</strong>.</>,
 ];
 
 const courseIncludes = [
-  <><b>92 videos animados</b> de <b>3–8 min</b> en 13 módulos, desde cero.</>,
-  <><b>Tu primera cosecha en 5–7 días</b>, con germinados en frasco.</>,
-  <><b>20 infografías «Hazlo tú» + 1 guía de bono</b> y el calendario de siembra para México.</>,
-  <><b>Plano del cajón de 60×60 cm</b> para balcón, patio o azotea.</>,
-  <><b>Guía de mitos vs. buenas prácticas.</b></>,
-  <><b>Repasos prácticos, 13 insignias de avance y certificado.</b></>,
-  <><b>Comunidad</b> para compartir tus cosechas.</>,
+  <><strong>92 videos animados cortos</strong> en 13 módulos, desde cero.</>,
+  <><strong>Tu primera cosecha en 5–7 días</strong>, con germinados en frasco.</>,
+  <><strong>20 infografías «Hazlo tú» + 1 guía extra</strong> y el calendario de siembra para México.</>,
+  <><strong>Plano del cajón de 60×60 cm</strong> para balcón, patio o azotea.</>,
+  <><strong>Guía de mitos vs. buenas prácticas.</strong></>,
+  <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
+  <><strong>Comunidad</strong> para compartir tus cosechas.</>,
 ];
 
 const deliverables = ["Acceso de por vida", "Garantía de 30 días", "A tu ritmo, en tu espacio", "Sin kit obligatorio"];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "1. ¿Necesito comprar un kit?", a: <>No. Primero aprendes <b>con lo que ya tienes en casa</b>. Si más adelante quieres ahorrarte vueltas, <span className="brand-name">Del Patio al Plato</span> Soluciones tendrá opciones listas, pero <b>nunca es obligatorio</b>.</> },
-  { q: "2. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <b>un balcón, un patio, una azotea o la ventana de tu cocina</b>.</> },
-  { q: "3. ¿Cuánto tiempo me toma al día?", a: <>Con <b>una revisión breve al día</b> basta. Cada video dura entre <b>3 y 8 minutos</b>, así que avanzas <b>a tu propio ritmo</b>.</> },
-  { q: "4. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <b>germinados en frasco, 5–7 días</b> · <b>microgreens, 7–14 días</b> · <b>cilantro, 21–28 días</b>.</>, safety: true },
-  { q: "5. ¿Qué hacen con mis datos si pido mi Acceso fundador?", a: <>Los usamos <b>solo para avisarte</b> cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones. <b>Nada de spam</b> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
+  { q: "1. ¿Necesito comprar un kit?", a: <>No. Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, <span className="brand-name">Del Patio al Plato</span> Soluciones tendrá opciones listas, pero <strong>nunca es obligatorio</strong>.</> },
+  { q: "2. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
+  { q: "3. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas <strong>a tu propio ritmo</strong>.</> },
+  { q: "4. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>germinados en frasco, 5–7 días</strong> · <strong>microgreens, 7–14 días</strong> · <strong>cilantro, 21–28 días</strong>.</>, safety: true },
+  { q: "5. ¿Qué hacen con mis datos si pido mi Acceso fundador?", a: <>Los usamos <strong>solo para avisarte</strong> cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones. <strong>Nada de spam</strong> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
 ];
 
 const HOME_NAV = [
@@ -98,10 +100,10 @@ function HomePage() {
     <main id="contenido">
       <section className="hero wrap hero-enter" id="inicio">
         <div className="hero-copy">
-          <p className="hero-eyebrow"><span className="hero-eyebrow-dash" aria-hidden="true" /><span><em>Pequeños Espacios,</em> <strong>Grandes Raíces</strong></span><HeroLeaf /></p>
+          <p className="hero-eyebrow"><span className="hero-eyebrow-dash" aria-hidden="true" /><span><em>Pequeños Espacios,</em> <strong>Grandes Sabores</strong></span><HeroLeaf /></p>
           <h1 className="hero-title"><span className="hero-brand">Del Patio al Plato</span><span className="hero-huertos">Huertos Urbanos</span></h1>
           <p className="hero-lead">Tu comida puede empezar mucho más cerca de ti.</p>
-          <p className="hero-description">Cultiva en casa una parte de lo que comes, aunque tengas poco espacio. En un balcón, patio, azotea o la ventana de tu cocina — paso a paso, en videos cortos y animados.</p>
+          <p className="hero-description">Cultiva en casa <strong>una parte de lo que comes</strong>, aunque tengas <strong>poco espacio</strong>. En un <strong>balcón, patio, azotea</strong> o la ventana de tu cocina — paso a paso, en <strong>videos cortos y animados</strong>.</p>
           <div className="hero-actions">
             <a className="button hero-primary" href="#curso">Ir al curso <ArrowRight size={18} /></a>
             <a className="button secondary-button" href="#acceso-fundador">Acceso fundador</a>
@@ -122,8 +124,8 @@ function HomePage() {
           <div className="waitlist-copy reveal">
             <p className="eyebrow">Crezcamos juntos</p>
             <h2>Tu próximo comienzo<br />puede ser <em>una semilla.</em></h2>
-            <p>Estamos echando raíces. Déjanos tu <b>nombre</b> y tu <b>correo</b> y te avisamos cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
-            <ul className="waitlist-points"><li><i /><span><b>A tu ritmo.</b> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
+            <p>Estamos echando raíces. Déjanos tu <strong>nombre</strong> y tu <strong>correo</strong> y te avisamos cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
+            <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
           </div>
           <div className="form-panel reveal">
             <WaitlistForm />
@@ -134,10 +136,10 @@ function HomePage() {
       <section className="ebook-section wrap" id="ebook">
         <div className="ebook-panel reveal">
           <div className="ebook-copy">
-            <p className="eyebrow">Ebook · Lectura a tu ritmo</p>
+            <p className="eyebrow">Ebook · Tu huerto a tu ritmo</p>
             <h2>Tu primer brote</h2>
-            <p className="ebook-lead">Una guía digital para quien quiere empezar a leer con calma y cultivar en casa <b>una parte de lo que comes</b>.</p>
-            <p className="ebook-description">Si prefieres avanzar a tu propio ritmo, esta guía práctica te acompaña paso a paso: germinados en frasco, microgreens y el cuidado sencillo de lo que siembras, aunque tengas poco espacio. En un balcón, un patio, una azotea o la ventana de tu cocina.</p>
+            <p className="ebook-lead">Una guía digital para quien quiere empezar a leer con calma y cultivar en casa <strong>una parte de lo que comes</strong>.</p>
+            <p className="ebook-description">Si prefieres avanzar a tu propio ritmo, esta guía práctica te acompaña <strong>paso a paso</strong>: germinados en frasco, microgreens y el cuidado sencillo de lo que siembras, aunque tengas poco espacio. En un balcón, un patio, una azotea o la ventana de tu cocina.</p>
             <ul className="ebook-points">
               <li><i aria-hidden="true" /> Paso a paso, con ilustraciones claras</li>
               <li><i aria-hidden="true" /> Primero la opción casera: frasco, charola o maceta</li>
@@ -145,14 +147,7 @@ function HomePage() {
             </ul>
             <a className="button ebook-button" href="/tu_primer_brote">Conocer la guía <ArrowRight size={18} /></a>
           </div>
-          <div className="ebook-cover" aria-hidden="true">
-            <span className="ebook-cover-kicker">Ebook</span>
-            <p className="ebook-cover-title">Tu primer brote</p>
-            <p className="ebook-cover-sub">Una guía para empezar en casa</p>
-            <Imagotipo className="ebook-cover-logo" />
-            <span className="ebook-cover-foot">DEL PATIO AL PLATO</span>
-            <BookOpen className="ebook-cover-icon" size={22} strokeWidth={1.6} />
-          </div>
+          <EbookCover />
         </div>
       </section>
 
@@ -163,10 +158,10 @@ function HomePage() {
               <p className="eyebrow">Nuestra historia</p>
               <h2>Cultiva tu propia<br /><em>comida en casa.</em></h2>
               <div className="story-intro">
-                <p className="story-lead"><b>Todo empezó con una maceta, un poco de tierra y la sorpresa de cortar algo que tú mismo viste crecer.</b></p>
-                <p>En <b>Del Patio al Plato</b> descubrimos que no hace falta un rancho ni un jardín enorme para cambiar cómo vives tu comida. Basta un rincón con luz, una semilla y unos minutos al día para bajar el ritmo, meter las manos a la tierra y volver a sentir orgullo de lo que llega a tu mesa.</p>
-                <p>Pasamos por lo mismo que casi todos al empezar: consejos hechos para otros climas, plantas que se secan sin explicación y la idea de que cultivar en casa es solo para expertos. Por eso reunimos años de prueba, error y cosechas reales para volverlo algo claro, alcanzable y disfrutable desde el primer brote.</p>
-                <p>No se trata de producirlo todo ni de hacerlo perfecto. Se trata de <b>sembrar algo tuyo</b>, saborear la diferencia de lo recién cortado y llevar, a tu ritmo, un pedacito de vida del patio al plato.</p>
+                <p className="story-lead"><strong>Todo empezó con una maceta, un poco de tierra y la sorpresa de cortar algo que tú mismo viste crecer.</strong></p>
+                <p>En <strong>Del Patio al Plato</strong> descubrimos que no hace falta un rancho ni un jardín enorme para cambiar cómo vives tu comida. Basta un <strong>rincón con luz</strong>, una semilla y unos minutos al día para bajar el ritmo, meter las manos a la tierra y volver a sentir <strong>orgullo de lo que llega a tu mesa</strong>.</p>
+                <p>Pasamos por lo mismo que casi todos al empezar: consejos hechos para otros climas, plantas que se secan sin explicación y la idea de que cultivar en casa es solo para expertos. Por eso reunimos años de <strong>prueba, error y cosechas reales</strong> para volverlo algo claro, alcanzable y disfrutable desde el primer brote.</p>
+                <p>No se trata de producirlo todo ni de hacerlo perfecto. Se trata de <strong>sembrar algo tuyo</strong>, saborear la diferencia de lo recién cortado y llevar, a tu ritmo, un pedacito de vida <strong>del patio al plato</strong>.</p>
               </div>
             </div>
             <Photo className="story-photo" name="foto_real_chiles_colores" alt="Chiles de colores rojo, amarillo y verde creciendo en un cajón de cultivo" width={438} height={554} />
@@ -179,7 +174,7 @@ function HomePage() {
 
       <section className="method-section wrap" id="como-funciona">
         <div className="method-panel reveal">
-          <p className="method-support">Cultiva tus propios alimentos en espacios pequeños, <b>sin miedo</b>.</p>
+          <p className="method-support">Cultiva tus propios alimentos en espacios pequeños, <strong>sin miedo</strong>.</p>
           <div className="method-head">
             <div className="method-head-copy">
               <p className="eyebrow">Cómo funciona</p>
@@ -198,7 +193,7 @@ function HomePage() {
           <div className="course-copy">
             <p className="eyebrow">El curso · Aprender haciendo</p>
             <h2>Curso «Del Patio al Plato»:<br /><em>paso a paso y en animación</em></h2>
-            <p className="course-lead">Un curso <b>100% animado</b>, visual y paso a paso desde cero, para cultivar <b>sin miedo</b> y aunque tengas poco espacio. Videos cortos, de <b>3 a 8 minutos</b>, para avanzar <b>a tu ritmo</b>.</p>
+            <p className="course-lead">Un curso <strong>100% animado</strong>, visual y paso a paso desde cero, para cultivar <strong>sin miedo</strong> y aunque tengas poco espacio. <strong>Videos cortos</strong>, para avanzar <strong>a tu ritmo</strong>.</p>
             <ul className="course-checks">{courseChecks.map((c, i) => <li key={i}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{c}</span></li>)}</ul>
             <p className="course-path">Un camino ordenado, no videos sueltos.</p>
             <p className="includes-label">Lo que incluye</p>
@@ -220,7 +215,7 @@ function HomePage() {
       <section className="faq-section section-space wrap" id="preguntas">
         <div className="faq-grid">
           <div className="faq-head reveal"><p className="eyebrow">Preguntas frecuentes</p><h2>Resolvemos tus<br />dudas, <em>paso a paso</em></h2></div>
-          <div className="faq-list">{faqs.map((f, i) => <details className="faq reveal" key={f.q} open={i === 0}><summary><span>{f.q}</span><span className="faq-icon" aria-hidden="true"><Plus className="ico-plus" size={16} /><Minus className="ico-minus" size={16} /></span></summary><div className="faq-body"><p>{f.a}</p>{f.safety ? <p className="faq-safety"><b>Nota de seguridad:</b> antes de comer germinados crudos, lávalos y enjuágalos con agua limpia; usa siempre semillas para germinar y agua potable, y consúmelos frescos.</p> : null}</div></details>)}</div>
+          <div className="faq-list">{faqs.map((f, i) => <details className="faq reveal" key={f.q} open={i === 0}><summary><span>{f.q}</span><span className="faq-icon" aria-hidden="true"><Plus className="ico-plus" size={16} /><Minus className="ico-minus" size={16} /></span></summary><div className="faq-body"><p>{f.a}</p>{f.safety ? <p className="faq-safety"><strong>Nota de seguridad:</strong> antes de comer germinados crudos, lávalos y enjuágalos con agua limpia; usa siempre semillas para germinar y agua potable, y consúmelos frescos.</p> : null}</div></details>)}</div>
         </div>
       </section>
 
@@ -229,7 +224,7 @@ function HomePage() {
           <div>
             <p className="eyebrow"><span className="brand-name">Del Patio al Plato</span> Soluciones</p>
             <h2><span className="brand-name">Del Patio al Plato</span> Soluciones <span className="coming-tag"><span /> Próximamente</span></h2>
-            <p className="section-description">Primero aprendes a hacerlo <b>con lo que ya tienes en casa</b>: un frasco, una charola, una maceta. Y cuando quieras <b>ahorrarte vueltas</b>, <span className="brand-name">Del Patio al Plato</span> te soluciona lo esencial para cada etapa. <b>Sin obligaciones.</b></p>
+            <p className="section-description">Primero aprendes a hacerlo <strong>con lo que ya tienes en casa</strong>: un frasco, una charola, una maceta. Y cuando quieras <strong>ahorrarte vueltas</strong>, <span className="brand-name">Del Patio al Plato</span> te soluciona lo esencial para cada etapa. <strong>Sin obligaciones.</strong></p>
           </div>
           <div className="store-photos">
             <Photo name="foto_real_cajones_madera" alt="Tres cajones de cultivo de madera con repisa integrada en un patio" width={566} height={507} />
@@ -251,6 +246,8 @@ export default function App() {
   if (typeof window !== "undefined") {
     const path = window.location.pathname;
     if (isCoursePath(path)) return <CoursePage />;
+    if (isEbookPath(path)) return <EbookPage variant="brote" />;
+    if (isSeedPath(path)) return <EbookPage variant="semilla" />;
     if (isGuideCheckoutPath(path)) return <CheckoutPage offer="guide" />;
     if (isCourseCheckoutPath(path)) return <CheckoutPage offer="course" />;
   }

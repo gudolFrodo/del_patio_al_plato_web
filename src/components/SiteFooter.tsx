@@ -17,9 +17,15 @@ export function SiteFooter({
             <div>
               <span className="footer-name brand-name">Del Patio al Plato</span>
               <p className="footer-descriptor">
-                <span className="brand-name">Del Patio al Plato</span> · <span className="desc-full">Huertos Urbanos &amp; Momentos Verdes</span>
+                <span className="brand-name">Del Patio al Plato</span>
+                {" · "}
+                <span className="desc-full">
+                  Huertos Urbanos <span className="footer-amp">&amp;</span>{" "}
+                  <span className="footer-momentos">Momentos Verdes</span>
+                </span>
                 <span className="desc-tight">Huertos Urbanos</span>
               </p>
+              <p className="footer-claim">Huertos urbanos en casa</p>
             </div>
           </div>
           <nav className="footer-links" aria-label="Enlaces del pie de página">
