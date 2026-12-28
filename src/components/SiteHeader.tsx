@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { ChevronDown, Info } from "lucide-react";
 import { Isotipo } from "@/components/BrandMarks";
+import { HeaderPrefs } from "@/components/header_prefs";
+import { usePreferencias } from "@/hooks/use_preferencias";
 import {
   isCoursePath,
   normalizePath,
@@ -127,6 +129,7 @@ function NavDropdown({ link }: { link: NavLink }) {
 }
 
 function DelPatierosBadge({ href }: { href: string }) {
+  const { t } = usePreferencias();
   const wrapRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number>(0);
   const popoverId = useId();
@@ -196,7 +199,7 @@ function DelPatierosBadge({ href }: { href: string }) {
           className="del-patieros-info"
           aria-expanded={open}
           aria-controls={popoverId}
-          aria-label="Quiénes son los DelPatieros"
+          aria-label={t("Quiénes son los DelPatieros", "Who the DelPatieros are")}
           onFocus={(event) => {
             if (event.currentTarget.matches(":focus-visible")) openNow();
           }}
@@ -216,9 +219,9 @@ function DelPatierosBadge({ href }: { href: string }) {
         aria-labelledby={`${popoverId}-title`}
         aria-hidden={!open}
       >
-        <p className="del-patieros-pop-kicker" id={`${popoverId}-title`}>¿Quiénes son los DelPatieros?</p>
-        <p className="del-patieros-pop-body">Estamos abriendo nuestra generación de lanzamiento para los primeros huertistas de Del Patio al Plato, los primeros DelPatieros.</p>
-        <a className="del-patieros-pop-cta" href={href} tabIndex={open ? 0 : -1}>Apartar mi lugar →</a>
+        <p className="del-patieros-pop-kicker" id={`${popoverId}-title`}>{t("¿Quiénes son los DelPatieros?", "Who are the DelPatieros?")}</p>
+        <p className="del-patieros-pop-body">{t("Estamos abriendo nuestra generación de lanzamiento para los primeros huertistas de Del Patio al Plato, los primeros DelPatieros.", "We are opening our launch generation for the first home gardeners of Del Patio al Plato, the first DelPatieros.")}</p>
+        <a className="del-patieros-pop-cta" href={href} tabIndex={open ? 0 : -1}>{t("Apartar mi lugar →", "Save my place →")}</a>
       </div>
     </div>
   );
@@ -245,6 +248,7 @@ export function SiteHeader({
   actions?: ReactNode;
   delPatierosHref?: string;
 }) {
+  const { t } = usePreferencias();
   const cohortLink = links.find(isDelPatierosLink);
   const navLinks = links.filter((link) => !isDelPatierosLink(link));
   const href = delPatierosHref ?? cohortLink?.href ?? defaultDelPatierosHref();
@@ -252,13 +256,13 @@ export function SiteHeader({
   return (
     <header className={`site-header${compact ? " is-compact" : ""}`}>
       <div className="wrap header-inner">
-        <a href={brandHref} className={`brand${introVisible ? " is-intro" : ""}`} aria-label="Del Patio al Plato, inicio">
+        <a href={brandHref} className={`brand${introVisible ? " is-intro" : ""}`} aria-label={t("Del Patio al Plato, inicio", "Del Patio al Plato, home")}>
           <span className="header-logo-wrap"><Isotipo className="header-logo" /></span>
           <span className="header-brand-clip"><span className="brand-name header-brand-name">Del Patio al Plato</span></span>
         </a>
         <nav
           id="nav-principal"
-          aria-label="Navegación principal"
+          aria-label={t("Navegación principal", "Main navigation")}
           className={menuOpen ? "is-open" : ""}
           onClick={(event: MouseEvent<HTMLElement>) => {
             if ((event.target as HTMLElement).closest("a[href]")) onCloseMenu();
@@ -273,8 +277,9 @@ export function SiteHeader({
         <div className="header-tools">
           <DelPatierosBadge href={href} />
           {actions}
+          <HeaderPrefs />
           <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav-principal" onClick={onToggleMenu}>
-            {menuOpen ? "Cerrar" : "Menú"}
+            {menuOpen ? t("Cerrar", "Close") : t("Menú", "Menu")}
           </button>
         </div>
       </div>

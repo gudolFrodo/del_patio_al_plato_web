@@ -1,4 +1,4 @@
-export const LOGO_CACHE_BUST = "20261228";
+export const LOGO_CACHE_BUST = "20261228c";
 export const ISOTIPO_SRC = `/logo_dpap_isotipo.png?v=${LOGO_CACHE_BUST}`;
 export const IMAGOTIPO_SRC = `/logo_dpap_imagotipo.png?v=${LOGO_CACHE_BUST}`;
 

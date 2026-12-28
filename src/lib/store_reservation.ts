@@ -17,13 +17,14 @@ export type StoreReservationInput = {
 
 export type StoreReservationOutcome = "ok" | "saved";
 
-export function validateStoreReservation(input: Omit<StoreReservationInput, "lines">): string | null {
-  if (!input.name.trim()) return "Cuéntanos tu nombre para poder saludarte.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())) return "Revisa tu correo electrónico; parece que falta algo.";
+export function validateStoreReservation(input: Omit<StoreReservationInput, "lines">, idioma: "es" | "en" = "es"): string | null {
+  const en = idioma === "en";
+  if (!input.name.trim()) return en ? "Tell us your name so we can greet you." : "Cuéntanos tu nombre para poder saludarte.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())) return en ? "Please check your email; something looks missing." : "Revisa tu correo electrónico; parece que falta algo.";
   const digits = input.phone.replace(/\D/g, "");
-  if (digits.length < 10) return "Escribe un WhatsApp o teléfono de al menos 10 dígitos.";
-  if (!input.estado.trim()) return "Elige tu estado.";
-  if (!input.city.trim()) return "Escribe tu ciudad.";
+  if (digits.length < 10) return en ? "Enter a WhatsApp or phone number with at least 10 digits." : "Escribe un WhatsApp o teléfono de al menos 10 dígitos.";
+  if (!input.estado.trim()) return en ? "Choose your state." : "Elige tu estado.";
+  if (!input.city.trim()) return en ? "Enter your city." : "Escribe tu ciudad.";
   return null;
 }
 
