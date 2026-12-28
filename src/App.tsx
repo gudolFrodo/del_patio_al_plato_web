@@ -63,11 +63,11 @@ const courseIncludes = [
 const deliverables = ["Acceso de por vida", "Garantía de 30 días", "A tu ritmo, en tu espacio", "Sin kit obligatorio"];
 
 const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "1. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
-  { q: "2. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas <strong>a tu propio ritmo</strong>.</> },
-  { q: "3. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>germinados en frasco, 5–7 días</strong> · <strong>microgreens, 7–14 días</strong> · <strong>cilantro, 21–28 días</strong>.</>, safety: true },
-  { q: "4. ¿Necesito comprar un kit?", a: <>Primero aprendes <strong>con lo que ya tienes en casa</strong>. Si más adelante quieres ahorrarte vueltas, visita <a href="/soluciones_dpap"><strong>Soluciones DPaP</strong></a>. El kit es opcional.</> },
-  { q: "5. ¿Qué hacen con mis datos si me uno a los Primeros Patieros?", a: <>Los usamos <strong>solo para avisarte</strong> en cuanto esté listo para ti y cuando llegue <strong>Soluciones DPaP</strong>. <strong>Nada de spam</strong> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
+  { q: "1. ¿Necesito mucho espacio?", a: <>Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>. Con un rincón que reciba luz, ya tienes un buen lugar para tus primeras siembras. El camino está pensado para <strong>espacios reales de casa</strong>, así que avanzas con calma donde ya vives.</> },
+  { q: "2. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta para acompañar lo que crece: miras humedad, luz y el avance de tus plantas. Cada video es <strong>corto</strong>, así que lo ves cuando te acomode y lo retomas cuando lo necesites. Avanzas <strong>a tu propio ritmo</strong>, en tu espacio y con tu agenda.</> },
+  { q: "3. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Cada cultivo tiene su tiempo, y aquí te lo decimos claro. Los <strong>germinados en frasco</strong> suelen verse en <strong>5–12 días</strong>, los <strong>microgreens</strong> en <strong>7–14 días</strong> y el <strong>cilantro</strong> en <strong>21–28 días</strong>. Así sabes qué esperar desde la primera siembra y celebras cada avance con calma.</>, safety: true },
+  { q: "4. ¿Necesito comprar un kit?", a: <>Primero aprendes <strong>con lo que ya tienes en casa</strong>: un frasco, una charola o una maceta. Así empiezas hoy, con materiales sencillos y pasos claros. Si más adelante quieres ahorrarte vueltas, visita <a href="/soluciones_dpap"><strong>Soluciones DPaP</strong></a>; el kit es <strong>opcional</strong> y tú eliges cuándo dar ese paso.</> },
+  { q: "5. ¿Qué hacen con mis datos si me uno a los Primeros Patieros?", a: <>Usamos tu nombre y tu correo <strong>solo para avisarte</strong> en cuanto esté listo para ti y cuando llegue <strong>Soluciones DPaP</strong>. Cuidamos tus datos con respeto y los usamos para esa comunicación de la comunidad. El detalle completo está en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
 ];
 
 const HOME_NAV = [
