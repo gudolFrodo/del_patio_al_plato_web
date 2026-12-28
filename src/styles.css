@@ -73,6 +73,10 @@ em { font-style: italic; color: #C85A32; font-weight: 600; }
 .site-header.is-compact .header-logo { width: 54px; height: auto; }
 .site-header nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 26px; margin-left: auto; font-size: 16px; font-weight: 700; color: var(--forest-2); }
 .header-tools { display: flex; align-items: center; gap: 10px; margin-left: 16px; }
+.header-prefs { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.header-pref-btn { width: 34px; height: 34px; padding: 0; border: 1.5px solid var(--forest); border-radius: 999px; background: #fff; color: var(--forest); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.header-pref-btn:hover { background: var(--cream); }
+.header-lang-btn { width: auto; min-width: 34px; padding: 0 9px; font-size: 12px; font-weight: 800; letter-spacing: .4px; }
 .site-header nav a { white-space: nowrap; transition: color .2s; }
 .site-header nav a:hover { color: var(--terra); }
 .nav-dropdown { position: relative; flex: none; }
@@ -330,17 +334,21 @@ a.ebook-cover-link:focus-visible { outline: 3px solid var(--forest); outline-off
 .ebook-cover-title { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 4.2vw, 30px); line-height: 1.08; color: #fff; margin: 0; text-align: center; text-wrap: balance; }
 .ebook-cover-sub { margin: 10px auto 0; max-width: 12.4em; font-family: var(--serif); font-style: italic; color: #E8F0EA; font-size: 15px; line-height: 1.3; text-align: center; text-wrap: balance; }
 .ebook-cover-logo-wrap { width: 100%; max-width: 228px; margin: 0 auto; background: var(--cream); border-radius: 14px; padding: 12px 18px; display: flex; align-items: center; justify-content: center; }
-.ebook-cover-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 92px; aspect-ratio: 1600 / 1210; object-fit: contain; object-position: center; background: transparent; border-radius: 0; padding: 0; }
+.ebook-cover-logo { display: block; width: auto; height: auto; max-width: 100%; max-height: 92px; aspect-ratio: 1600 / 1210; object-fit: contain; object-position: center; background: transparent; border-radius: 0; padding: 0; transform: none; filter: none; mix-blend-mode: normal; backface-visibility: visible; image-rendering: auto; }
 .ebook-cover-icon { flex: none; margin-top: 0; color: #C7DB93; }
-.ebook-pilot-stage { position: relative; width: min(280px, 100%); margin-inline: auto; perspective: 1400px; transition: width .45s ease; }
-.ebook-pilot-stage.is-open { width: min(340px, 100%); }
-.ebook-pilot-stage .ebook-cover { cursor: pointer; transform: none; transform-origin: left center; transform-style: preserve-3d; backface-visibility: hidden; }
+.ebook-pilot-stage { position: relative; width: min(280px, 100%); margin-inline: auto; perspective: none; transition: width .45s ease; }
+.ebook-pilot-stage.is-open { width: min(340px, 100%); perspective: 1400px; }
+.ebook-pilot-stage .ebook-cover { cursor: pointer; transform: none; transform-origin: left center; transform-style: flat; backface-visibility: visible; }
 .ebook-pilot-stage .ebook-cover:hover { transform: none; box-shadow: 0 18px 36px rgba(27,67,50,.16); }
 .ebook-cover-play { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgba(250,247,240,.94); color: #1B4332; font-size: 12px; font-weight: 800; letter-spacing: .2px; box-shadow: 0 6px 14px rgba(27,67,50,.16); }
-.ebook-pilot-stage.is-open .ebook-cover { position: absolute; inset: 0 auto auto 50%; width: min(280px, 100%); translate: -50% 0; opacity: 0; pointer-events: none; transform: rotateY(-108deg) scale(1.02); transition: transform .72s cubic-bezier(.22, 1, .36, 1), opacity .42s ease; }
+.ebook-pilot-stage.is-open .ebook-cover { position: absolute; inset: 0 auto auto 50%; width: min(280px, 100%); translate: -50% 0; opacity: 0; pointer-events: none; transform: rotateY(-108deg) scale(1.02); transform-style: preserve-3d; backface-visibility: hidden; transition: transform .72s cubic-bezier(.22, 1, .36, 1), opacity .42s ease; }
 .ebook-pilot-player { position: absolute; inset: 0; width: 100%; opacity: 0; visibility: hidden; pointer-events: none; }
 .ebook-pilot-stage.is-open .ebook-pilot-player { position: relative; inset: auto; opacity: 1; visibility: visible; pointer-events: auto; animation: ebookPilotReveal .62s cubic-bezier(.22, 1, .36, 1) both; }
 .ebook-pilot-player video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 22px; background: #1B4332; border: 1px solid var(--line); box-shadow: 0 16px 34px rgba(27,67,50,.16); }
+.ebook-pilot-fallback { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #1B4332; color: #FAF7F0; border: 1px solid var(--line); text-align: center; padding: 18px; font-weight: 800; }
+.ebook-pilot-fallback img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.ebook-pilot-fallback span { position: relative; z-index: 1; background: rgba(20,25,19,.72); padding: 10px 14px; border-radius: 12px; }
+.course-video-player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: #1B4332; }
 .ebook-pilot-close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 36px; height: 36px; display: none; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: rgba(27,67,50,.88); color: #FAF7F0; font-weight: 800; }
 .ebook-pilot-stage.is-open .ebook-pilot-close { display: inline-flex; }
 @keyframes ebookPilotReveal { from { opacity: 0; transform: scale(.92) rotateY(12deg); } to { opacity: 1; transform: none; } }
@@ -456,7 +464,9 @@ img.footer-logo { display: block; width: auto; height: 112px; max-width: none; a
   .brand { font-size: 19px; gap: 0; }
   .header-logo, .site-header.is-compact .header-logo { width: 52px; height: auto; }
   .menu-toggle { display: inline-block; }
-  .header-tools { margin-left: auto; flex: none; gap: 8px; }
+  .header-tools { margin-left: auto; flex: none; gap: 6px; }
+  .header-pref-btn { width: 32px; height: 32px; }
+  .header-lang-btn { min-width: 32px; padding: 0 8px; font-size: 11px; }
   .del-patieros-link { padding: 8px 4px 8px 12px; font-size: 13px; }
   .del-patieros-info { width: 26px; height: 26px; margin-right: 5px; }
   .del-patieros-pop { position: fixed; top: 78px; left: 12px; right: 12px; width: auto; }
@@ -996,4 +1006,236 @@ body.is-terminos .terminos-main { background: #FAF7F0; }
 .terminos-article ul { display: grid; gap: 8px; margin: 12px 0 0; padding-left: 1.2em; }
 @media (max-width: 760px) {
   .terminos-main { padding: 28px 0 88px; }
+}
+
+/* Dark mode · warm botanical */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #1C231A;
+  --cream-2: #242D21;
+  --sand: #242D21;
+  --line: #3D4A38;
+  --ink: #F3EDDF;
+  --body: #E6DFD0;
+  --forest: #55B545;
+  --forest-2: #6FD05E;
+  --logo-verde: #55B545;
+  --logo-verde-vivo: #6FD05E;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] body.is-course,
+html[data-theme="dark"] body.is-ebook,
+html[data-theme="dark"] body.is-historia,
+html[data-theme="dark"] body.is-contacto,
+html[data-theme="dark"] body.is-store { background: #141913; color: #F3EDDF; }
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] b,
+html[data-theme="dark"] strong { color: #F3EDDF; }
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] .brand-name { color: #E6DFD0; }
+html[data-theme="dark"] .site-header { background: rgba(20,25,19,.96); border-bottom-color: #3D4A38; }
+html[data-theme="dark"] .site-header.is-compact { box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+html[data-theme="dark"] .header-logo-wrap { background: #F3EDDF; border-radius: 50%; padding: 3px; box-shadow: 0 0 0 1px rgba(243,237,223,.28); }
+html[data-theme="dark"] .site-header nav { color: #6FD05E; }
+html[data-theme="dark"] .site-header nav a:hover,
+html[data-theme="dark"] .nav-dropdown-trigger:hover,
+html[data-theme="dark"] .nav-dropdown.is-open .nav-dropdown-trigger { color: #E08A62; }
+html[data-theme="dark"] .nav-dropdown-menu,
+html[data-theme="dark"] .del-patieros-pop { background: #1C231A; color: #F3EDDF; border-color: #3D4A38; box-shadow: 0 14px 32px rgba(0,0,0,.35); }
+html[data-theme="dark"] .nav-dropdown-menu a,
+html[data-theme="dark"] .del-patieros-pop-kicker,
+html[data-theme="dark"] .del-patieros-pop-body,
+html[data-theme="dark"] .del-patieros-pop-cta { color: #F3EDDF; }
+html[data-theme="dark"] .nav-cta,
+html[data-theme="dark"] .del-patieros-pill { background: #2F6B32; }
+html[data-theme="dark"] .nav-cta:hover { background: #3E8440; }
+html[data-theme="dark"] .menu-toggle,
+html[data-theme="dark"] .header-pref-btn { background: #1C231A; color: #F3EDDF; border-color: #6FD05E; }
+html[data-theme="dark"] .header-pref-btn:hover { background: #242D21; }
+html[data-theme="dark"] .hero-brand,
+html[data-theme="dark"] .hero-lead,
+html[data-theme="dark"] .hero-brand-sep,
+html[data-theme="dark"] .course-hero-title,
+html[data-theme="dark"] .bestia-hero-title,
+html[data-theme="dark"] .store-hero h1,
+html[data-theme="dark"] .contacto-copy h1,
+html[data-theme="dark"] .checkout-hero h1,
+html[data-theme="dark"] .terminos-article h1,
+html[data-theme="dark"] .terminos-article h2,
+html[data-theme="dark"] .terminos-article h3 { color: #F3EDDF; }
+html[data-theme="dark"] .hero-huertos,
+html[data-theme="dark"] .hero-eyebrow strong { color: #6FD05E; }
+html[data-theme="dark"] .hero-description,
+html[data-theme="dark"] .story-intro,
+html[data-theme="dark"] .section-description,
+html[data-theme="dark"] .kit-text,
+html[data-theme="dark"] .ebook-description,
+html[data-theme="dark"] .waitlist-copy > p:not(.eyebrow),
+html[data-theme="dark"] .course-hero-subtitle,
+html[data-theme="dark"] .bestia-section-head p,
+html[data-theme="dark"] .bestia-copy p,
+html[data-theme="dark"] .contacto-lead,
+html[data-theme="dark"] .checkout-lead,
+html[data-theme="dark"] .terminos-lead,
+html[data-theme="dark"] .terminos-meta,
+html[data-theme="dark"] .terminos-article p,
+html[data-theme="dark"] .terminos-article li { color: #E6DFD0; }
+html[data-theme="dark"] .art-arch,
+html[data-theme="dark"] .story-photo,
+html[data-theme="dark"] .pillar,
+html[data-theme="dark"] .kit,
+html[data-theme="dark"] .method-panel,
+html[data-theme="dark"] .harvest,
+html[data-theme="dark"] .faq,
+html[data-theme="dark"] .ebook-panel,
+html[data-theme="dark"] .form-panel,
+html[data-theme="dark"] .course-offer-card,
+html[data-theme="dark"] .course-phase-card,
+html[data-theme="dark"] .ebook-info-card,
+html[data-theme="dark"] .checkout-card,
+html[data-theme="dark"] .store-kit,
+html[data-theme="dark"] .store-product,
+html[data-theme="dark"] .bestia-experiment-card,
+html[data-theme="dark"] .bestia-compare-card,
+html[data-theme="dark"] .bestia-gallery .bestia-figure,
+html[data-theme="dark"] .bestia-close-card,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .cart-drawer { background: #1C231A; border-color: #3D4A38; color: #E6DFD0; }
+html[data-theme="dark"] .waitlist-section,
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .bestia-experiments,
+html[data-theme="dark"] .bestia-gallery-section,
+html[data-theme="dark"] body.is-checkout,
+html[data-theme="dark"] body.is-checkout main.checkout-main,
+html[data-theme="dark"] .checkout-main,
+html[data-theme="dark"] body.is-terminos,
+html[data-theme="dark"] body.is-terminos .terminos-main { background: #1C231A; border-color: #3D4A38; }
+html[data-theme="dark"] .steps li,
+html[data-theme="dark"] .harvest-board,
+html[data-theme="dark"] .course-cta,
+html[data-theme="dark"] .course-offer-founder,
+html[data-theme="dark"] .ebook-cover-logo-wrap { background: #F3EDDF; color: #1C231A; }
+html[data-theme="dark"] .pillar h3,
+html[data-theme="dark"] .kit h3,
+html[data-theme="dark"] .steps h3,
+html[data-theme="dark"] .faq summary,
+html[data-theme="dark"] .ebook-copy h2,
+html[data-theme="dark"] .ebook-lead,
+html[data-theme="dark"] .story-heading h2,
+html[data-theme="dark"] .story-lead,
+html[data-theme="dark"] .method-seed,
+html[data-theme="dark"] .harvest-question,
+html[data-theme="dark"] .form-panel h3,
+html[data-theme="dark"] .waitlist-heading,
+html[data-theme="dark"] .store-head h2,
+html[data-theme="dark"] .faq-head h2,
+html[data-theme="dark"] .course-temario-head h2,
+html[data-theme="dark"] .store-product h3,
+html[data-theme="dark"] .cart-line-name,
+html[data-theme="dark"] .cart-drawer-head h2 { color: #F3EDDF; }
+html[data-theme="dark"] .method-head h2,
+html[data-theme="dark"] .method-steps-inline,
+html[data-theme="dark"] .story-closing,
+html[data-theme="dark"] .store-closing,
+html[data-theme="dark"] .course-title,
+html[data-theme="dark"] .deliverables,
+html[data-theme="dark"] .course-founder,
+html[data-theme="dark"] .ebook-buy-title,
+html[data-theme="dark"] .course-price,
+html[data-theme="dark"] .store-price,
+html[data-theme="dark"] .store-kit h3,
+html[data-theme="dark"] .checkout-card h2,
+html[data-theme="dark"] .checkout-guarantee,
+html[data-theme="dark"] .checkout-back { color: #6FD05E; }
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .btn-ghost,
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .hero .secondary-button { color: #F3EDDF; border-color: #6FD05E; background: transparent; }
+html[data-theme="dark"] .secondary-button:hover,
+html[data-theme="dark"] .hero .secondary-button:hover { background: #2F6B32; color: #F3EDDF; border-color: #2F6B32; }
+html[data-theme="dark"] .forest-button,
+html[data-theme="dark"] .hero-primary,
+html[data-theme="dark"] .ebook-button { background: #3E8440; color: #F3EDDF; }
+html[data-theme="dark"] .forest-button:hover,
+html[data-theme="dark"] .hero-primary:hover,
+html[data-theme="dark"] .ebook-button:hover { background: #55B545; }
+html[data-theme="dark"] .step-num,
+html[data-theme="dark"] .confirmation-icon { background: #3E8440; }
+html[data-theme="dark"] .faq-body a,
+html[data-theme="dark"] .story-more a,
+html[data-theme="dark"] .terminos-meta a,
+html[data-theme="dark"] .terminos-article a,
+html[data-theme="dark"] .demo-note a,
+html[data-theme="dark"] .terms-accept a { color: #6FD05E; }
+html[data-theme="dark"] .faq-safety { background: #242D21; color: #E6DFD0; border-left-color: #6FD05E; }
+html[data-theme="dark"] .faq-icon,
+html[data-theme="dark"] .pillar-icon,
+html[data-theme="dark"] .kit-icon { background: #242D21; color: #6FD05E; }
+html[data-theme="dark"] .pillars-badge { background: #242D21; color: #6FD05E; }
+html[data-theme="dark"] .method-quote { background: #242D21; color: #6FD05E; }
+html[data-theme="dark"] .method-support { color: #E6DFD0; }
+html[data-theme="dark"] label,
+html[data-theme="dark"] legend,
+html[data-theme="dark"] .state-field label,
+html[data-theme="dark"] .form-panel label,
+html[data-theme="dark"] .form-panel .terms-accept label { color: #F3EDDF; }
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] input[type="tel"],
+html[data-theme="dark"] input:not([type]),
+html[data-theme="dark"] .state-field select,
+html[data-theme="dark"] .cart-checkout select,
+html[data-theme="dark"] .contacto-form-panel textarea,
+html[data-theme="dark"] .dpap-chat-form input { background: #242D21; color: #F3EDDF; border-color: #3D4A38; }
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] .state-field select:focus,
+html[data-theme="dark"] .contacto-form-panel textarea:focus,
+html[data-theme="dark"] .dpap-chat-form input:focus { background: #1C231A; }
+html[data-theme="dark"] .space-options span { background: #242D21; color: #F3EDDF; border-color: #3D4A38; }
+html[data-theme="dark"] .space-options input:checked + span { background: #3E8440; border-color: #3E8440; color: #F3EDDF; }
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .footer-brand p,
+html[data-theme="dark"] .footer-momentos,
+html[data-theme="dark"] .footer-links,
+html[data-theme="dark"] .footer-bottom,
+html[data-theme="dark"] .footer-copy,
+html[data-theme="dark"] .footer-bottom a,
+html[data-theme="dark"] .footer-bottom .to-top { color: #F3EDDF; }
+html[data-theme="dark"] .footer-logo-plate { background: #F3EDDF; border-color: #E6DFD0; }
+html[data-theme="dark"] .social-link { background: #242D21; color: #F3EDDF; border-color: #6FD05E; }
+html[data-theme="dark"] .footer-bottom .to-top { background: #242D21; border-color: #3D4A38; }
+html[data-theme="dark"] .site-header nav { background: transparent; }
+html[data-theme="dark"] .modal-close,
+html[data-theme="dark"] .cart-close,
+html[data-theme="dark"] .cart-pill,
+html[data-theme="dark"] .store-filter,
+html[data-theme="dark"] .cart-qty button { background: #242D21; color: #F3EDDF; border-color: #3D4A38; }
+html[data-theme="dark"] .store-filter.is-active,
+html[data-theme="dark"] .store-filter:hover { background: #3E8440; border-color: #3E8440; color: #F3EDDF; }
+html[data-theme="dark"] .dpap-chat-panel,
+html[data-theme="dark"] .dpap-chat-form,
+html[data-theme="dark"] .dpap-msg-bot,
+html[data-theme="dark"] .dpap-quick-btn { background: #1C231A; color: #F3EDDF; border-color: #3D4A38; }
+html[data-theme="dark"] .dpap-chat-body,
+html[data-theme="dark"] .dpap-chat-messages { background: #141913; }
+html[data-theme="dark"] .dpap-quick-btn { color: #6FD05E; }
+html[data-theme="dark"] .dpap-chat-hide { background: #1C231A; color: #F3EDDF; border-color: #3D4A38; }
+html[data-theme="dark"] .course-video-logo { background: #F3EDDF; }
+html[data-theme="dark"] .bestia-figure img,
+html[data-theme="dark"] .bestia-lightbox-figure img { background: #242D21; }
+html[data-theme="dark"] .course-panel { background: #1C231A; color: #E6DFD0; border: 1px solid #3D4A38; }
+html[data-theme="dark"] .course-panel h2,
+html[data-theme="dark"] .course-panel h2 em { color: #F3EDDF; }
+html[data-theme="dark"] .course-panel b,
+html[data-theme="dark"] .course-panel strong,
+html[data-theme="dark"] .site-footer b,
+html[data-theme="dark"] .site-footer strong { color: inherit; }
+html[data-theme="dark"] .skip-link { background: #3E8440; color: #F3EDDF; }
+@media (max-width: 760px) {
+  html[data-theme="dark"] .site-header nav { background: #141913; border-bottom-color: #3D4A38; }
 }

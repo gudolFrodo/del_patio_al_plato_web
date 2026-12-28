@@ -18,6 +18,8 @@ import {
   STORE_PATH,
 } from "@/lib/routes";
 import { ISOTIPO_SRC } from "@/lib/brand";
+import { usePreferencias } from "@/hooks/use_preferencias";
+import type { IdiomaSitio } from "@/lib/preferencias";
 
 type ChatCta = { label: string; href: string };
 type ChatChip = { label: string };
@@ -66,101 +68,171 @@ const SINGLE_TAP_MS = 280;
 const INFO_EMAIL = "info@delpatioalplato.com";
 const DEL_PATIEROS_EMAIL = "delpatieros@delpatioalplato.com";
 
-const FALLBACK_CHIPS: ChatChip[] = [
-  { label: "Curso «Mi primer huerto en casa»" },
-  { label: "Guía «Tu Primera Cosecha»" },
-  { label: "¿Necesito mucho espacio?" },
-  { label: "Garantía y contacto" },
-];
+function fallbackChips(idioma: IdiomaSitio): ChatChip[] {
+  if (idioma === "en") {
+    return [
+      { label: "Course “My first home garden”" },
+      { label: "Guide “Your First Harvest”" },
+      { label: "Do I need a lot of space?" },
+      { label: "Guarantee and contact" },
+    ];
+  }
+  return [
+    { label: "Curso «Mi primer huerto en casa»" },
+    { label: "Guía «Tu Primera Cosecha»" },
+    { label: "¿Necesito mucho espacio?" },
+    { label: "Garantía y contacto" },
+  ];
+}
 
-const ANSWERS = {
-  brand: {
-    reply:
-      "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de DelPatieros. Si quieres sumarte desde ahora, únete a los DelPatieros. Te avisamos en cuanto esté listo para ti.",
-    cta: { label: "Escribir a la comunidad", href: CONTACTO_PATH },
-  },
-  course: {
-    reply:
-      "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de satisfacción de 30 días naturales aplicable al completar el 100% del curso. Si más adelante quieres ahorrarte vueltas, visita Soluciones DPaP.",
-    cta: { label: "Ver el curso", href: COURSE_PATH },
-  },
-  ebook: {
-    reply:
-      "La guía «Tu Primera Cosecha» es una guía práctica descargable, ideal para empezar hoy mismo con tus primeros cultivos en casa. El precio provisional de lanzamiento es $390 MXN. También puedes verla en /tu_primera_cosecha.",
-    cta: { label: "Conocer Tu Primera Cosecha", href: EBOOK_PATH },
-  },
-  space: {
-    reply:
-      "Sí se puede empezar con poco: una ventana soleada, un balcón, una azotea o un patio pequeño. Solo hace falta una revisión breve al día. Está pensado para principiantes, incluso si sientes que se te muere hasta un cactus.",
-    cta: { label: "Ver el curso", href: COURSE_PATH },
-  },
-  crops: {
-    reply:
-      "Puedes cultivar hierbas aromáticas (cilantro en 21–28 días, albahaca, hierbabuena), hojas verdes (espinaca, lechuga, arúgula), brotes y germinados seguros, y hortalizas en maceta como jitomate cherry, rábano y chile. Los germinados en frasco suelen verse en 5–7 días y los microgreens en 7–14 días. Los tiempos son reales y el consumo siempre pide higiene: semillas para germinar, agua potable y lavar antes de comer.",
-    cta: { label: "Ver Tu Primera Cosecha", href: EBOOK_PATH },
-  },
-  guarantee: {
-    reply:
-      "El curso «Mi primer huerto en casa» tiene garantía de satisfacción de 30 días naturales, aplicable cuando completes el 100% del curso y escribas a info@delpatioalplato.com. La guía «Tu Primera Cosecha» es un producto digital de descarga inmediata: una vez entregado el archivo, la venta es definitiva. Los detalles están en /terminos_de_uso.",
-    cta: { label: "Ir a la inscripción del curso", href: CHECKOUT_COURSE_PATH },
-  },
-  contact: {
-    reply:
-      `Con gusto te acompaño. Si tu duda es muy específica, técnica de tu planta o de soporte, escríbenos a ${INFO_EMAIL}. Para temas de la comunidad de DelPatieros, el correo es ${DEL_PATIEROS_EMAIL}.`,
-    cta: { label: "Escribir a soporte", href: `mailto:${INFO_EMAIL}` },
-  },
-  fallback: {
-    reply:
-      `No quiero inventarte una respuesta. Cuéntame un poco más o elige uno de estos temas. Si prefieres hablar con una persona, escríbenos a ${INFO_EMAIL}.`,
-    chips: FALLBACK_CHIPS,
-    cta: { label: "Escribir a soporte", href: `mailto:${INFO_EMAIL}` },
-  },
-} as const satisfies Record<string, ChatAnswer>;
+function answersFor(idioma: IdiomaSitio) {
+  const chips = fallbackChips(idioma);
+  if (idioma === "en") {
+    return {
+      brand: {
+        reply: "Del Patio al Plato · Urban Gardens & Green Moments is a Mexican urban-garden project for apartments, balconies, windows, and small patios. It was founded by Rodolfo Díaz Covarrubias Olivares and Ximena Eguiarte Van Marjweik, and when you come closer you join our community of DelPatieros. If you want to join now, join the DelPatieros. We will write when it is ready for you.",
+        cta: { label: "Write to the community", href: CONTACTO_PATH },
+      },
+      course: {
+        reply: "The “My first home garden” course is a step-by-step program from zero: 4 phases, 13 modules, short practical videos, and downloadable guides to set up your garden in any small space, with no previous experience. The launch price is $790 MXN (regular price $1,290 MXN), with a 30-calendar-day satisfaction guarantee after completing 100% of the course. If later you want to save yourself some errands, visit Soluciones DPaP.",
+        cta: { label: "See the course", href: COURSE_PATH },
+      },
+      ebook: {
+        reply: "The “Your First Harvest” guide is a practical downloadable guide, ready to start your first home crops today. The provisional launch price is $390 MXN. You can also see it at /tu_primera_cosecha.",
+        cta: { label: "Discover Your First Harvest", href: EBOOK_PATH },
+      },
+      space: {
+        reply: "You can start with little: a sunny window, a balcony, a rooftop, or a small patio. A brief daily check is enough. It is designed for beginners, even if you feel that even a cactus would struggle with you.",
+        cta: { label: "See the course", href: COURSE_PATH },
+      },
+      crops: {
+        reply: "You can grow aromatic herbs (cilantro in 21–28 days, basil, mint), leafy greens (spinach, lettuce, arugula), safe sprouts, and potted vegetables such as cherry tomato, radish, and chili. Jar sprouts usually appear in 5–7 days and microgreens in 7–14 days. The timing is real, and eating always asks for hygiene: seeds meant for sprouting, drinking water, and washing before eating.",
+        cta: { label: "See Your First Harvest", href: EBOOK_PATH },
+      },
+      guarantee: {
+        reply: "The “My first home garden” course has a 30-calendar-day satisfaction guarantee, available when you complete 100% of the course and write to info@delpatioalplato.com. The “Your First Harvest” guide is a digital product with immediate download: once the file is delivered, the sale is final. Details are at /terminos_de_uso.",
+        cta: { label: "Go to course enrollment", href: CHECKOUT_COURSE_PATH },
+      },
+      contact: {
+        reply: `Glad to help. If your question is very specific, technical about your plant, or about support, write to ${INFO_EMAIL}. For DelPatieros community topics, the email is ${DEL_PATIEROS_EMAIL}.`,
+        cta: { label: "Write to support", href: `mailto:${INFO_EMAIL}` },
+      },
+      fallback: {
+        reply: `I do not want to invent an answer. Tell me a little more or choose one of these topics. If you prefer to talk with a person, write to ${INFO_EMAIL}.`,
+        chips,
+        cta: { label: "Write to support", href: `mailto:${INFO_EMAIL}` },
+      },
+    } as const satisfies Record<string, ChatAnswer>;
+  }
+  return {
+    brand: {
+      reply:
+        "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de DelPatieros. Si quieres sumarte desde ahora, únete a los DelPatieros. Te avisamos en cuanto esté listo para ti.",
+      cta: { label: "Escribir a la comunidad", href: CONTACTO_PATH },
+    },
+    course: {
+      reply:
+        "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de satisfacción de 30 días naturales aplicable al completar el 100% del curso. Si más adelante quieres ahorrarte vueltas, visita Soluciones DPaP.",
+      cta: { label: "Ver el curso", href: COURSE_PATH },
+    },
+    ebook: {
+      reply:
+        "La guía «Tu Primera Cosecha» es una guía práctica descargable, ideal para empezar hoy mismo con tus primeros cultivos en casa. El precio provisional de lanzamiento es $390 MXN. También puedes verla en /tu_primera_cosecha.",
+      cta: { label: "Conocer Tu Primera Cosecha", href: EBOOK_PATH },
+    },
+    space: {
+      reply:
+        "Sí se puede empezar con poco: una ventana soleada, un balcón, una azotea o un patio pequeño. Solo hace falta una revisión breve al día. Está pensado para principiantes, incluso si sientes que se te muere hasta un cactus.",
+      cta: { label: "Ver el curso", href: COURSE_PATH },
+    },
+    crops: {
+      reply:
+        "Puedes cultivar hierbas aromáticas (cilantro en 21–28 días, albahaca, hierbabuena), hojas verdes (espinaca, lechuga, arúgula), brotes y germinados seguros, y hortalizas en maceta como jitomate cherry, rábano y chile. Los germinados en frasco suelen verse en 5–7 días y los microgreens en 7–14 días. Los tiempos son reales y el consumo siempre pide higiene: semillas para germinar, agua potable y lavar antes de comer.",
+      cta: { label: "Ver Tu Primera Cosecha", href: EBOOK_PATH },
+    },
+    guarantee: {
+      reply:
+        "El curso «Mi primer huerto en casa» tiene garantía de satisfacción de 30 días naturales, aplicable cuando completes el 100% del curso y escribas a info@delpatioalplato.com. La guía «Tu Primera Cosecha» es un producto digital de descarga inmediata: una vez entregado el archivo, la venta es definitiva. Los detalles están en /terminos_de_uso.",
+      cta: { label: "Ir a la inscripción del curso", href: CHECKOUT_COURSE_PATH },
+    },
+    contact: {
+      reply:
+        `Con gusto te acompaño. Si tu duda es muy específica, técnica de tu planta o de soporte, escríbenos a ${INFO_EMAIL}. Para temas de la comunidad de DelPatieros, el correo es ${DEL_PATIEROS_EMAIL}.`,
+      cta: { label: "Escribir a soporte", href: `mailto:${INFO_EMAIL}` },
+    },
+    fallback: {
+      reply:
+        `No quiero inventarte una respuesta. Cuéntame un poco más o elige uno de estos temas. Si prefieres hablar con una persona, escríbenos a ${INFO_EMAIL}.`,
+      chips,
+      cta: { label: "Escribir a soporte", href: `mailto:${INFO_EMAIL}` },
+    },
+  } as const satisfies Record<string, ChatAnswer>;
+}
 
-const QUICK_TOPICS: QuickTopic[] = [
-  { label: "¿Qué es Del Patio al Plato?", reply: ANSWERS.brand.reply, cta: ANSWERS.brand.cta },
-  { label: "Curso «Mi primer huerto en casa»", reply: ANSWERS.course.reply, cta: ANSWERS.course.cta },
-  { label: "Guía «Tu Primera Cosecha»", reply: ANSWERS.ebook.reply, cta: ANSWERS.ebook.cta },
-  { label: "¿Necesito mucho espacio?", reply: ANSWERS.space.reply, cta: ANSWERS.space.cta },
-];
+function quickTopics(idioma: IdiomaSitio): QuickTopic[] {
+  const answers = answersFor(idioma);
+  if (idioma === "en") {
+    return [
+      { label: "What is Del Patio al Plato?", reply: answers.brand.reply, cta: answers.brand.cta },
+      { label: "Course “My first home garden”", reply: answers.course.reply, cta: answers.course.cta },
+      { label: "Guide “Your First Harvest”", reply: answers.ebook.reply, cta: answers.ebook.cta },
+      { label: "Do I need a lot of space?", reply: answers.space.reply, cta: answers.space.cta },
+    ];
+  }
+  return [
+    { label: "¿Qué es Del Patio al Plato?", reply: answers.brand.reply, cta: answers.brand.cta },
+    { label: "Curso «Mi primer huerto en casa»", reply: answers.course.reply, cta: answers.course.cta },
+    { label: "Guía «Tu Primera Cosecha»", reply: answers.ebook.reply, cta: answers.ebook.cta },
+    { label: "¿Necesito mucho espacio?", reply: answers.space.reply, cta: answers.space.cta },
+  ];
+}
 
-function matchReply(input: string): ChatAnswer {
+function matchReply(input: string, idioma: IdiomaSitio): ChatAnswer {
+  const answers = answersFor(idioma);
   const q = input.toLowerCase();
-  if (/delpatieros|del patieros|patiero|comunidad|qui[eé]nes somos|qui[eé]n(es)? (son|fund)|fundador|rodolfo|ximena|qu[eé] es del patio|momentos verdes|huertos urbanos/.test(q)) {
-    return ANSWERS.brand;
+  if (/delpatieros|del patieros|patiero|comunidad|community|qui[eé]nes somos|who (are|is)|qui[eé]n(es)? (son|fund)|fundador|founder|rodolfo|ximena|qu[eé] es del patio|what is del patio|momentos verdes|green moments|huertos urbanos|urban gardens/.test(q)) {
+    return answers.brand;
   }
   if (/delpatieros@|patiero@|comunidad de (del )?patieros/.test(q)) {
-    return ANSWERS.brand;
+    return answers.brand;
   }
-  if (/planta|hoja|plaga|amarill|hongo|pulg[oó]n|mancha|enferm|soporte|contacto|correo|humano|ayuda t[eé]cnica|mi planta/.test(q)) {
-    return ANSWERS.contact;
+  if (/planta|plant|hoja|leaf|plaga|pest|amarill|yellow|hongo|fung|pulg[oó]n|aphid|mancha|spot|enferm|disease|soporte|support|contacto|contact|correo|email|humano|human|ayuda t[eé]cnica|technical|mi planta|my plant/.test(q)) {
+    return answers.contact;
   }
-  if (/garant[ií]a|devoluci[oó]n|reembolso|pago|pagar|acceso|celular|computadora|en l[ií]nea|online/.test(q)) {
-    return ANSWERS.guarantee;
+  if (/garant[ií]a|guarantee|devoluci[oó]n|refund|reembolso|pago|payment|pagar|pay|acceso|access|celular|phone|computadora|computer|en l[ií]nea|online/.test(q)) {
+    return answers.guarantee;
   }
-  if (/ebook|gu[ií]a|tu primera cosecha|tu primer brote|semilla|descargable|\$?390/.test(q)) {
-    return ANSWERS.ebook;
+  if (/ebook|gu[ií]a|guide|tu primera cosecha|your first harvest|tu primer brote|semilla|seed|descargable|download|\$?390/.test(q)) {
+    return answers.ebook;
   }
-  if (/curso|mi primer huerto|m[oó]dulo|fase|\$?790|1,?290|inscri|certificado|incluye/.test(q)) {
-    return ANSWERS.course;
+  if (/curso|course|mi primer huerto|my first home garden|m[oó]dulo|module|fase|phase|\$?790|1,?290|inscri|enroll|certificado|certificate|incluye|include/.test(q)) {
+    return answers.course;
   }
-  if (/cilantro|albahaca|hierbabuena|espinaca|lechuga|ar[uú]gula|germinad|brote|microgreen|jitomate|tomate|r[aá]bano|chile|cultiv|cosecha|d[ií]as/.test(q)) {
-    return ANSWERS.crops;
+  if (/cilantro|albahaca|basil|hierbabuena|mint|espinaca|spinach|lechuga|lettuce|ar[uú]gula|germinad|sprout|brote|microgreen|jitomate|tomate|tomato|r[aá]bano|radish|chile|chili|cultiv|grow|cosecha|harvest|d[ií]as|days/.test(q)) {
+    return answers.crops;
   }
-  if (/espacio|balc[oó]n|patio|azotea|ventana|depa|departamento|interior|luz|tiempo|revisi[oó]n|experiencia|principiante|cactus|kit|maceta/.test(q)) {
-    return ANSWERS.space;
+  if (/espacio|space|balc[oó]n|balcony|patio|azotea|rooftop|ventana|window|depa|departamento|apartment|interior|luz|light|tiempo|time|revisi[oó]n|check|experiencia|experience|principiante|beginner|cactus|kit|maceta|pot/.test(q)) {
+    return answers.space;
   }
-  if (/precio|costo|cuesta/.test(q)) {
-    return {
-      reply:
-        "El curso «Mi primer huerto en casa» está en $790 MXN de lanzamiento (regular $1,290 MXN), con garantía de 30 días naturales al completar el 100% del curso. La guía «Tu Primera Cosecha» está en $390 MXN de lanzamiento provisional y, por ser de descarga inmediata, su venta es definitiva.",
-      chips: [
-        { label: "Curso «Mi primer huerto en casa»" },
-        { label: "Guía «Tu Primera Cosecha»" },
-      ],
-    };
+  if (/precio|price|costo|cost|cuesta|how much/.test(q)) {
+    return idioma === "en"
+      ? {
+          reply: "The “My first home garden” course is $790 MXN at launch (regular $1,290 MXN), with a 30-calendar-day guarantee after completing 100% of the course. The “Your First Harvest” guide is $390 MXN at provisional launch and, because it downloads immediately, the sale is final.",
+          chips: [
+            { label: "Course “My first home garden”" },
+            { label: "Guide “Your First Harvest”" },
+          ],
+        }
+      : {
+          reply:
+            "El curso «Mi primer huerto en casa» está en $790 MXN de lanzamiento (regular $1,290 MXN), con garantía de 30 días naturales al completar el 100% del curso. La guía «Tu Primera Cosecha» está en $390 MXN de lanzamiento provisional y, por ser de descarga inmediata, su venta es definitiva.",
+          chips: [
+            { label: "Curso «Mi primer huerto en casa»" },
+            { label: "Guía «Tu Primera Cosecha»" },
+          ],
+        };
   }
-  return ANSWERS.fallback;
+  return answers.fallback;
 }
 
 function currentPath() {
@@ -438,6 +510,7 @@ function isChatMessagesTarget(target: EventTarget | null) {
 }
 
 export function GardenChatWidget() {
+  const { idioma, t } = usePreferencias();
   const [open, setOpen] = useState(false);
   const [minimized, setMinimized] = useState(() => initialChatState().minimized);
   const [input, setInput] = useState("");
@@ -451,11 +524,15 @@ export function GardenChatWidget() {
   const [dragging, setDragging] = useState(false);
   const [spinning, setSpinning] = useState(false);
   const [layoutTick, setLayoutTick] = useState(0);
+  const greeting = t(
+    "¡Hola! Soy el asistente de Del Patio al Plato. Puedo contarte del curso «Mi primer huerto en casa», de la guía «Tu Primera Cosecha» o de cómo empezar en poco espacio.",
+    "Hello! I am the Del Patio al Plato assistant. I can tell you about the “My first home garden” course, the “Your First Harvest” guide, or how to start in a small space.",
+  );
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       id: 1,
       from: "bot",
-      text: "¡Hola! Soy el asistente de Del Patio al Plato. Puedo contarte del curso «Mi primer huerto en casa», de la guía «Tu Primera Cosecha» o de cómo empezar en poco espacio.",
+      text: greeting,
     },
   ]);
   const [usedChipLabels, setUsedChipLabels] = useState<string[]>([]);
@@ -517,6 +594,11 @@ export function GardenChatWidget() {
     motionRef.current = requestAnimationFrame(step);
     return target;
   };
+
+  useEffect(() => {
+    setMessages([{ id: 1, from: "bot", text: greeting }]);
+    setUsedChipLabels([]);
+  }, [greeting]);
 
   useEffect(() => {
     const restored = clampRestoredPos(readStoredChatState());
@@ -766,7 +848,7 @@ export function GardenChatWidget() {
     setUsedChipLabels((prev) => (prev.includes(label) ? prev : [...prev, label]));
   };
 
-  const remainingQuickTopics = QUICK_TOPICS.filter((topic) => !usedChipLabels.includes(topic.label));
+  const remainingQuickTopics = quickTopics(idioma).filter((topic) => !usedChipLabels.includes(topic.label));
 
   const askTopic = (topic: QuickTopic) => {
     markChipUsed(topic.label);
@@ -775,14 +857,14 @@ export function GardenChatWidget() {
 
   const askChip = (chip: ChatChip) => {
     markChipUsed(chip.label);
-    pushExchange(chip.label, matchReply(chip.label));
+    pushExchange(chip.label, matchReply(chip.label, idioma));
   };
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const trimmed = input.trim();
     if (!trimmed) return;
-    pushExchange(trimmed, matchReply(trimmed));
+    pushExchange(trimmed, matchReply(trimmed, idioma));
     setInput("");
   };
 
@@ -812,7 +894,7 @@ export function GardenChatWidget() {
       aria-live="polite"
     >
       {open && !hidden && (
-        <section className="dpap-chat-panel" role="dialog" aria-label="Asistente Del Patio al Plato" style={panelStyle}>
+        <section className="dpap-chat-panel" role="dialog" aria-label={t("Asistente Del Patio al Plato", "Del Patio al Plato assistant")} style={panelStyle}>
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
               <span className="dpap-chat-avatar">
@@ -820,7 +902,7 @@ export function GardenChatWidget() {
               </span>
               <div>
                 <strong>Del Patio al Plato</strong>
-                <span>Asistente de huerto y curso</span>
+                <span>{t("Asistente de huerto y curso", "Garden and course assistant")}</span>
               </div>
             </div>
             <button
@@ -830,7 +912,7 @@ export function GardenChatWidget() {
                 setOpen(false);
                 setMinimized(true);
               }}
-              aria-label="Cerrar asistente"
+              aria-label={t("Cerrar asistente", "Close assistant")}
             >
               <X size={18} />
             </button>
@@ -870,14 +952,14 @@ export function GardenChatWidget() {
             ))}
             {remainingQuickTopics.length > 0 && (
               <div className="dpap-quick-grid">
-                {remainingQuickTopics.map((t) => (
+                {remainingQuickTopics.map((topic) => (
                   <button
-                    key={t.label}
+                    key={topic.label}
                     type="button"
                     className="dpap-quick-btn"
-                    onClick={() => askTopic(t)}
+                    onClick={() => askTopic(topic)}
                   >
-                    {t.label}
+                    {topic.label}
                   </button>
                 ))}
               </div>
@@ -889,10 +971,10 @@ export function GardenChatWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Escribe tu duda sobre el curso…"
-              aria-label="Escribe tu duda"
+              placeholder={t("Escribe tu duda sobre el curso…", "Write your question about the course…")}
+              aria-label={t("Escribe tu duda", "Write your question")}
             />
-            <button type="submit" aria-label="Enviar pregunta" className="dpap-send-btn">
+            <button type="submit" aria-label={t("Enviar pregunta", "Send question")} className="dpap-send-btn">
               <Send size={16} />
             </button>
           </form>
@@ -907,7 +989,7 @@ export function GardenChatWidget() {
           <button
             type="button"
             className="dpap-chat-hide"
-            aria-label="Esconder asistente"
+            aria-label={t("Esconder asistente", "Hide assistant")}
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
@@ -930,9 +1012,9 @@ export function GardenChatWidget() {
           onClick={onLauncherClick}
           onDoubleClick={(e) => e.preventDefault()}
           aria-expanded={open}
-          aria-label={hidden ? "Mostrar asistente Del Patio al Plato" : open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
+          aria-label={hidden ? t("Mostrar asistente Del Patio al Plato", "Show Del Patio al Plato assistant") : open ? t("Cerrar asistente Del Patio al Plato", "Close Del Patio al Plato assistant") : t("Abrir asistente Del Patio al Plato", "Open Del Patio al Plato assistant")}
         >
-          <img src={ISOTIPO_SRC} alt="Asistente Del Patio al Plato" width={62} height={62} />
+          <img src={ISOTIPO_SRC} alt={t("Asistente Del Patio al Plato", "Del Patio al Plato assistant")} width={62} height={62} />
         </button>
       </div>
     </div>

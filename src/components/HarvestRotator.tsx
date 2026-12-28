@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
+import { usePreferencias } from "@/hooks/use_preferencias";
 
 const CROPS = [
-  { crop: "Germinados", min: 5, max: 12 },
-  { crop: "Microgreens", min: 8, max: 16 },
-  { crop: "Rábano", min: 25, max: 35 },
-  { crop: "Lechuga", min: 30, max: 45 },
-  { crop: "Espinaca", min: 35, max: 45 },
-  { crop: "Jitomate", min: 80, max: 90 },
-  { crop: "Chile", min: 75, max: 90 },
-  { crop: "Zanahoria", min: 70, max: 80 },
-  { crop: "Pepino", min: 55, max: 70 },
+  { crop: { es: "Germinados", en: "Sprouts" }, min: 5, max: 12 },
+  { crop: { es: "Microgreens", en: "Microgreens" }, min: 8, max: 16 },
+  { crop: { es: "Rábano", en: "Radish" }, min: 25, max: 35 },
+  { crop: { es: "Lechuga", en: "Lettuce" }, min: 30, max: 45 },
+  { crop: { es: "Espinaca", en: "Spinach" }, min: 35, max: 45 },
+  { crop: { es: "Jitomate", en: "Tomato" }, min: 80, max: 90 },
+  { crop: { es: "Chile", en: "Chili" }, min: 75, max: 90 },
+  { crop: { es: "Zanahoria", en: "Carrot" }, min: 70, max: 80 },
+  { crop: { es: "Pepino", en: "Cucumber" }, min: 55, max: 70 },
 ] as const;
 
 const HOLD_MS = 3200;
@@ -19,6 +20,10 @@ const FLIP_TOTAL_MS = FLIP_MS + DIGIT_STAGGER_MS * 3;
 
 function pad2(value: number) {
   return String(value).padStart(2, "0");
+}
+
+function cropName(item: (typeof CROPS)[number], idioma: "es" | "en") {
+  return item.crop[idioma];
 }
 
 function digitsOf(item: (typeof CROPS)[number]) {
@@ -101,6 +106,7 @@ function SplitFlap({
 }
 
 export function HarvestRotator() {
+  const { idioma, t } = usePreferencias();
   const [index, setIndex] = useState(0);
   const [previous, setPrevious] = useState(0);
   const [flipping, setFlipping] = useState(false);
@@ -109,6 +115,8 @@ export function HarvestRotator() {
   const prior = CROPS[previous];
   const currentDigits = digitsOf(current);
   const priorDigits = digitsOf(prior);
+  const currentCrop = cropName(current, idioma);
+  const priorCrop = cropName(prior, idioma);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -152,17 +160,17 @@ export function HarvestRotator() {
   return (
     <div className="harvest" id="tiempos-cosecha">
       <div className="harvest-head">
-        <span className="harvest-label">Primera cosecha</span>
-        <p className="harvest-question">¿En cuánto tiempo cosechas?</p>
+        <span className="harvest-label">{t("Primera cosecha", "First harvest")}</span>
+        <p className="harvest-question">{t("¿En cuánto tiempo cosechas?", "How soon can you harvest?")}</p>
       </div>
 
       <div className="harvest-board" aria-live="polite">
         <p className="sr-only">
-          {current.crop}, {current.min} a {current.max} días
+          {currentCrop}, {current.min} {t("a", "to")} {current.max} {t("días", "days")}
         </p>
         <SplitFlap
-          value={current.crop}
-          previous={prior.crop}
+          value={currentCrop}
+          previous={priorCrop}
           flipping={flipping}
           reduced={reduced}
           variant="crop"
@@ -174,7 +182,7 @@ export function HarvestRotator() {
           <SplitFlap value={currentDigits[2]} previous={priorDigits[2]} flipping={flipping} delay={DIGIT_STAGGER_MS * 2} reduced={reduced} variant="digit" />
           <SplitFlap value={currentDigits[3]} previous={priorDigits[3]} flipping={flipping} delay={DIGIT_STAGGER_MS * 3} reduced={reduced} variant="digit" />
         </div>
-        <span className="harvest-dias">días</span>
+        <span className="harvest-dias">{t("días", "days")}</span>
       </div>
     </div>
   );

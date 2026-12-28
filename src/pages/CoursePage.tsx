@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect } from "react";
 import { ArrowRight, Check, Minus, Plus } from "lucide-react";
 import { Imagotipo } from "@/components/BrandMarks";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
@@ -6,63 +6,49 @@ import { PrivacyModal } from "@/components/PrivacyModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { courseFaqs, courseIncludes, courseNav, coursePhases } from "@/copy/curso";
+import { videoPorIdioma } from "@/config/videos_idioma";
+import { usePreferencias } from "@/hooks/use_preferencias";
 import { usePageChrome } from "@/hooks/usePageChrome";
 import { CHECKOUT_COURSE_PATH, CONTACTO_PATH } from "@/lib/routes";
 
-const COURSE_NAV = [
-  { href: "/", label: "Inicio" },
-  { href: "#temario", label: "Las fases" },
-  { href: "#preguntas", label: "FAQ" },
-  { href: CONTACTO_PATH, label: "Contacto" },
-  { href: "#acceso-fundador", label: "DelPatieros", cta: true },
-];
-
-const phases = [
-  {
-    kicker: "Fase 1 · De la semilla a la raíz",
-    image: "/ilustraciones_fases/fase_1_semilla_raiz.webp",
-    alt: "Ilustración botánica de una semilla que echa raíz",
-    text: <>Prepara tu <strong>espacio</strong>, un sustrato vivo y recipientes simples para empezar con el pie derecho desde el primer día.</>,
-  },
-  {
-    kicker: "Fase 2 · De la raíz al brote",
-    image: "/ilustraciones_fases/fase_2_raiz_brote.webp",
-    alt: "Ilustración botánica de una raíz que se convierte en brote",
-    text: <>Tus primeras siembras, <strong>germinados en frasco</strong> y brotes frescos listos para cortar en pocos días.</>,
-  },
-  {
-    kicker: "Fase 3 · Del brote a la cosecha",
-    image: "/ilustraciones_fases/fase_3_brote_cosecha.webp",
-    alt: "Ilustración botánica de una planta que llega a la cosecha",
-    text: <>Riego sin ahogar, <strong>sol real</strong> y cuidado natural de tus plantas para verlas crecer fuertes y sanas.</>,
-  },
-  {
-    kicker: "Fase 4 · De tu patio a tu plato",
-    image: "/ilustraciones_fases/fase_4_patio_plato.webp",
-    alt: "Ilustración de cosecha en un plato, del patio a la mesa",
-    text: <>Cosecha continua, <strong>semillas propias</strong> y un huerto que se sostiene solo temporada tras temporada.</>,
-  },
-];
-
-const includes = [
-  <><strong>92 videos animados cortos</strong> en 13 módulos.</>,
-  <><strong>Más de 50 guías descargables</strong> y listas para imprimir.</>,
-  <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
-  <><strong>Acceso inmediato a todo el curso</strong>, a tu ritmo y en tu espacio.</>,
-  <><strong>Garantía de satisfacción de 30 días.</strong></>,
-  <>Orientación opcional con <strong>Soluciones DPaP</strong>.</>,
-];
-
-const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
-  { q: "¿Necesito experiencia previa?", a: <>No. El curso está hecho <strong>desde cero</strong>, con un camino ordenado y <strong>videos cortos</strong>.</> },
-  { q: "¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
-  { q: "¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas a tu propio ritmo.</> },
-  { q: "¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>microgreens de rábano, 8–12 días</strong> · <strong>cilantro, 21–28 días</strong>. Los germinados en frasco suelen verse en 5–7 días.</>, safety: true },
-  { q: "¿Cuándo puedo empezar?", a: <>Tienes <strong>acceso inmediato a todo el curso</strong>, para volver a cada módulo cuando lo necesites.</> },
-  { q: "¿Qué pasa si no es para mí?", a: <>Tienes <strong>garantía de satisfacción de 30 días naturales</strong>. Aplica cuando completes el <strong>100% del curso</strong> y solicites el reembolso en <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>. Los detalles están en los <a href="/terminos_de_uso"><strong>Términos de uso</strong></a>.</> },
-];
-
 function CourseVideoCard() {
+  const { idioma, t } = usePreferencias();
+  const fuente = videoPorIdioma("curso_presentacion", idioma);
+  const caption = t("Video de presentación · Próximamente", "Presentation video · Coming soon");
+
+  if (fuente.src) {
+    return (
+      <figure className="course-video-card">
+        <div className="course-video-frame">
+          <video className="course-video-player" controls playsInline preload="none" poster={fuente.poster ?? undefined}>
+            <source src={fuente.src} type="video/mp4" />
+          </video>
+          <figcaption className="course-video-label">{t("Video de presentación", "Presentation video")}</figcaption>
+        </div>
+      </figure>
+    );
+  }
+
+  if (fuente.href) {
+    return (
+      <figure className="course-video-card">
+        <a className="course-video-frame" href={fuente.href} target="_blank" rel="noopener noreferrer">
+          <div className="course-video-stage">
+            <span className="course-video-rule" aria-hidden="true" />
+            <Imagotipo className="course-video-logo" eager />
+            <span className="course-video-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+              </svg>
+            </span>
+          </div>
+          <figcaption className="course-video-label">{t("Ver video de presentación", "Watch the presentation video")}</figcaption>
+        </a>
+      </figure>
+    );
+  }
+
   return (
     <figure className="course-video-card">
       <div className="course-video-frame">
@@ -75,7 +61,7 @@ function CourseVideoCard() {
             </svg>
           </span>
         </div>
-        <figcaption className="course-video-label">Video de presentación · Próximamente</figcaption>
+        <figcaption className="course-video-label">{caption}</figcaption>
       </div>
     </figure>
   );
@@ -83,17 +69,25 @@ function CourseVideoCard() {
 
 export default function CoursePage() {
   const { compact, privacyOpen, setPrivacyOpen, menuOpen, setMenuOpen, introVisible } = usePageChrome();
+  const { idioma, t } = usePreferencias();
+  const nav = courseNav(idioma);
+  const phases = coursePhases(idioma);
+  const includes = courseIncludes(idioma);
+  const faqs = courseFaqs(idioma);
 
   useEffect(() => {
-    document.title = "Mi primer huerto en casa · Del Patio al Plato";
-    const description = "Cultiva tus primeros alimentos frescos en tu balcón, patio, azotea o ventana de cocina — paso a paso, con videos cortos y animados y una revisión breve al día.";
+    document.title = t("Mi primer huerto en casa · Del Patio al Plato", "My first home garden · Del Patio al Plato");
+    const description = t(
+      "Cultiva tus primeros alimentos frescos en tu balcón, patio, azotea o ventana de cocina — paso a paso, con videos cortos y animados y una revisión breve al día.",
+      "Grow your first fresh foods on your balcony, patio, rooftop, or kitchen window — step by step, with short animated videos and a brief daily check.",
+    );
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.body.classList.add("is-course");
     return () => document.body.classList.remove("is-course");
-  }, []);
+  }, [idioma, t]);
 
   return <>
-    <a className="skip-link" href="#contenido">Saltar al contenido</a>
+    <a className="skip-link" href="#contenido">{t("Saltar al contenido", "Skip to content")}</a>
     <SiteHeader
       compact={compact}
       introVisible={introVisible}
@@ -101,7 +95,7 @@ export default function CoursePage() {
       onToggleMenu={() => setMenuOpen(v => !v)}
       onCloseMenu={() => setMenuOpen(false)}
       brandHref="/"
-      links={COURSE_NAV}
+      links={nav}
     />
 
     <main id="contenido">
@@ -109,31 +103,31 @@ export default function CoursePage() {
         <div className="hero-copy">
           <p className="hero-eyebrow course-hero-eyebrow">
             <span className="hero-eyebrow-dash" aria-hidden="true" />
-            <span><em>Curso en línea</em> · <strong>Del Patio al Plato</strong></span>
+            <span><em>{t("Curso en línea", "Online course")}</em> · <strong>Del Patio al Plato</strong></span>
           </p>
-          <h1 className="course-hero-title">Mi primer huerto en casa</h1>
-          <p className="hero-description course-hero-subtitle">Cultiva tus primeros alimentos frescos en tu <strong>balcón, patio, azotea o ventana de cocina</strong> — paso a paso, con <strong>videos cortos y animados</strong> y una revisión breve al día.</p>
+          <h1 className="course-hero-title">{t("Mi primer huerto en casa", "My first home garden")}</h1>
+          <p className="hero-description course-hero-subtitle">{t(<>Cultiva tus primeros alimentos frescos en tu <strong>balcón, patio, azotea o ventana de cocina</strong> — paso a paso, con <strong>videos cortos y animados</strong> y una revisión breve al día.</>, <>Grow your first fresh foods on your <strong>balcony, patio, rooftop, or kitchen window</strong> — step by step, with <strong>short animated videos</strong> and a brief daily check.</>)}</p>
           <div className="hero-actions">
-            <a className="button hero-primary" href={CHECKOUT_COURSE_PATH}>Quiero unirme a los DelPatieros <ArrowRight size={18} /></a>
-            <a className="button secondary-button" href="#temario">Ver las 4 fases</a>
+            <a className="button hero-primary" href={CHECKOUT_COURSE_PATH}>{t("Quiero unirme a los DelPatieros", "I want to join the DelPatieros")} <ArrowRight size={18} /></a>
+            <a className="button secondary-button" href="#temario">{t("Ver las 4 fases", "See the 4 phases")}</a>
           </div>
         </div>
         <CourseVideoCard />
       </section>
 
       <div className="manifesto-strip course-facts">
-        <span>Módulos y videos para llevarlo a tu paso</span>
+        <span>{t("Módulos y videos para llevarlo a tu paso", "Modules and videos to follow at your pace")}</span>
         <span className="strip-dot" aria-hidden="true">✦</span>
-        <span>Más de 50 guías descargables</span>
+        <span>{t("Más de 50 guías descargables", "More than 50 downloadable guides")}</span>
         <span className="strip-dot" aria-hidden="true">✦</span>
-        <span>Acceso inmediato a todo el curso</span>
+        <span>{t("Acceso inmediato a todo el curso", "Immediate access to the full course")}</span>
         <span className="strip-dot" aria-hidden="true">✦</span>
-        <span>Garantía de 30 días</span>
+        <span>{t("Garantía de 30 días", "30-day guarantee")}</span>
       </div>
 
       <section className="course-temario section-space wrap" id="temario">
         <div className="course-temario-head reveal">
-          <h2>Las cuatro fases del curso</h2>
+          <h2>{t("Las cuatro fases del curso", "The four phases of the course")}</h2>
         </div>
         <div className="course-phase-grid">
           {phases.map((phase, i) => (
@@ -151,8 +145,8 @@ export default function CoursePage() {
       <section className="course-offer section-space wrap" id="acceso-fundador">
         <div className="course-offer-card reveal">
           <div className="course-offer-includes">
-            <p className="eyebrow"><span /> Qué incluye</p>
-            <h2>Todo lo que te llevas</h2>
+            <p className="eyebrow"><span /> {t("Qué incluye", "What it includes")}</p>
+            <h2>{t("Todo lo que te llevas", "Everything you take with you")}</h2>
             <ul>
               {includes.map((item, i) => (
                 <li key={i}><span className="check-dot"><Check size={13} strokeWidth={3} /></span><span>{item}</span></li>
@@ -162,18 +156,18 @@ export default function CoursePage() {
           <div className="course-offer-founder">
             <p className="course-kicker">DelPatieros</p>
             <p className="course-price">$790 MXN</p>
-            <p className="course-price-note">Precio fundador de primera apertura</p>
-            <p className="course-regular">Precio regular <s>$1,290 MXN</s></p>
+            <p className="course-price-note">{t("Precio fundador de primera apertura", "Founder price for the first opening")}</p>
+            <p className="course-regular">{t("Precio regular", "Regular price")} <s>$1,290 MXN</s></p>
             <ul className="course-founder-points">
-              <li>Garantía de 30 días</li>
-              <li>Acceso inmediato a todo el curso</li>
+              <li>{t("Garantía de 30 días", "30-day guarantee")}</li>
+              <li>{t("Acceso inmediato a todo el curso", "Immediate access to the full course")}</li>
             </ul>
-            <a className="button hero-primary course-checkout-link" href={CHECKOUT_COURSE_PATH}>Continuar a la inscripción <ArrowRight size={18} /></a>
+            <a className="button hero-primary course-checkout-link" href={CHECKOUT_COURSE_PATH}>{t("Continuar a la inscripción", "Continue to enrollment")} <ArrowRight size={18} /></a>
             <div className="form-panel course-form-panel">
               <WaitlistForm
-                heading="Únete a los DelPatieros"
-                subtitle="Déjanos tu nombre y tu correo. Te avisamos en cuanto esté listo para ti."
-                submitLabel="Quiero unirme a los DelPatieros"
+                heading={t("Únete a los DelPatieros", "Join the DelPatieros")}
+                subtitle={t("Déjanos tu nombre y tu correo. Te avisamos en cuanto esté listo para ti.", "Leave your name and email. We will write when it is ready for you.")}
+                submitLabel={t("Quiero unirme a los DelPatieros", "I want to join the DelPatieros")}
               />
             </div>
           </div>
@@ -183,8 +177,8 @@ export default function CoursePage() {
       <section className="faq-section section-space wrap" id="preguntas">
         <div className="faq-grid">
           <div className="faq-head reveal">
-            <p className="eyebrow"><span /> Preguntas frecuentes</p>
-            <h2>Resolvemos tus<br />dudas, <em>paso a paso</em></h2>
+            <p className="eyebrow"><span /> {t("Preguntas frecuentes", "Frequently asked questions")}</p>
+            <h2>{t(<>Resolvemos tus<br />dudas, <em>paso a paso</em></>, <>We answer your<br />questions, <em>step by step</em></>)}</h2>
           </div>
           <div className="faq-list">
             {faqs.map((f, i) => (
@@ -195,7 +189,7 @@ export default function CoursePage() {
                 </summary>
                 <div className="faq-body">
                   <p>{f.a}</p>
-                  {f.safety ? <p className="faq-safety"><strong>Nota de seguridad:</strong> antes de comer germinados crudos, lávalos y enjuágalos con agua limpia; usa siempre semillas para germinar y agua potable, y consúmelos frescos. Por precaución, niñas y niños pequeños, personas mayores, embarazadas y personas con defensas bajas deberían evitar comerlos crudos.</p> : null}
+                  {f.safety ? <p className="faq-safety"><strong>{t("Nota de seguridad:", "Safety note:")}</strong> {t("antes de comer germinados crudos, lávalos y enjuágalos con agua limpia; usa siempre semillas para germinar y agua potable, y consúmelos frescos. Por precaución, niñas y niños pequeños, personas mayores, embarazadas y personas con defensas bajas deberían evitar comerlos crudos.", "before eating raw sprouts, wash and rinse them with clean water; always use seeds meant for sprouting and drinking water, and eat them fresh. As a precaution, young children, older adults, pregnant people, and people with weaker defenses should avoid eating them raw.")}</p> : null}
                 </div>
               </details>
             ))}
@@ -204,7 +198,7 @@ export default function CoursePage() {
       </section>
     </main>
 
-    <SiteFooter links={COURSE_NAV.filter(link => !link.cta && link.href !== CONTACTO_PATH)} topHref="#inicio" />
+    <SiteFooter links={nav.filter(link => !link.cta && link.href !== CONTACTO_PATH)} topHref="#inicio" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;

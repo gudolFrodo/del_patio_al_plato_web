@@ -1,4 +1,5 @@
 import { Facebook, Instagram } from "lucide-react";
+import { usePreferencias } from "@/hooks/use_preferencias";
 import { SOCIAL_LINKS, type SocialNetwork } from "@/lib/social";
 
 function XIcon() {
@@ -19,8 +20,14 @@ function SocialIcon({ network }: { network: SocialNetwork }) {
 }
 
 export function SocialLinks({ className = "" }: { className?: string }) {
+  const { t } = usePreferencias();
+  const labels = {
+    instagram: t("Instagram de Del Patio al Plato", "Del Patio al Plato on Instagram"),
+    facebook: t("Facebook de Del Patio al Plato", "Del Patio al Plato on Facebook"),
+    x: t("X de Del Patio al Plato", "Del Patio al Plato on X"),
+  } as const;
   return (
-    <nav className={`social-links${className ? ` ${className}` : ""}`} aria-label="Redes sociales de Del Patio al Plato">
+    <nav className={`social-links${className ? ` ${className}` : ""}`} aria-label={t("Redes sociales de Del Patio al Plato", "Del Patio al Plato social networks")}>
       {SOCIAL_LINKS.map(link => (
         <a
           key={link.id}
@@ -28,7 +35,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={link.label}
+          aria-label={labels[link.id]}
         >
           <SocialIcon network={link.id} />
         </a>
