@@ -8,11 +8,13 @@ import path from "node:path";
 const SPA_ROUTES = [
   "mi_primer_huerto",
   "tu_primer_brote",
+  "tu_primera_cosecha",
   "semilla",
   "checkout",
   "checkout_curso",
   "checkout_guia",
   "tu_comienzo",
+  "soluciones_dpap",
 ];
 
 function isSpaRoute(url: string) {

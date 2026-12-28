@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
-const INTRO_VISIBLE_MS = 2800;
-const WORDMARK_HIDDEN_MS = 12000;
-const WORDMARK_PEEK_MS = 3000;
+const WORDMARK_VISIBLE_MS = 10000;
+const WORDMARK_HIDDEN_MS = 20000;
 
 export function usePageChrome() {
   const [compact, setCompact] = useState(false);
@@ -11,31 +10,26 @@ export function usePageChrome() {
   const [introVisible, setIntroVisible] = useState(true);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer = 0;
     let cancelled = false;
 
     const schedule = (fn: () => void, ms: number) => {
+      window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         if (!cancelled) fn();
       }, ms);
     };
 
-    const startPeekLoop = () => {
-      if (reduceMotion.matches) return;
+    const hideWordmark = () => {
+      setIntroVisible(false);
       schedule(() => {
         setIntroVisible(true);
-        schedule(() => {
-          setIntroVisible(false);
-          startPeekLoop();
-        }, WORDMARK_PEEK_MS);
+        schedule(hideWordmark, WORDMARK_VISIBLE_MS);
       }, WORDMARK_HIDDEN_MS);
     };
 
-    schedule(() => {
-      setIntroVisible(false);
-      startPeekLoop();
-    }, INTRO_VISIBLE_MS);
+    setIntroVisible(true);
+    schedule(hideWordmark, WORDMARK_VISIBLE_MS);
 
     return () => {
       cancelled = true;

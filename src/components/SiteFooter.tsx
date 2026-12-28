@@ -14,19 +14,10 @@ export function SiteFooter({
         <div className="footer-top">
           <div className="footer-brand">
             <span className="footer-logo-plate"><Imagotipo className="footer-logo" /></span>
-            <div>
-              <span className="footer-name brand-name">Del Patio al Plato</span>
-              <p className="footer-descriptor">
-                <span className="brand-name">Del Patio al Plato</span>
-                {" · "}
-                <span className="desc-full">
-                  Huertos Urbanos <span className="footer-amp">&amp;</span>{" "}
-                  <span className="footer-momentos">Momentos Verdes</span>
-                </span>
-                <span className="desc-tight">Huertos Urbanos</span>
-              </p>
-              <p className="footer-claim">Huertos urbanos en casa</p>
-            </div>
+            <p className="footer-descriptor">
+              Huertos Urbanos <span className="footer-amp">&amp;</span>{" "}
+              <span className="footer-momentos">Momentos Verdes</span>
+            </p>
           </div>
           <nav className="footer-links" aria-label="Enlaces del pie de página">
             {links.map((link) => (
