@@ -60,7 +60,7 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "2. ¿Necesito mucho espacio?", a: <>Tampoco. Puedes empezar en <strong>un balcón, un patio, una azotea o la ventana de tu cocina</strong>.</> },
   { q: "3. ¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas <strong>a tu propio ritmo</strong>.</> },
   { q: "4. ¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>germinados en frasco, 5–7 días</strong> · <strong>microgreens, 7–14 días</strong> · <strong>cilantro, 21–28 días</strong>.</>, safety: true },
-  { q: "5. ¿Qué hacen con mis datos si pido mi Acceso fundador?", a: <>Los usamos <strong>solo para avisarte</strong> cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones. <strong>Nada de spam</strong> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
+  { q: "5. ¿Qué hacen con mis datos si me uno a los Primeros Patieros?", a: <>Los usamos <strong>solo para avisarte</strong> en cuanto esté listo para ti y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones. <strong>Nada de spam</strong> ni de compartir tus datos. Más en nuestro <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>.</> },
 ];
 
 const HOME_NAV = [
@@ -69,7 +69,7 @@ const HOME_NAV = [
   { href: "#curso", label: "Curso" },
   { href: "#soluciones", label: "Soluciones" },
   { href: "#preguntas", label: "Preguntas" },
-  { href: "#acceso-fundador", label: "Acceso fundador", cta: true },
+  { href: "#acceso-fundador", label: "Primeros Patieros", cta: true },
 ];
 
 function Photo({ name, alt, className = "", eager = false, width, height }: { name: string; alt: string; className?: string; eager?: boolean; width: number; height: number }) {
@@ -106,7 +106,7 @@ function HomePage() {
           <p className="hero-description">Cultiva en casa <strong>una parte de lo que comes</strong>, aunque tengas <strong>poco espacio</strong>. En un <strong>balcón, patio, azotea</strong> o la ventana de tu cocina — paso a paso, en <strong>videos cortos y animados</strong>.</p>
           <div className="hero-actions">
             <a className="button hero-primary" href="#curso">Ir al curso <ArrowRight size={18} /></a>
-            <a className="button secondary-button" href="#acceso-fundador">Acceso fundador</a>
+            <a className="button secondary-button" href="#acceso-fundador">Primeros Patieros</a>
           </div>
         </div>
         <div className="hero-art">
@@ -117,18 +117,18 @@ function HomePage() {
         </div>
       </section>
 
-      <div className="manifesto-strip"><span>Menos distancia entre la tierra y tu plato.</span><span className="strip-dot">✦</span><span>La vida se cultiva.</span><span className="strip-dot">✦</span><span>Más vida en lo cotidiano.</span></div>
+      <div className="manifesto-strip"><span>Menos distancia entre un huerto y tu plato.</span><span className="strip-dot">✦</span><span>La vida se cultiva.</span><span className="strip-dot">✦</span><span>Más vida en lo cotidiano.</span></div>
 
       <section id="acceso-fundador" className="waitlist-section">
-        <div className="wrap waitlist-grid">
+        <div className="wrap waitlist-close">
           <div className="waitlist-copy reveal">
-            <p className="eyebrow">Crezcamos juntos</p>
-            <h2>Tu próximo comienzo<br />puede ser <em>una semilla.</em></h2>
-            <p>Estamos echando raíces. Déjanos tu <strong>nombre</strong> y tu <strong>correo</strong> para sumarte a nuestra comunidad de <strong>patieros</strong>: te avisamos cuando abra el curso y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
+            <p className="eyebrow">Primeros Patieros</p>
+            <h2>Tu próximo comienzo puede ser <em>una semilla.</em></h2>
+            <p>Estamos echando raíces. Déjanos tu <strong>nombre</strong> y tu <strong>correo</strong> para sumarte a nuestra comunidad de <strong>patieros</strong>: te avisamos en cuanto esté listo para ti y cuando llegue <span className="brand-name">Del Patio al Plato</span> Soluciones.</p>
             <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
           </div>
           <div className="form-panel reveal">
-            <WaitlistForm />
+            <WaitlistForm heading="Tus datos" />
           </div>
         </div>
       </section>
@@ -206,8 +206,8 @@ function HomePage() {
             <p className="diff-label">Lo que te llevas</p>
             <ul className="deliverables">{deliverables.map(d => <li key={d}><span className="check-dot orange"><Check size={12} strokeWidth={3} /></span>{d}</li>)}</ul>
             <a className="button primary-button course-link" href={courseHref}>Ir al curso <ArrowRight size={18} /></a>
-            <p className="course-dest">Mientras abre el curso, pide tu Acceso fundador y te avisamos.</p>
-            <a className="course-founder" href="#acceso-fundador">Acceso fundador <ArrowRight size={14} /></a>
+            <p className="course-dest">Únete a los Primeros Patieros. Te avisamos en cuanto esté listo para ti.</p>
+            <a className="course-founder" href="#acceso-fundador">Primeros Patieros <ArrowRight size={14} /></a>
           </div>
         </div>
       </section>
