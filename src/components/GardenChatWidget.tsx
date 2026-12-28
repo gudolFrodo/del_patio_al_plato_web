@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowRight, Send, X } from "lucide-react";
 
 type ChatMsg = {
@@ -13,6 +13,14 @@ type QuickTopic = {
   reply: string;
   cta?: { label: string; href: string };
 };
+
+type ChatPos = { x: number; y: number };
+type DockEdge = "left" | "right";
+type StoredChat = { x: number; y: number; hidden: boolean; edge: DockEdge };
+
+const STORAGE_KEY = "dpap-chat-widget";
+const DRAG_THRESHOLD = 6;
+const VIEW_PAD = 8;
 
 const QUICK_TOPICS: QuickTopic[] = [
   {
@@ -78,9 +86,78 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
   };
 }
 
+function launcherSize() {
+  return window.innerWidth <= 760 ? 50 : 62;
+}
+
+function clampPos(x: number, y: number, size = launcherSize()): ChatPos {
+  const maxX = Math.max(VIEW_PAD, window.innerWidth - size - VIEW_PAD);
+  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - VIEW_PAD);
+  return {
+    x: Math.min(Math.max(VIEW_PAD, x), maxX),
+    y: Math.min(Math.max(VIEW_PAD, y), maxY),
+  };
+}
+
+function dockPos(edge: DockEdge, y: number, size = launcherSize()): ChatPos {
+  const peek = Math.round(size * 0.35);
+  const maxY = Math.max(VIEW_PAD, window.innerHeight - size - VIEW_PAD);
+  return {
+    x: edge === "left" ? peek - size : window.innerWidth - peek,
+    y: Math.min(Math.max(VIEW_PAD, y), maxY),
+  };
+}
+
+function nearestEdge(x: number, size = launcherSize()): DockEdge {
+  return x + size / 2 < window.innerWidth / 2 ? "left" : "right";
+}
+
+function snapIfNearEdge(pos: ChatPos, size = launcherSize()): ChatPos {
+  const snapZone = 56;
+  if (pos.x <= snapZone) return clampPos(20, pos.y, size);
+  if (pos.x + size >= window.innerWidth - snapZone) return clampPos(window.innerWidth - size - 20, pos.y, size);
+  return pos;
+}
+
+function defaultPos(): ChatPos {
+  const size = launcherSize();
+  const inset = 20;
+  return clampPos(window.innerWidth - size - inset, window.innerHeight - size - inset, size);
+}
+
+function readStored(): StoredChat | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredChat>;
+    if (typeof parsed.x !== "number" || typeof parsed.y !== "number") return null;
+    return {
+      x: parsed.x,
+      y: parsed.y,
+      hidden: Boolean(parsed.hidden),
+      edge: parsed.edge === "left" ? "left" : "right",
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeStored(value: StoredChat) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+  } catch {
+    /* private mode / blocked storage */
+  }
+}
+
 export function GardenChatWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [hidden, setHidden] = useState(false);
+  const [edge, setEdge] = useState<DockEdge>("right");
+  const [pos, setPos] = useState<ChatPos>(() => (typeof window === "undefined" ? { x: 0, y: 0 } : defaultPos()));
+  const [ready, setReady] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       id: 1,
@@ -88,6 +165,106 @@ export function GardenChatWidget() {
       text: "¡Hola! Soy el asistente de Del Patio al Plato. ¿Qué te gustaría saber sobre el curso o cómo empezar tu huerto en casa?",
     },
   ]);
+  const dragRef = useRef({
+    pointerId: -1,
+    startX: 0,
+    startY: 0,
+    origX: 0,
+    origY: 0,
+    moved: false,
+  });
+  const posRef = useRef(pos);
+  const hiddenRef = useRef(hidden);
+  const edgeRef = useRef(edge);
+  posRef.current = pos;
+  hiddenRef.current = hidden;
+  edgeRef.current = edge;
+
+  useEffect(() => {
+    const stored = readStored();
+    const next = stored ? clampPos(stored.x, stored.y) : defaultPos();
+    setPos(next);
+    setHidden(Boolean(stored?.hidden));
+    setEdge(stored?.edge ?? "right");
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    writeStored({ ...pos, hidden, edge });
+  }, [ready, pos, hidden, edge]);
+
+  useEffect(() => {
+    const onResize = () => setPos((prev) => clampPos(prev.x, prev.y));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const persistNow = (nextPos: ChatPos, nextHidden = hiddenRef.current, nextEdge = edgeRef.current) => {
+    writeStored({ ...nextPos, hidden: nextHidden, edge: nextEdge });
+  };
+
+  const hideWidget = () => {
+    const nextEdge = nearestEdge(posRef.current.x);
+    setOpen(false);
+    setHidden(true);
+    setEdge(nextEdge);
+    persistNow(posRef.current, true, nextEdge);
+  };
+
+  const restoreWidget = () => {
+    const restored = clampPos(posRef.current.x, posRef.current.y);
+    setPos(restored);
+    setHidden(false);
+    persistNow(restored, false, edgeRef.current);
+  };
+
+  const onLauncherPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: posRef.current.x,
+      origY: posRef.current.y,
+      moved: false,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const onLauncherPointerMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const drag = dragRef.current;
+    if (drag.pointerId !== e.pointerId) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) <= DRAG_THRESHOLD) return;
+    drag.moved = true;
+    setDragging(true);
+    setPos(clampPos(drag.origX + dx, drag.origY + dy));
+  };
+
+  const endDrag = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const drag = dragRef.current;
+    if (drag.pointerId !== e.pointerId) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    drag.pointerId = -1;
+    if (drag.moved) {
+      const next = snapIfNearEdge(clampPos(posRef.current.x, posRef.current.y));
+      const nextEdge = nearestEdge(next.x);
+      setPos(next);
+      setEdge(nextEdge);
+      persistNow(next, false, nextEdge);
+    }
+    setDragging(false);
+  };
+
+  const onLauncherClick = () => {
+    if (dragRef.current.moved) {
+      dragRef.current.moved = false;
+      return;
+    }
+    setOpen((v) => !v);
+  };
 
   const askTopic = (topic: QuickTopic) => {
     const now = Date.now();
@@ -112,9 +289,20 @@ export function GardenChatWidget() {
     setInput("");
   };
 
+  if (!ready) return null;
+
+  const size = typeof window === "undefined" ? 62 : launcherSize();
+  const docked = hidden ? dockPos(edge, pos.y, size) : pos;
+  const panelBelow = docked.y < window.innerHeight / 2;
+  const panelLeft = docked.x < window.innerWidth / 2;
+
   return (
-    <div className="dpap-chat-root" aria-live="polite">
-      {open && (
+    <div
+      className={`dpap-chat-root${dragging ? " is-dragging" : ""}${hidden ? ` is-docked is-${edge}` : ""}${panelBelow ? " panel-below" : ""}${panelLeft ? " panel-left" : " panel-right"}`}
+      style={{ left: docked.x, top: docked.y }}
+      aria-live="polite"
+    >
+      {open && !hidden && (
         <section className="dpap-chat-panel" role="dialog" aria-label="Asistente Del Patio al Plato">
           <header className="dpap-chat-head">
             <div className="dpap-chat-brand">
@@ -180,16 +368,30 @@ export function GardenChatWidget() {
         </section>
       )}
 
-      <button
-        type="button"
-        className={`dpap-chat-launcher${open ? " is-open" : ""}`}
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-label={open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
-      >
-        <span className="dpap-launcher-ring" aria-hidden="true" />
-        <img src="/logo_dpap_isotipo.png" alt="Asistente Del Patio al Plato" width={36} height={36} />
-      </button>
+      <div className="dpap-chat-launcher-wrap" style={{ width: size, height: size }}>
+        <button
+          type="button"
+          className={`dpap-chat-launcher${open ? " is-open" : ""}${dragging ? " is-dragging" : ""}${hidden ? " is-docked" : ""}`}
+          onPointerDown={hidden ? undefined : onLauncherPointerDown}
+          onPointerMove={hidden ? undefined : onLauncherPointerMove}
+          onPointerUp={hidden ? undefined : endDrag}
+          onPointerCancel={hidden ? undefined : endDrag}
+          onClick={hidden ? restoreWidget : onLauncherClick}
+          aria-expanded={open}
+          aria-label={hidden ? "Mostrar asistente Del Patio al Plato" : open ? "Cerrar asistente Del Patio al Plato" : "Abrir asistente Del Patio al Plato"}
+        >
+          <span className="dpap-launcher-ring" aria-hidden="true" />
+          <img src="/logo_dpap_isotipo.png" alt="Asistente Del Patio al Plato" width={36} height={36} />
+        </button>
+        {!hidden && <button
+          type="button"
+          className="dpap-chat-hide"
+          onClick={hideWidget}
+          aria-label="Esconder asistente"
+        >
+          <X size={12} strokeWidth={2.6} />
+        </button>}
+      </div>
     </div>
   );
 }
