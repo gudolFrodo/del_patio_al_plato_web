@@ -6,12 +6,13 @@ import { PrivacyModal } from "@/components/PrivacyModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { usePageChrome } from "@/hooks/usePageChrome";
-import { CHECKOUT_GUIDE_PATH } from "@/lib/routes";
+import { CHECKOUT_GUIDE_PATH, CONTACTO_PATH } from "@/lib/routes";
 
 const EBOOK_NAV = [
   { href: "/", label: "Inicio" },
   { href: "#incluye", label: "Lo que incluye" },
   { href: "#preguntas", label: "Preguntas" },
+  { href: CONTACTO_PATH, label: "Contacto" },
   { href: CHECKOUT_GUIDE_PATH, label: "Quiero mi guía", cta: true },
 ];
 
@@ -167,7 +168,7 @@ export default function EbookPage({ variant }: { variant: "cosecha" | "semilla" 
       </section>
     </main>
 
-    <SiteFooter links={EBOOK_NAV.filter(link => !link.cta)} topHref="#inicio" />
+    <SiteFooter links={EBOOK_NAV.filter(link => !link.cta && link.href !== CONTACTO_PATH)} topHref="#inicio" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;

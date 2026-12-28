@@ -5,13 +5,14 @@ import { PrivacyModal } from "@/components/PrivacyModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { usePageChrome } from "@/hooks/usePageChrome";
-import { BESTIA_PATH, COURSE_PATH, EBOOK_PATH } from "@/lib/routes";
+import { BESTIA_PATH, CONTACTO_PATH, COURSE_PATH, EBOOK_PATH } from "@/lib/routes";
 
 const BESTIA_NAV = [
   { href: "/", label: "Inicio" },
   { href: "#la-bestia", label: "La Bestia" },
   { href: "#experimentos", label: "Experimentos" },
   { href: "#galeria", label: "Galería" },
+  { href: CONTACTO_PATH, label: "Contacto" },
   { href: COURSE_PATH, label: "Mi primer huerto en casa", cta: true },
 ];
 

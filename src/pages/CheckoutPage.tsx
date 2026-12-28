@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { usePageChrome } from "@/hooks/usePageChrome";
-import { CHECKOUT_COURSE_PATH, CHECKOUT_GUIDE_PATH, COURSE_PATH, EBOOK_PATH } from "@/lib/routes";
+import { CHECKOUT_COURSE_PATH, CHECKOUT_GUIDE_PATH, CONTACTO_PATH, COURSE_PATH, EBOOK_PATH } from "@/lib/routes";
 
 type Offer = "course" | "guide";
 
@@ -32,6 +32,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
   const nav = [
     { href: "/", label: "Inicio" },
     { href: backHref, label: isCourse ? "El curso" : "La guía" },
+    { href: CONTACTO_PATH, label: "Contacto" },
     { href: isCourse ? CHECKOUT_COURSE_PATH : CHECKOUT_GUIDE_PATH, label: "Inscripción", cta: true },
   ];
 
@@ -109,7 +110,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
       </section>
     </main>
 
-    <SiteFooter links={nav.filter(link => !link.cta)} topHref="#contenido" />
+    <SiteFooter links={nav.filter(link => !link.cta && link.href !== CONTACTO_PATH)} topHref="#contenido" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;

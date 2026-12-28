@@ -1,12 +1,13 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Info } from "lucide-react";
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { ChevronDown, Info } from "lucide-react";
 import { Isotipo } from "@/components/BrandMarks";
 import {
   isCoursePath,
   normalizePath,
 } from "@/lib/routes";
 
-export type NavLink = { href: string; label: string; cta?: boolean };
+export type NavChild = { href: string; label: string; subtitle?: string };
+export type NavLink = { href: string; label: string; cta?: boolean; children?: NavChild[] };
 
 const DEL_PATIEROS_LABEL = "Del Patieros";
 
@@ -23,6 +24,106 @@ function defaultDelPatierosHref() {
 
 function canHoverOpen() {
   return typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+function NavDropdown({ link }: { link: NavLink }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number>(0);
+  const menuId = useId();
+  const [open, setOpen] = useState(false);
+  const items = link.children ?? [];
+
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = 0;
+    }
+  };
+
+  const openNow = () => {
+    clearCloseTimer();
+    setOpen(true);
+  };
+
+  const closeSoon = () => {
+    clearCloseTimer();
+    closeTimer.current = window.setTimeout(() => setOpen(false), 140);
+  };
+
+  const closeNow = () => {
+    clearCloseTimer();
+    setOpen(false);
+  };
+
+  useEffect(() => () => clearCloseTimer(), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeNow();
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) closeNow();
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={wrapRef}
+      className={`nav-dropdown${open ? " is-open" : ""}`}
+      onMouseEnter={() => { if (canHoverOpen()) openNow(); }}
+      onMouseLeave={() => { if (canHoverOpen()) closeSoon(); }}
+    >
+      <button
+        type="button"
+        className="nav-dropdown-trigger"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls={menuId}
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (canHoverOpen()) {
+            setOpen(true);
+            return;
+          }
+          setOpen((value) => !value);
+        }}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) openNow();
+        }}
+      >
+        {link.label}
+        <ChevronDown className="nav-dropdown-caret" size={16} strokeWidth={2.4} aria-hidden="true" />
+      </button>
+      <div
+        id={menuId}
+        className="nav-dropdown-menu"
+        role="menu"
+        aria-label={link.label}
+        aria-hidden={!open}
+      >
+        {items.map((item) => (
+          <a
+            key={item.href + item.label}
+            href={item.href}
+            role="menuitem"
+            tabIndex={open ? 0 : -1}
+            onClick={() => closeNow()}
+          >
+            <span>{item.label}</span>
+            {item.subtitle ? <small>{item.subtitle}</small> : null}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function DelPatierosBadge({ href }: { href: string }) {
@@ -155,9 +256,18 @@ export function SiteHeader({
           <span className="header-logo-wrap"><Isotipo className="header-logo" /></span>
           <span className="header-brand-clip"><span className="brand-name header-brand-name">Del Patio al Plato</span></span>
         </a>
-        <nav id="nav-principal" aria-label="Navegación principal" className={menuOpen ? "is-open" : ""} onClick={onCloseMenu}>
+        <nav
+          id="nav-principal"
+          aria-label="Navegación principal"
+          className={menuOpen ? "is-open" : ""}
+          onClick={(event: MouseEvent<HTMLElement>) => {
+            if ((event.target as HTMLElement).closest("a[href]")) onCloseMenu();
+          }}
+        >
           {navLinks.map((link) => (
-            <a key={link.href + link.label} href={link.href} className={link.cta ? "nav-cta" : undefined}>{link.label}</a>
+            link.children?.length
+              ? <NavDropdown key={link.href + link.label} link={link} />
+              : <a key={link.href + link.label} href={link.href} className={link.cta ? "nav-cta" : undefined}>{link.label}</a>
           ))}
         </nav>
         <div className="header-tools">

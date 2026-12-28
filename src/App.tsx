@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus } from "lucide-react";
 import { COURSE_URL } from "@/lib/course-link";
-import { BESTIA_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isContactoPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
+import { BESTIA_PATH, CONTACTO_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isContactoPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
 import { STORE_KITS, kitHref } from "@/lib/store";
 import { EbookCover } from "@/components/EbookCover";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
@@ -73,10 +73,26 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
 const HOME_NAV = [
   { href: "#historia", label: "Historia" },
   { href: "#como-funciona", label: "Cómo funciona" },
-  { href: "#curso", label: "Curso" },
-  { href: "#soluciones", label: "Soluciones DPaP" },
+  {
+    href: "#soluciones",
+    label: "Soluciones DPaP",
+    children: [
+      { href: "/mi_primer_huerto", label: "Curso: Mi primer huerto en casa" },
+      { href: "/tu_primera_cosecha", label: "Ebook: Tu Primera Cosecha" },
+      { href: STORE_PATH, label: "Tienda de insumos", subtitle: "Productos físicos e insumos" },
+    ],
+  },
   { href: "#preguntas", label: "Preguntas" },
+  { href: CONTACTO_PATH, label: "Contacto" },
   { href: "#acceso-fundador", label: "Del Patieros", cta: true },
+];
+
+const HOME_FOOTER = [
+  { href: "#historia", label: "Historia" },
+  { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "#curso", label: "Curso" },
+  { href: STORE_PATH, label: "Soluciones DPaP" },
+  { href: "#preguntas", label: "Preguntas" },
 ];
 
 function Photo({ name, alt, className = "", eager = false, width, height }: { name: string; alt: string; className?: string; eager?: boolean; width: number; height: number }) {
@@ -130,7 +146,7 @@ function HomePage() {
         <section className="waitlist-section">
           <div className="wrap">
             <div className="waitlist-intro reveal">
-              <p className="eyebrow">Del Patieros</p>
+              <h2 className="waitlist-heading">Del Patieros</h2>
             </div>
             <div className="waitlist-grid">
               <div className="waitlist-copy reveal">
@@ -257,7 +273,7 @@ function HomePage() {
       </section>
     </main>
 
-    <SiteFooter links={HOME_NAV.filter(link => !link.cta).map(link => link.href === "#soluciones" ? { ...link, href: STORE_PATH } : link)} topHref="#inicio" />
+    <SiteFooter links={HOME_FOOTER} topHref="#inicio" />
     {privacyOpen && <PrivacyModal onClose={() => setPrivacyOpen(false)} />}
     <GardenChatWidget />
   </>;
