@@ -24,13 +24,13 @@ const QUICK_TOPICS: QuickTopic[] = [
   {
     label: "¿Qué incluye el curso?",
     reply:
-      "Son 92 videos animados cortos (3 a 8 minutos) en 13 módulos desde cero, 16 infografías «Hazlo tú», calendario de siembra para México, plano de cajón 60×60 cm, quiz, insignias, certificado final, acceso de por vida y garantía de 30 días.",
+      "Son 92 videos animados cortos (3–8 min) en 13 módulos desde cero, 20 infografías «Hazlo tú» + 1 guía de bono, calendario de siembra para México, plano de cajón 60×60 cm, quiz, insignias, certificado final, acceso de por vida y garantía de 30 días.",
     cta: { label: "Ir al curso", href: "#curso" },
   },
   {
     label: "¿En cuánto tiempo cosecho?",
     reply:
-      "Tu primera cosecha llega en 5 a 7 días con germinados en frasco, en 7 a 14 días con microgreens y en 21 a 28 días con cilantro, dedicando solo 1 minuto al día.",
+      "Tu primera cosecha llega en 5–7 días con germinados en frasco, en 7–14 días con microgreens y en 21–28 días con cilantro, con una revisión breve al día.",
     cta: { label: "Ir al curso", href: "#curso" },
   },
   {
@@ -43,11 +43,11 @@ const QUICK_TOPICS: QuickTopic[] = [
 
 function matchReply(input: string): { reply: string; cta?: { label: string; href: string } } {
   const q = input.toLowerCase();
-  if (/kit|material|comprar|semilla|sustrato|maceta|proveedor/.test(q)) {
+  if (/kit|material|comprar|semilla|sustrato|maceta|proveedor|solucion/.test(q)) {
     return {
       reply:
-        "No es obligatorio comprar kit. En el curso primero aprendes con lo que ya tienes en casa, y después, si quieres ahorrarte vueltas, tendrás acceso a tu proveedor Del Patio al Plato.",
-      cta: { label: "Ver tu proveedor", href: "#proveedor" },
+        "No es obligatorio comprar kit. En el curso primero aprendes con lo que ya tienes en casa, y después, si quieres ahorrarte vueltas, tendrás acceso a Del Patio al Plato Soluciones.",
+      cta: { label: "Ver soluciones", href: "#soluciones" },
     };
   }
   if (/espacio|balc[oó]n|patio|azotea|ventana|depa|departamento|interior|luz/.test(q)) {
@@ -57,17 +57,17 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
       cta: { label: "Ir al curso", href: "#curso" },
     };
   }
-  if (/cosecha|d[ií]as|tiempo|cu[aá]nto|tarda|minuto|diario/.test(q)) {
+  if (/cosecha|d[ií]as|tiempo|cu[aá]nto|tarda|minuto|diario|revisi[oó]n/.test(q)) {
     return {
       reply:
-        "Con 1 minuto al día basta. Cosechas germinados en 5–7 días, microgreens en 7–14 días y cilantro en 21–28 días. Los videos duran de 3 a 8 minutos para ir a tu ritmo.",
+        "Con una revisión breve al día basta. Cosechas germinados en 5–7 días, microgreens en 7–14 días y cilantro en 21–28 días. Los videos duran de 3 a 8 minutos para ir a tu ritmo.",
       cta: { label: "Ir al curso", href: "#curso" },
     };
   }
   if (/precio|costo|cuesta|pagar|garant[ií]a|curso|m[oó]dulo|incluye|inscri|certificado|vida/.test(q)) {
     return {
       reply:
-        "El curso incluye 92 videos animados en 13 módulos, 16 infografías «Hazlo tú», quiz, insignias, certificado final, acceso de por vida y garantía de 30 días.",
+        "El curso incluye 92 videos animados en 13 módulos, 20 infografías «Hazlo tú» + 1 guía de bono, quiz, insignias, certificado final, acceso de por vida y garantía de 30 días.",
       cta: { label: "Ir al curso", href: "#curso" },
     };
   }

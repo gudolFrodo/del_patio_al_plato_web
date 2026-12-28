@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tu comienzo · delpatioalplato.com/tu-comienzo</title>
+<link rel="icon" href="/dpap-favicon.png" type="image/png" />
+<style>
+[hidden] { display: none !important; }
+:root { --cream: #FAF7F0; --sand: #F1E9DA; --line: #E4DDCF; --forest: #1B4332; --forest-2: #2D6A4F; --ink: #1F2933; --body: #3E4C45; --terra: #C85A32; --terra-dark: #B04E2A; --serif: 'Fraunces', Georgia, serif; --sans: 'Nunito Sans', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--serif); color: var(--forest); }
+em { font-style: italic; color: var(--terra); font-weight: 600; }
+img { max-width: 100%; }
+.wrap { max-width: 1100px; margin-inline: auto; padding-inline: 32px; }
+.ph { display: inline-block; font-weight: 800; font-size: .85em; color: #8A4A2E; background: #FBEDE6; border: 1.5px dashed var(--terra); border-radius: 8px; padding: 0 7px; white-space: nowrap; }
+.site-header { background: rgba(250,247,240,.96); border-bottom: 1px solid var(--line); }
+.header-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-weight: 700; font-size: 22px; color: var(--forest); }
+.brand img { width: 50px; height: 50px; object-fit: contain; }
+.secure { font-size: 14px; font-weight: 800; color: var(--forest-2); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 2.2px; color: var(--terra); text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--terra); }
+.intro { padding: 36px 0 8px; }
+.intro h1 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; margin: 12px 0 8px; }
+.intro p { color: var(--body); font-size: 17.5px; }
+.seed { text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.4vw, 28px); color: var(--forest); padding: 22px 0 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 24px 0 64px; align-items: start; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 30px 28px; box-shadow: 0 10px 26px rgba(27,67,50,.07); }
+.card h2 { font-size: 26px; margin-bottom: 6px; }
+.muted { color: var(--body); }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 18px; }
+.choice label { display: block; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; font-weight: 800; color: var(--forest); background: #FCFBF7; }
+.choice input { margin-right: 8px; accent-color: var(--forest); }
+.choice label:has(input:checked) { border-color: var(--forest); background: #EEF5F0; }
+.summary { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; color: var(--body); }
+.summary li { display: flex; gap: 10px; align-items: flex-start; }
+.dot { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #7FB08E; color: #143326; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; margin-top: 2px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; font-weight: 800; color: var(--forest); }
+.total .big { font-family: var(--serif); font-size: 26px; }
+label.f { display: block; font-weight: 800; font-size: 14px; color: var(--forest); margin: 14px 0 6px; }
+input[type=text], input[type=email] { width: 100%; height: 50px; border: 1.5px solid #D5DDD6; border-radius: 12px; background: #FCFBF7; padding: 0 14px; font-size: 16px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.button { display: inline-flex; width: 100%; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; padding: 15px 28px; font-weight: 800; font-size: 17px; border: 0; background: var(--terra); color: #fff; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 18px rgba(200,90,50,.22); }
+.button:hover { background: var(--terra-dark); }
+.field-error { color: #A6451F; font-size: 14px; margin-top: 8px; }
+.trust { display: grid; gap: 8px; margin-top: 16px; font-size: 14.5px; color: var(--forest-2); }
+.trust li::before { content: "✓ "; color: var(--terra); font-weight: 900; }
+.status { margin-top: 10px; font-weight: 700; color: var(--forest-2); min-height: 1.2em; }
+.back { display: inline-block; margin-top: 14px; font-size: 14.5px; color: var(--forest-2); text-decoration: underline; text-underline-offset: 3px; }
+.closing { background: #F3EBDD; border-top: 1px solid var(--line); text-align: center; padding: 40px 20px; }
+.closing p { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--forest); font-size: clamp(30px, 4vw, 46px); }
+.site-footer { background: var(--forest); color: #E8F0EA; padding: 28px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 16px; }
+.plate { background: var(--cream); border-radius: 16px; padding: 8px 12px; display: inline-flex; }
+.plate img { height: 80px; width: auto; display: block; }
+.footer-name { font-family: var(--serif); font-weight: 700; font-size: 22px; color: #fff; display: block; }
+.footer-brand p { font-size: 13px; color: #CFE0D4; }
+.footer-meta { font-size: 13px; color: #CFE0D4; display: grid; gap: 6px; text-align: right; }
+.footer-meta a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .wrap { padding-inline: 20px; }
+  .grid, .row, .choice { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-brand { flex-direction: column; }
+  .footer-meta { text-align: left; align-self: flex-start; padding-bottom: 24px; }
+}
+.footer-descriptor { margin-top: 4px; font-size: 13px; color: #CFE0D4; }
+
+.intro .hero-title-brand { margin: 0 0 10px; font-family: var(--serif); font-style: normal; font-weight: 700; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -1px; color: var(--forest); }
+.hero-title-brand .hero-leaf { width: .72em; height: .72em; display: inline-block; vertical-align: -0.06em; margin-right: .28em; color: var(--forest-2); }
+.hero-title-brand em { font-style: italic; }
+@media (max-width: 760px) { .hero-title-brand .hero-leaf { display: block; margin: 0 0 6px; } }
+.hero-whisper { margin: 0 0 8px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; letter-spacing: .03em; color: #8AA394; }
+.brand-name { font-family: var(--serif); font-style: normal; font-weight: 700; color: #6B7280; }
+.footer-name.brand-name, .footer-descriptor .brand-name { color: #D1D5DB; }
+
+select { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; background: #fff; color: var(--ink); margin-bottom: 4px; }
+label.f span { font-weight: 600; color: #6B7280; }
+
+.site-header { position: sticky; top: 0; z-index: 40; transition: box-shadow .45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-header .header-inner { transition: height .45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-header .brand img { transition: width .45s cubic-bezier(0.22, 1, 0.36, 1), height .45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-header.is-compact { box-shadow: 0 8px 18px rgba(27,67,50,.08); }
+.site-header.is-compact .header-inner { height: 56px; }
+.site-header.is-compact .brand img { width: 38px; height: 38px; }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(0.22, 1, 0.36, 1), transform .7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+.field-wrap { position: relative; }
+.field-err { display: none; margin-top: 6px; font-size: 13px; color: #b5472a; font-weight: 700; }
+.field-wrap.is-invalid input, .field-wrap.is-invalid select { border-color: #b5472a; background: #fff8f6; }
+.field-wrap.is-invalid .field-err { display: block; }
+.field-wrap.is-valid input, .field-wrap.is-valid select { border-color: #2f5d3a; }
+.privacy-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; color: var(--body); font-weight: 600; }
+.privacy-check input { margin-top: 3px; accent-color: var(--forest); width: 18px; height: 18px; flex: none; }
+.privacy-check.is-invalid { color: #b5472a; }
+.privacy-note { display: block; margin-top: 4px; font-weight: 600; color: var(--forest-2); font-size: 13px; }
+.button.is-done { background: #2f5d3a; }
+.btn-check { width: 22px; height: 22px; }
+.btn-check path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 28; stroke-dashoffset: 28; animation: checkdraw .55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes checkdraw { to { stroke-dashoffset: 0; } }
+.sticky-buy { display: none; }
+@media (max-width: 760px) {
+  .sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(250,247,240,.97); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(27,67,50,.10); transform: translateY(110%); transition: transform .4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sticky-buy.is-visible { transform: none; }
+  .sticky-buy .button { width: 100%; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+
+body { background: #FFFFFF; }
+.site-header { background: #FFFFFF; }
+.intro { background: #FFFFFF; }
+.sticky-buy { background: #FFFFFF; }
+.intro .hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest); }
+.hero-title-brand em { font-style: normal; font-weight: 700; color: inherit; }
+.hero-title-brand .hero-leaf { display: inline-block; vertical-align: -0.12em; width: .62em; height: .62em; margin-right: .22em; }
+.brand-name, .brand .brand-name { white-space: nowrap; font-style: normal; color: #6B7280; font-family: var(--serif); }
+.site-header .brand { font-size: 18px; }
+.huertos-urbanos { font-style: normal; font-weight: 600; color: #55B545; white-space: nowrap; }
+@media (max-width: 760px) {
+  .intro .hero-title-brand { font-size: clamp(26px, 7vw, 32px); line-height: 1.15; }
+  .hero-title-brand .hero-leaf { display: inline-block; margin: 0 .18em 0 0; vertical-align: -0.1em; }
+  .site-header .brand { font-size: 15px; gap: 8px; }
+  .site-header .brand-name { font-size: 15px; white-space: nowrap; }
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" />
+</head>
+<body id="inicio">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#inicio" class="brand"><img src="/logo_dpap_isotipo.png" alt="Isotipo de Del Patio al Plato" /><span class="brand-name">Del Patio al Plato</span></a>
+    <span class="secure">🔒 Inscripción segura</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="hero-title-brand"><svg class="hero-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21c0-6-3-10-8-12 1 6 4 10 8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Pequeños espacios, <em>grandes raíces</em></p>
+    <h1>Tu comienzo está <em>a un paso</em></h1>
+    <p>Revisa lo que recibes y completa tus datos para empezar.</p>
+    <p class="seed">Tu próximo comienzo puede ser <em>una semilla</em></p>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-label="Resumen de lo que recibes">
+      <h2>Lo que recibes</h2>
+      <p class="muted">Elige lo que quieres empezar:</p>
+      <div class="choice">
+        <label><input type="radio" name="producto" value="curso" checked /> Curso «Mi primer huerto en casa»</label>
+        <label><input type="radio" name="producto" value="guia" /> Guía «Mi primera cosecha en casa»</label>
+      </div>
+
+      <ul class="summary" id="resumen-curso">
+        <li><span class="dot">✓</span><span>Acceso Fundador · precio fundador hasta el <span class="ph">[Por confirmar]</span>.</span></li>
+        <li><span class="dot">✓</span><span><b>92 videos animados</b> en 13 módulos, paso a paso y desde cero.</span></li>
+        <li><span class="dot">✓</span><span>16 infografías «Hazlo tú», calendario de siembra para México y plano del cajón de 60×60 cm.</span></li>
+        <li><span class="dot">✓</span><span>Quiz y certificado de finalización incluidos.</span></li>
+        <li><span class="dot">✓</span><span>Tu primera cosecha en <b>5–7 días</b>, con germinados en frasco.</span></li>
+      </ul>
+      <ul class="summary" id="resumen-guia" hidden>
+        <li><span class="dot">✓</span><span>Una guía de <b>~88 páginas</b>, pensada para México.</span></li>
+        <li><span class="dot">✓</span><span>Fichas de cultivo, calendario de siembra para México y listas imprimibles.</span></li>
+        <li><span class="dot">✓</span><span>Paso a paso de germinados en frasco (<b>5–7 días</b>) y microgreens (<b>7–14 días</b>).</span></li>
+        <li><span class="dot">✓</span><span>Descarga inmediata · se lee en celular · empiezas con lo que tienes.</span></li>
+      </ul>
+      <div class="total"><span>Total</span><span class="big"><span class="ph" id="total-precio">[Por confirmar]</span> MXN</span></div>
+      <ul class="trust">
+        <li>Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</li>
+        <li>Tus datos se usan solo para darte acceso y enviarte tu recibo.</li>
+        <li>Primero la opción casera: empiezas con lo que ya tienes en casa.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Tus datos">
+      <h2>Tus datos</h2>
+      <p class="muted">Con tu nombre y correo preparamos tu acceso.</p>
+      <form id="forma" novalidate>
+        <div class="row">
+          <div><label class="f" for="nombre">Nombre</label><input id="nombre" type="text" name="nombre" autocomplete="given-name" placeholder="¿Cómo te llamas?" /></div>
+          <div><label class="f" for="apellido">Apellido</label><input id="apellido" type="text" name="apellido" autocomplete="family-name" placeholder="Tu apellido" /></div>
+        </div>
+        <label class="f" for="correo">Correo electrónico</label>
+        <input id="correo" type="email" name="correo" autocomplete="email" placeholder="tu@correo.com" />
+        <label class="f" for="estado">¿En qué estado vives? <span>(opcional)</span></label>
+        <select id="estado" name="estado">
+          <option value="">Elige tu estado</option>
+          <option value="Aguascalientes">Aguascalientes</option>
+          <option value="Baja California">Baja California</option>
+          <option value="Baja California Sur">Baja California Sur</option>
+          <option value="Campeche">Campeche</option>
+          <option value="Chiapas">Chiapas</option>
+          <option value="Chihuahua">Chihuahua</option>
+          <option value="Ciudad de México">Ciudad de México</option>
+          <option value="Coahuila">Coahuila</option>
+          <option value="Colima">Colima</option>
+          <option value="Durango">Durango</option>
+          <option value="Estado de México">Estado de México</option>
+          <option value="Guanajuato">Guanajuato</option>
+          <option value="Guerrero">Guerrero</option>
+          <option value="Hidalgo">Hidalgo</option>
+          <option value="Jalisco">Jalisco</option>
+          <option value="Michoacán">Michoacán</option>
+          <option value="Morelos">Morelos</option>
+          <option value="Nayarit">Nayarit</option>
+          <option value="Nuevo León">Nuevo León</option>
+          <option value="Oaxaca">Oaxaca</option>
+          <option value="Puebla">Puebla</option>
+          <option value="Querétaro">Querétaro</option>
+          <option value="Quintana Roo">Quintana Roo</option>
+          <option value="San Luis Potosí">San Luis Potosí</option>
+          <option value="Sinaloa">Sinaloa</option>
+          <option value="Sonora">Sonora</option>
+          <option value="Tabasco">Tabasco</option>
+          <option value="Tamaulipas">Tamaulipas</option>
+          <option value="Tlaxcala">Tlaxcala</option>
+          <option value="Veracruz">Veracruz</option>
+          <option value="Yucatán">Yucatán</option>
+          <option value="Zacatecas">Zacatecas</option>
+          <option value="Fuera de México">Fuera de México</option>
+        </select>
+        <p class="field-error" role="alert" hidden></p>
+        <button class="button" type="submit" id="enviar">Completar mi inscripción →</button>
+        <p class="status" role="status"></p>
+      </form>
+      <a class="back" id="volver" href="/mi-primer-huerto">← Volver a la página del curso</a>
+    </section>
+  </div>
+</main>
+
+<section class="closing"><p>Pequeños espacios, grandes raíces</p></section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand"><span class="plate"><img src="/logo_dpap_imagotipo.png" alt="Del Patio al Plato · Huertos Urbanos &amp; Momentos Verdes" /></span><div><span class="footer-name brand-name">Del Patio al Plato</span><p class="footer-descriptor"><span class="brand-name">Del Patio al Plato</span> · <span class="huertos-urbanos">Huertos Urbanos</span> &amp; Momentos Verdes</p><p>Pequeños espacios, grandes raíces</p></div></div>
+    <div class="footer-meta"><span>© 2026 Del Patio al Plato · delpatioalplato.com/tu-comienzo</span><a href="#inicio">Volver arriba ↑</a></div>
+  </div>
+</footer>
+<div class="sticky-buy" id="sticky-buy" aria-hidden="true">
+  <a class="button" href="#forma">Completar mi inscripción →</a>
+</div>
+
+<script>
+(function () {
+  var radios = document.querySelectorAll('input[name="producto"]');
+  var rc = document.getElementById("resumen-curso");
+  var rg = document.getElementById("resumen-guia");
+  var volver = document.getElementById("volver");
+  function sync() {
+    var guia = document.querySelector('input[name="producto"]:checked').value === "guia";
+    rc.hidden = guia; rg.hidden = !guia;
+    var tp = document.getElementById("total-precio"); if (tp) tp.textContent = guia ? "[Precio Por confirmar]" : "[Por confirmar]";
+    volver.href = guia ? "/semilla" : "/mi-primer-huerto";
+    volver.textContent = guia ? "← Volver a la página de la guía" : "← Volver a la página del curso";
+  }
+  radios.forEach(function (r) { r.addEventListener("change", sync); });
+  if (/[?&]producto=guia/.test(location.search)) { document.querySelector('input[value="guia"]').checked = true; }
+  sync();
+  document.getElementById("forma").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, err = f.querySelector(".field-error"), st = f.querySelector(".status");
+    var okName = validateField(f.nombre);
+    var okEmail = validateField(f.correo);
+    var okPriv = validatePrivacy(true);
+    if (err) err.hidden = true;
+    if (!okName) { f.nombre.focus(); return; }
+    if (!okEmail) { f.correo.focus(); return; }
+    if (!okPriv) { var pb = f.querySelector(".privacy-check input"); if (pb) pb.focus(); return; }
+    var btn = f.querySelector("#enviar");
+    btn.classList.add("is-done");
+    btn.innerHTML = '<svg class="btn-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5"/></svg> Listo';
+    st.textContent = "Gracias, " + f.nombre.value.trim().split(" ")[0] + ". Tus datos quedaron listos; el siguiente paso es completar tu inscripción.";
+  });
+
+  var headerEl = document.querySelector(".site-header");
+  function compactHeader() { if (headerEl) headerEl.classList.toggle("is-compact", window.scrollY > 24); }
+  window.addEventListener("scroll", compactHeader, { passive: true });
+  compactHeader();
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealTargets = document.querySelectorAll("main section, .intro, .closing, .card");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    revealTargets.forEach(function (el) { el.classList.add("reveal"); });
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); rio.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(function (el) { rio.observe(el); });
+  }
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function wrapField(el) {
+    if (!el) return null;
+    if (el.closest(".field-wrap")) return el.closest(".field-wrap");
+    var wrap = document.createElement("div");
+    wrap.className = "field-wrap";
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    var err = document.createElement("span");
+    err.className = "field-err";
+    err.setAttribute("aria-live", "polite");
+    wrap.appendChild(err);
+    return wrap;
+  }
+  function validateField(el) {
+    var wrap = wrapField(el);
+    var err = wrap.querySelector(".field-err");
+    var val = (el.value || "").trim();
+    var msg = "";
+    if (el.name === "nombre" && val.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, "").length < 2) msg = "Cuéntanos cómo te llamas (al menos 2 letras).";
+    if ((el.type === "email" || el.name === "correo") && !EMAIL_RE.test(val)) msg = "Revisa tu correo, por ejemplo tu@correo.com.";
+    if (el.name === "estado") {
+      wrap.classList.remove("is-invalid");
+      wrap.classList.toggle("is-valid", val.length > 0);
+      if (err) err.textContent = "";
+      return true;
+    }
+    wrap.classList.toggle("is-invalid", Boolean(msg));
+    wrap.classList.toggle("is-valid", !msg && val.length > 0);
+    if (err) err.textContent = msg;
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  }
+  var forma = document.getElementById("forma");
+  ["nombre", "correo", "estado"].forEach(function (n) { if (forma.elements[n]) wrapField(forma.elements[n]); });
+  if (!forma.querySelector(".privacy-check")) {
+    var label = document.createElement("label");
+    label.className = "privacy-check";
+    label.innerHTML = '<input type="checkbox" name="privacidad" /> <span>He leído el Aviso de privacidad y acepto los términos.<span class="privacy-note">Para tus derechos ARCO escribe a info@delpatioalplato.com. Domicilio: Ciudad de México, México (domicilio físico para notificaciones disponible previa solicitud en info@delpatioalplato.com).</span></span>';
+    var submitBtn = forma.querySelector('[type="submit"]');
+    forma.insertBefore(label, submitBtn);
+    var perr = document.createElement("span");
+    perr.className = "field-err privacy-err";
+    forma.insertBefore(perr, submitBtn);
+  }
+  function validatePrivacy(show) {
+    var box = forma.querySelector(".privacy-check input");
+    var label = forma.querySelector(".privacy-check");
+    var err = forma.querySelector(".privacy-err");
+    var ok = box && box.checked;
+    if (label) label.classList.toggle("is-invalid", show && !ok);
+    if (err) { err.textContent = (!ok && show) ? "Marca esta casilla para poder enviarte tu acceso." : ""; err.style.display = (!ok && show) ? "block" : "none"; }
+    return ok;
+  }
+  ["nombre", "correo", "estado"].forEach(function (n) {
+    var el = forma.elements[n];
+    if (!el) return;
+    el.addEventListener("blur", function () { validateField(el); });
+    el.addEventListener("input", function () {
+      var wrap = el.closest(".field-wrap");
+      if (el.name === "estado" || (wrap && wrap.classList.contains("is-invalid"))) validateField(el);
+    });
+    el.addEventListener("change", function () { if (el.name === "estado") validateField(el); });
+  });
+  var pbox = forma.querySelector(".privacy-check input");
+  if (pbox) pbox.addEventListener("change", function () { validatePrivacy(!pbox.checked); });
+
+  var sticky = document.getElementById("sticky-buy");
+  var footer = document.querySelector(".site-footer");
+  function updateSticky() {
+    if (!sticky) return;
+    if (window.innerWidth > 760) { sticky.classList.remove("is-visible"); sticky.setAttribute("aria-hidden", "true"); return; }
+    var nearEnd = footer ? footer.getBoundingClientRect().top < window.innerHeight - 8 : false;
+    var show = window.scrollY > 180 && !nearEnd;
+    sticky.classList.toggle("is-visible", show);
+    sticky.setAttribute("aria-hidden", show ? "false" : "true");
+  }
+  window.addEventListener("scroll", updateSticky, { passive: true });
+  window.addEventListener("resize", updateSticky);
+  if (footer && "IntersectionObserver" in window) new IntersectionObserver(function () { updateSticky(); }, { threshold: 0.01 }).observe(footer);
+  updateSticky();
+
+})();
+</script>
+</body>
+</html>

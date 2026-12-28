@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Del Patio al Plato · Huertos Urbanos &amp; Momentos Verdes</title>
+<link rel="icon" href="/dpap-favicon.png" type="image/png" />
+<style>
+/* ===== Fuentes locales (copiadas para abrir sin internet) ===== */
+
+/* ===== Paleta oficial de la landing v2.1 ===== */
+:root {
+  --cream: #FAF7F0;
+  --cream-2: #F3EBDD;
+  --sand: #F1E9DA;
+  --line: #E4DDCF;
+  --forest: #1B4332;
+  --forest-2: #2D6A4F;
+  --ink: #1F2933;
+  --body: #3E4C45;
+  --terra: #C85A32;
+  --terra-dark: #B04E2A;
+  --gold: #D9A441;
+  --sage: #E8F0EA;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Nunito Sans', 'DM Sans', system-ui, sans-serif;
+  --bar-h: 52px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 92px); }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+img { max-width: 100%; }
+b, strong { font-weight: 800; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; color: var(--forest); }
+em { font-style: italic; color: var(--terra); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; border-radius: 6px; }
+.skip-link { position: absolute; left: 12px; top: -60px; background: var(--forest); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 200; }
+.skip-link:focus { top: 12px; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: 48px; }
+.section-space { padding-block: 84px; }
+[hidden] { display: none !important; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 2.2px; color: var(--terra); text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--terra); display: inline-block; }
+.ph { display: inline-block; font-family: var(--sans); font-style: normal; font-weight: 800; font-size: .82em; color: #8A4A2E; background: #FBEDE6; border: 1.5px dashed var(--terra); border-radius: 8px; padding: 0 7px; line-height: 1.5; white-space: nowrap; }
+.soon-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--terra); border: 1.5px solid var(--terra); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.mock-note { font-size: 13px; color: #6B7A72; }
+
+/* ===== Barra comparadora fija ===== */
+.compare-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 120; height: var(--bar-h); background: #143326; color: #E8F0EA; display: flex; align-items: center; border-bottom: 1px solid rgba(232,240,234,.18); }
+.compare-inner { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 24px; display: flex; align-items: center; gap: 14px; }
+.compare-url { font-size: 12.5px; font-weight: 700; color: #BFD3C5; white-space: nowrap; margin-left: auto; }
+.compare-label { font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #BFD3C5; white-space: nowrap; }
+.compare-tabs { display: flex; gap: 6px; background: rgba(255,255,255,.07); padding: 4px; border-radius: 999px; }
+.compare-tabs button { border: 0; background: transparent; color: #E8F0EA; font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+.compare-tabs button:hover { background: rgba(255,255,255,.12); }
+.compare-tabs button[aria-selected="true"] { background: var(--cream); color: var(--forest); }
+.compare-tabs .tab-short { display: none; }
+.sim-exit { margin-left: 0; border: 1.5px solid rgba(232,240,234,.55); background: transparent; color: #E8F0EA; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+.sim-exit:hover { background: rgba(255,255,255,.12); }
+
+/* ===== Header ===== */
+.site-header { position: sticky; top: var(--bar-h); z-index: 50; background: rgba(250,247,240,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.header-inner { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-weight: 700; font-size: 24px; color: var(--forest); }
+.header-logo { width: 54px; height: 54px; object-fit: contain; }
+.site-header nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 700; color: var(--forest-2); }
+.site-header nav a:hover { color: var(--terra); }
+.nav-btn { background: var(--forest); color: #fff !important; padding: 10px 20px; border-radius: 999px; }
+.nav-btn:hover { background: #143326; }
+.menu-toggle { display: none; background: none; border: 1.5px solid var(--forest); color: var(--forest); border-radius: 999px; padding: 7px 16px; font-weight: 800; }
+
+/* ===== Botones ===== */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; padding: 15px 28px; font-weight: 800; font-size: 17px; border: 2px solid transparent; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; text-align: center; }
+.button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,67,50,.14); }
+.button:active { transform: scale(.98); }
+.primary-button { background: var(--terra); color: #fff; box-shadow: 0 8px 18px rgba(200,90,50,.22); }
+.primary-button:hover { background: var(--terra-dark); }
+.secondary-button { background: transparent; color: var(--forest); border-color: var(--forest); }
+.secondary-button:hover { background: rgba(27,67,50,.06); }
+.forest-button { background: var(--forest); color: #fff; }
+.forest-button:hover { background: #143326; }
+
+/* ===== Hero ===== */
+.hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 64px; animation: heroFade .3s ease-out both; }
+@keyframes heroFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+h1.hero-title-brand { font-size: clamp(44px, 5.2vw, 72px); line-height: 1.02; letter-spacing: -1.6px; margin: 16px 0 18px; }
+.hero-subtitle { font-size: clamp(20px, 1.8vw, 25px); color: var(--ink); margin-bottom: 14px; }
+.hero-description { font-size: 17.5px; color: var(--body); max-width: 600px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hero-chips li { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14.5px; color: var(--body); }
+.hero-chips i, .points i { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); flex: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.hero-note { margin-top: 20px; color: var(--forest-2); font-size: 15px; }
+.hero-art { position: relative; }
+.art-arch { position: relative; aspect-ratio: 1 / 1.02; max-width: 480px; margin-left: auto; border-radius: 999px 999px 36px 36px; background: #EEF3EC; border: 1px solid #DCE5D8; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.arch-line { position: absolute; inset: 18px; border: 1px solid rgba(45,106,79,.22); border-radius: 999px 999px 26px 26px; }
+.art-sun { position: absolute; top: 12%; right: 14%; width: 44px; height: 44px; border-radius: 50%; background: #E9BE55; opacity: .85; }
+.hero-logo-panel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 76%; padding: 0 12px; }
+.hero-logo { width: 100%; height: auto; }
+.logo-caption { font-size: 11px; letter-spacing: 2px; line-height: 1.35; text-align: center; font-weight: 700; font-style: normal; color: #55B545; }
+
+.seed-bridge { background: var(--cream); text-align: center; padding: 30px 24px 28px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.2; color: var(--forest); }
+.seed-bridge em { font-weight: 600; }
+.manifesto-strip { background: var(--forest); color: #E8F0EA; display: flex; justify-content: center; align-items: center; gap: 26px; padding: 18px 24px; font-family: var(--serif); font-style: italic; font-size: clamp(17px, 1.6vw, 22px); text-align: center; flex-wrap: wrap; }
+.strip-dot { color: var(--gold); font-style: normal; }
+
+/* ===== Bloques genéricos ===== */
+.section-head { max-width: 760px; margin-bottom: 36px; }
+.section-head h2 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08; margin-top: 12px; }
+.section-head p { margin-top: 14px; font-size: 17.5px; color: var(--body); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px; }
+.card .num { font-family: var(--serif); font-weight: 700; color: var(--terra); font-size: 20px; }
+.card h3 { font-size: 22px; margin: 6px 0 8px; }
+.card p { color: var(--body); font-size: 16px; }
+.sand-bg { background: var(--sand); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.split-photo { display: block; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(27,67,50,.10); background: var(--cream-2); }
+.split-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Tiempos de cosecha */
+.harvest { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.harvest-label { font-weight: 800; color: var(--forest); font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; margin-right: 6px; }
+.harvest-chip { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; color: var(--body); }
+.harvest-chip b { color: var(--forest); }
+.harvest-note { flex-basis: 100%; font-size: 14px; color: #6B7A72; margin-top: 4px; }
+
+/* Índice del ebook (vista_previa de portada) */
+.ebook-cover { position: relative; max-width: 360px; margin-inline: auto; aspect-ratio: 3 / 4; border-radius: 10px 22px 22px 10px; background: var(--forest); color: #E8F0EA; padding: 34px 30px 28px 42px; display: flex; flex-direction: column; box-shadow: 0 22px 44px rgba(27,67,50,.22); overflow: hidden; }
+.ebook-cover::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 2px; background: rgba(232,240,234,.25); }
+.ebook-cover .cover-kicker { font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #F0B79E; }
+.ebook-cover h3 { color: #fff; font-size: 34px; line-height: 1.05; margin-top: 14px; }
+.ebook-cover .cover-sub { margin-top: 12px; font-family: var(--serif); font-style: italic; color: #E8F0EA; font-size: 16px; line-height: 1.2; }
+.ebook-cover img { width: 120px; margin: auto auto 0; background: var(--cream); border-radius: 16px; padding: 8px; }
+.ebook-cover .cover-foot { margin-top: 14px; text-align: center; font-size: 12px; letter-spacing: 1.6px; font-weight: 800; color: #CFE0D4; }
+.index-list { display: grid; gap: 12px; margin-top: 20px; counter-reset: idx; }
+.index-list li { display: flex; gap: 14px; align-items: flex-start; color: var(--body); }
+.index-list li::before { counter-increment: idx; content: counter(idx, decimal-leading-zero); font-family: var(--serif); font-weight: 700; color: var(--terra); flex: none; }
+
+/* ===== Bloque curso + video ===== */
+.course-section { padding-block: 40px 84px; }
+.course-panel { background: var(--forest); border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: start; }
+.course-panel .eyebrow { color: #F0B79E; }
+.course-panel .eyebrow::before { background: #F0B79E; }
+.course-panel h2 { color: #fff; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.08; margin-top: 12px; }
+.course-panel h2 em { color: #F0B79E; }
+.course-lead { color: #DCE8DF; font-size: 17.5px; margin-top: 14px; }
+.video { margin-top: 24px; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 70% 20%, #3E7C5C 0%, #1F4D38 45%, #143326 100%); border: 1px solid rgba(232,240,234,.25); }
+.video-scene { position: absolute; inset: 0; }
+.video-sun { position: absolute; top: 12%; right: 10%; width: 54px; height: 54px; border-radius: 50%; background: #E9BE55; opacity: .9; animation: sunPulse 4s ease-in-out infinite; }
+@keyframes sunPulse { 0%,100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.08); opacity: 1; } }
+.video-soil { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: #6B4A32; border-top: 4px solid #7E5A3E; }
+.video-sprout { position: absolute; left: 50%; bottom: 20%; width: 90px; height: 120px; transform: translateX(-50%); }
+.video-stem { position: absolute; left: 43px; bottom: 0; width: 5px; height: 80px; background: #9FD3A8; border-radius: 4px; transform-origin: bottom; animation: grow 5s ease-in-out infinite; }
+.video-leaf { position: absolute; width: 44px; height: 26px; background: #7FC08E; border-radius: 100% 0 100% 0; }
+.video-leaf.l { left: 2px; bottom: 52px; transform-origin: right bottom; animation: sway 3.2s ease-in-out infinite; }
+.video-leaf.r { right: 2px; bottom: 66px; border-radius: 0 100% 0 100%; transform-origin: left bottom; animation: swayR 3.2s ease-in-out infinite; }
+@keyframes grow { 0% { transform: scaleY(.25); } 40%,100% { transform: scaleY(1); } }
+@keyframes sway { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(6deg); } }
+@keyframes swayR { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(-6deg); } }
+.video-jar { position: absolute; left: 14%; bottom: 18%; width: 62px; height: 78px; border: 3px solid rgba(232,240,234,.7); border-radius: 8px 8px 14px 14px; background: rgba(232,240,234,.10); }
+.video-jar::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 6px; height: 22px; border-radius: 4px; background: repeating-linear-gradient(90deg, #D9C58A 0 4px, transparent 4px 8px); }
+.video-jar i { position: absolute; left: 50%; bottom: 26px; width: 3px; height: 26px; background: #BFE3C0; transform-origin: bottom; animation: grow 5s ease-in-out infinite .6s; }
+.video-caption { position: absolute; left: 18px; top: 16%; font-family: var(--serif); font-style: italic; color: #fff; font-size: clamp(18px, 2vw, 26px); text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.video-play { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; border: 0; background: rgba(250,247,240,.94); color: var(--forest); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,.25); transition: transform .2s; }
+.video-play:hover { transform: translate(-50%, -50%) scale(1.06); }
+.video-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.video-badge { position: absolute; top: 14px; left: 14px; background: rgba(20,51,38,.78); color: #E8F0EA; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+.video-controls { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: linear-gradient(transparent, rgba(0,0,0,.45)); color: #fff; font-size: 12.5px; font-weight: 700; }
+.video-progress { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,.3); overflow: hidden; }
+.video-progress span { display: block; height: 100%; width: 0; background: var(--terra); transition: width .3s linear; }
+.video.is-playing .video-play { opacity: 0; pointer-events: none; }
+.video-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: #CFE0D4; font-size: 14px; }
+.video-status { margin-top: 8px; color: #F0B79E; font-size: 14px; min-height: 1.4em; }
+.course-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 22px; color: #E8F0EA; }
+.course-checks li, .includes li { display: flex; gap: 10px; align-items: flex-start; }
+.check-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--terra); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; margin-top: 2px; }
+.check-dot.sage { background: #7FB08E; color: #143326; }
+.includes-label { margin-top: 24px; font-size: 13px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: #F0B79E; }
+.includes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 10px; color: #DCE8DF; font-size: 15.5px; }
+.includes .soon-tag { color: #F0B79E; border-color: #F0B79E; }
+
+.offer-card { background: var(--cream); border-radius: 22px; padding: 28px 26px; text-align: center; }
+.offer-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--terra); }
+.offer-course { margin-top: 6px; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--forest-2); }
+.offer-title { font-family: var(--serif); font-weight: 700; font-size: 28px; color: var(--forest); margin-top: 4px; }
+.offer-sub { color: var(--body); font-style: italic; font-family: var(--serif); }
+.offer-price { margin-top: 16px; padding: 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); display: grid; gap: 6px; font-size: 15px; color: var(--body); }
+.offer-price .big { font-family: var(--serif); font-size: 22px; color: var(--forest); font-weight: 700; }
+.offer-list { display: grid; gap: 8px; margin: 16px 0 18px; text-align: left; font-size: 15px; color: var(--body); }
+.offer-list li { display: flex; gap: 10px; align-items: flex-start; }
+.offer-card .button { width: 100%; }
+.offer-dest { margin-top: 10px; font-size: 13.5px; color: #6B7A72; }
+.offer-status { margin-top: 10px; font-size: 14px; color: var(--forest-2); font-weight: 700; min-height: 1.2em; }
+.ebook_alt-link { display: inline-block; margin-top: 14px; font-size: 14.5px; color: var(--forest-2); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; }
+.ebook_alt-link:hover { color: var(--terra); }
+
+/* ===== FAQ ===== */
+.faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; }
+.faq-head h2 { font-size: clamp(32px, 3.2vw, 44px); line-height: 1.08; margin-top: 12px; }
+.faq-list { display: grid; gap: 12px; }
+.faq { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 4px 20px; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 14px 0; font-weight: 800; color: var(--forest); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; color: var(--terra); }
+.faq[open] summary::after { content: "–"; }
+.faq-body { padding: 0 0 16px; color: var(--body); }
+
+/* ===== Formularios ===== */
+.form-section { background: var(--sage); padding-block: 72px; }
+.form-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+.form-copy h2 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08; margin: 12px 0 14px; }
+.form-copy p { color: var(--body); font-size: 17.5px; }
+.points { display: grid; gap: 8px; margin-top: 18px; color: var(--body); }
+.points li { display: flex; gap: 10px; align-items: center; }
+.form-panel { background: #fff; border-radius: 26px; padding: 32px 36px; box-shadow: 0 10px 26px rgba(27,67,50,.08); }
+.form-panel h3 { font-size: 24px; }
+.form-subtitle { color: var(--body); margin: 4px 0 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: block; font-weight: 800; font-size: 14px; color: var(--forest); margin-bottom: 6px; }
+input[type=text], input[type=email] { width: 100%; height: 50px; border: 1.5px solid #D5DDD6; border-radius: 12px; background: #FCFBF7; padding: 0 14px; font-size: 16px; color: var(--ink); }
+input:focus { outline: 2px solid var(--forest); outline-offset: 1px; background: #fff; }
+.field-error { color: #A6451F; font-size: 14px; margin-top: 4px; }
+.form-submit { width: 100%; margin-top: 18px; }
+.demo-note { margin-top: 12px; font-size: 13.5px; color: #6B7A72; }
+.confirmation { text-align: center; padding: 12px 0; }
+.confirmation-icon { display: inline-flex; width: 64px; height: 64px; border-radius: 50%; background: var(--sage); color: var(--forest); align-items: center; justify-content: center; margin-bottom: 10px; }
+.confirmation h3 { margin: 6px 0 8px; }
+.confirmation p { color: var(--body); }
+
+/* ===== Footer ===== */
+.closing-slogan { background: var(--cream-2); border-top: 1px solid var(--line); padding: 56px 0 52px; text-align: center; }
+.closing-course { font-size: 13px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; color: var(--terra); }
+.closing-line { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--forest); font-size: clamp(34px, 4.4vw, 56px); line-height: 1.1; margin-top: 10px; }
+.closing-pair { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--forest-2); }
+.closing-pair .strip-dot { color: var(--gold); font-style: normal; }
+.site-footer { background: var(--forest); color: #E8F0EA; padding: 32px 0 24px; }
+.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 18px; }
+.footer-logo-plate { background: var(--cream); border-radius: 18px; padding: 8px 12px; display: inline-flex; }
+.footer-logo { height: 92px; width: auto; display: block; }
+.footer-name { display: block; font-family: var(--serif); font-weight: 700; font-size: 24px; color: #fff; }
+.footer-brand p { font-size: 13px; color: #CFE0D4; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14.5px; font-weight: 700; }
+.footer-links a:hover, .footer-bottom a:hover { color: #fff; text-decoration: underline; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(232,240,234,.22); margin-top: 24px; padding-top: 16px; font-size: 13px; color: #CFE0D4; }
+.footer-bottom a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Modal ebook_alt ===== */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15,30,22,.58); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal { position: relative; background: var(--cream); border-radius: 24px; max-width: 760px; width: 100%; max-height: 90vh; overflow: auto; padding: 36px; color: var(--body); animation: faqIn .25s ease-out both; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.modal-grid { display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: center; }
+.modal .ebook-cover { max-width: 220px; padding: 24px 18px 20px 28px; }
+.modal .ebook-cover h3 { font-size: 24px; }
+.modal .ebook-cover img { width: 84px; }
+.modal h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; margin: 8px 0 12px; }
+.modal-list { display: grid; gap: 6px; margin: 12px 0 14px; font-size: 15px; }
+.modal-list li { display: flex; gap: 10px; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+.modal-quiet { background: none; border: 0; color: var(--forest-2); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; padding: 6px 4px; }
+.modal-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--forest); font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.modal-status { margin-top: 12px; font-weight: 700; color: var(--forest-2); min-height: 1.2em; }
+body.modal-open { overflow: hidden; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1040px) {
+  .wrap { padding-inline: 28px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .course-panel, .faq-grid, .form-grid, .split { grid-template-columns: 1fr; }
+  .offer-card { max-width: 460px; }
+}
+@media (max-width: 760px) {
+  :root { --bar-h: 88px; }
+  .compare-inner { flex-wrap: wrap; gap: 6px 10px; padding: 8px 14px; align-content: center; }
+  .compare-label { display: none; }
+  .compare-url { display: none; }
+  .compare-tabs { width: 100%; justify-content: space-between; }
+  .compare-tabs button { flex: 1; padding: 6px 8px; font-size: 13px; }
+  .compare-tabs .tab-long { display: none; }
+  .compare-tabs .tab-short { display: inline; }
+  .sim-exit { margin: 0 auto; font-size: 12.5px; padding: 4px 12px; }
+  .wrap { padding-inline: 20px; }
+  .section-space { padding-block: 56px; }
+  .header-inner { height: 68px; }
+  .header-logo { width: 44px; height: 44px; }
+  .brand { font-size: 20px; gap: 10px; }
+  .menu-toggle { display: inline-flex; }
+  .site-header nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--cream); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; padding: 14px 20px 18px; gap: 14px; }
+  .site-header nav.is-open { display: flex; }
+  .hero { grid-template-columns: 1fr; padding-top: 32px; padding-bottom: 44px; }
+  .hero-art { max-width: 360px; margin-inline: auto; width: 100%; }
+  .art-arch { margin-inline: auto; }
+  .cards, .course-checks, .includes, .form-row { grid-template-columns: 1fr; }
+  .course-panel { padding: 28px 20px; }
+  .offer-card { max-width: none; }
+  .form-panel { padding: 24px 20px; }
+  .modal { padding: 30px 20px 24px; }
+  .modal-grid { grid-template-columns: 1fr; }
+  .modal .ebook-cover { max-width: 170px; }
+  .seed-bridge { padding: 24px 20px 22px; }
+  .closing-slogan { padding: 44px 0 40px; }
+  .footer-top { flex-direction: column; text-align: center; }
+  .footer-brand { flex-direction: column; }
+  .footer-logo { height: 72px; }
+  .footer-links { justify-content: center; }
+  /* Regla móvil: "Volver arriba ↑" alineado a la izquierda y con aire abajo,
+     para que nunca quede tapado por un botón flotante (esquina inferior derecha). */
+  .footer-bottom { flex-direction: column; align-items: flex-start; text-align: left; padding-bottom: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* ===== Integración conversión (Mr. Wolf + Diego) ===== */
+.micro { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 14px; color: var(--forest-2); font-weight: 700; }
+.micro li { display: inline-flex; align-items: center; gap: 6px; }
+.micro li::before { content: "✓"; color: var(--terra); font-weight: 900; }
+.launch-line { margin-top: 12px; font-size: 15px; color: var(--body); }
+.launch-line b { color: var(--forest); }
+.guarantee-line { margin-top: 12px; font-size: 14px; color: var(--forest-2); display: block; text-align: center; }
+.guarantee-line::before { content: "🛡 "; font-size: 15px; }
+
+
+/* Producto en el hero (ebook) */
+.product-stage { position: relative; max-width: 500px; margin-left: auto; aspect-ratio: 1 / 1.02; border-radius: 36px; background: #EEF3EC; border: 1px solid #DCE5D8; overflow: hidden; }
+.product-stage .ebook-cover { position: absolute; left: 5%; bottom: 7%; width: 46%; max-width: none; z-index: 3; transform: rotate(-3deg); }
+.product-stage .ebook-cover h3 { font-size: clamp(20px, 2vw, 28px); }
+.product-stage .ebook-cover img { width: 62px; }
+.product-stage .ebook-cover .cover-foot { margin-top: 6px; font-size: 10px; }
+.page.peek { position: absolute; width: 40%; aspect-ratio: 3 / 4; z-index: 1; box-shadow: 0 14px 30px rgba(27,67,50,.16); font-size: 10.5px; }
+.page.peek.p1 { right: 24%; top: 6%; transform: rotate(3deg); z-index: 2; }
+.page.peek.p2 { right: 3%; top: 10%; transform: rotate(8deg); }
+.hero-photo-badge { position: absolute; right: 4%; bottom: 4%; width: 36%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 5px solid var(--cream); box-shadow: 0 12px 26px rgba(27,67,50,.18); z-index: 4; }
+.hero-photo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Páginas interiores maquetadas */
+.page { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 12px; color: var(--body); font-size: 11.5px; line-height: 1.35; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+.page .pg-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--terra); }
+.page h4 { font-family: var(--serif); color: var(--forest); font-size: 17px; line-height: 1.1; margin: 0; font-weight: 700; }
+.page table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.page td, .page th { border-bottom: 1px solid var(--line); padding: 3px 2px; text-align: left; vertical-align: top; }
+.page th { color: var(--forest); font-weight: 800; }
+.page .pg-foot { margin-top: auto; font-size: 9px; letter-spacing: 1.2px; font-weight: 800; color: #8A9A90; text-align: right; }
+.page ul.chk { display: grid; gap: 4px; }
+.page ul.chk li { display: flex; gap: 6px; align-items: flex-start; }
+.page ul.chk li::before { content: ""; width: 10px; height: 10px; border: 1.5px solid var(--forest-2); border-radius: 3px; flex: none; margin-top: 2px; }
+.page .pg-note { background: #FBEDE6; color: #8A4A2E; border-radius: 6px; padding: 5px 7px; font-size: 10px; }
+.page .pg-steps { display: grid; gap: 3px; counter-reset: st; }
+.page .pg-steps li { display: flex; gap: 6px; }
+.page .pg-steps li::before { counter-increment: st; content: counter(st); width: 15px; height: 15px; border-radius: 50%; background: var(--forest); color: #fff; font-size: 9px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+.pages-fan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: stretch; }
+.pages-fan .page { aspect-ratio: 3 / 4.1; box-shadow: 0 12px 26px rgba(27,67,50,.10); transition: transform .25s ease; font-size: 12.5px; }
+.pages-fan .page:nth-child(odd) { transform: rotate(-1.2deg); }
+.pages-fan .page:nth-child(even) { transform: rotate(1.2deg); }
+.pages-fan .page:hover { transform: translateY(-6px) rotate(0); }
+.inside-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; margin-bottom: 34px; }
+.inside-head h2 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; margin-top: 12px; }
+.inside-index { columns: 2; column-gap: 26px; font-size: 14.5px; color: var(--body); }
+.inside-index li { break-inside: avoid; padding: 3px 0 3px 18px; position: relative; }
+.inside-index li::before { content: "❧"; position: absolute; left: 0; color: var(--terra); font-size: 12px; }
+.inside-meta { margin-top: 12px; font-size: 14.5px; color: var(--forest-2); font-weight: 700; }
+.inside-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 32px; }
+
+/* Temporada */
+.season-line { display: block; position: relative; margin-top: 26px; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 16px; padding: 16px 20px 16px 58px; font-family: var(--serif); font-style: italic; font-size: clamp(18px, 1.8vw, 22px); color: var(--forest); }
+.season-line::before { content: "🌱"; font-style: normal; font-size: 24px; position: absolute; left: 20px; top: 50%; transform: translateY(-50%); }
+
+/* Bloque de precio */
+.price-section { padding-block: 72px; background: var(--sand); }
+.price-card { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; box-shadow: 0 12px 30px rgba(27,67,50,.08); }
+.price-card h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.08; margin-top: 12px; }
+.price-big { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 4vw, 50px); color: var(--forest); margin-top: 16px; }
+.price-big .ph { font-size: .55em; }
+.price-list { display: grid; gap: 8px; margin-top: 16px; color: var(--body); }
+.price-list li { display: flex; gap: 10px; align-items: flex-start; }
+.price-card .button { margin-top: 22px; }
+.anchor-line { margin-top: 14px; font-size: 15px; color: var(--body); font-style: italic; font-family: var(--serif); }
+.real-proof { display: grid; gap: 12px; }
+.real-proof figure { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+.real-proof img { display: block; width: 100%; height: 280px; object-fit: cover; }
+.real-proof figcaption { font-size: 14px; color: var(--forest-2); }
+.real-proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.real-proof-grid img { height: 200px; }
+
+/* Aviso opcional */
+.notify-toggle { display: inline-block; margin-top: 14px; background: none; border: 0; color: var(--forest-2); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; font-size: 14.5px; padding: 0; }
+.buy-status { margin-top: 10px; font-weight: 700; color: var(--forest-2); font-size: 14.5px; min-height: 1.2em; }
+
+/* Cierre con botón */
+.closing-accion { margin-bottom: 26px; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+.closing-accion h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; }
+.closing-accion .button { margin-top: 20px; }
+.closing-accion .micro { justify-content: center; }
+
+/* Bloque visible "empezar leyendo" */
+.read-alt { padding-block: 56px; background: var(--cream); }
+.read-alt-card { display: grid; grid-template-columns: 170px 1fr auto; gap: 32px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; }
+.read-alt-card .ebook-cover { max-width: 170px; padding: 18px 14px 14px 22px; }
+.read-alt-card .ebook-cover h3 { font-size: 19px; }
+.read-alt-card .ebook-cover img { width: 60px; }
+.read-alt-card h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; margin-top: 8px; }
+.read-alt-card p { margin-top: 8px; color: var(--body); }
+.read-alt-action { display: grid; gap: 6px; justify-items: center; }
+.dest-note { font-size: 12.5px; color: #6B7A72; }
+
+/* Modal: miniaturas */
+.modal-samples { display: flex; gap: 10px; margin: 12px 0 4px; }
+.modal-samples .page { width: 118px; aspect-ratio: 3 / 4; font-size: 8.5px; padding: 8px; gap: 4px; box-shadow: 0 6px 14px rgba(27,67,50,.10); }
+.modal-samples .page h4 { font-size: 12px; }
+.modal-samples .page .pg-kicker { font-size: 7.5px; }
+.modal-samples .page table, .modal-samples .page ul { font-size: 8px; }
+.modal-price { font-family: var(--serif); font-weight: 700; font-size: 24px; color: var(--forest); margin-top: 8px; }
+
+.video-accion-mobile { display: none; }
+.later-note { margin-top: 12px; color: #CFE0D4; font-size: 14.5px; }
+.modules { margin-top: 12px; color: #DCE8DF; font-size: 15px; }
+.modules summary { cursor: pointer; font-weight: 800; color: #F0B79E; }
+.modules p { margin-top: 8px; }
+.season-dark { background: rgba(255,255,255,.08); border-color: rgba(232,240,234,.25); color: #fff; }
+.season-dark b { color: #F0B79E; }
+/* Botón fijo móvil */
+.sticky-buy { display: none; }
+@media (max-width: 760px) {
+  .product-stage { margin-inline: auto; max-width: 360px; }
+  .pages-fan { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .inside-head, .price-card { grid-template-columns: 1fr; gap: 22px; }
+  .price-card { padding: 26px 20px; }
+  .inside-index { columns: 1; }
+  .read-alt-card { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 24px 20px; }
+  .video-accion-mobile { display: block; margin-top: 14px; }
+  .sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(250,247,240,.97); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(27,67,50,.10); transform: translateY(110%); transition: transform .25s ease; }
+  .sticky-buy.is-visible { transform: none; }
+  .sticky-buy .button { flex: 1; padding: 13px 18px; font-size: 16px; }
+  .sticky-buy .sticky-info { font-size: 12.5px; color: var(--forest-2); font-weight: 700; line-height: 1.25; max-width: 42%; }
+  body.sticky-on { padding-bottom: 76px; }
+  .modal .ebook-cover { max-width: 110px; padding: 14px 10px 12px 18px; }
+  .modal .ebook-cover h3 { font-size: 17px; }
+  .modal .ebook-cover img { width: 52px; }
+  .modal-samples .page { width: 92px; aspect-ratio: 3 / 2.6; }
+  .modal-samples .page .pg-foot { display: none; }
+  .modal h2 { font-size: 24px; }
+  .modal-list { margin: 8px 0 6px; }
+  .modal { padding: 22px 18px 18px; }
+  .modal-grid { gap: 14px; }
+  .modal-samples .page { width: 104px; }
+}
+body.vista-limpia .compare-bar { display: none !important; }
+body.vista-limpia .site-header { top: 0; }
+
+@media (max-width: 760px) {
+  .modal { max-height: calc(100dvh - 64px); padding: 16px 16px 14px; }
+  .modal .ebook-cover { max-width: 78px; padding: 10px 8px 8px 12px; }
+  .modal .ebook-cover h3 { font-size: 13px; }
+  .modal .ebook-cover img { width: 34px; }
+  .modal h2 { font-size: 22px; margin: 4px 0 8px; }
+  .modal-samples .page { width: 84px; aspect-ratio: 3 / 2.4; }
+  .modal-grid { gap: 8px; }
+}
+.footer-descriptor { margin-top: 4px; font-size: 13px; color: #CFE0D4; }
+
+.product-stage .ebook-cover .cover-sub { font-size: 13px; white-space: nowrap; margin-top: 8px; }
+
+.hero-whisper { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; letter-spacing: .03em; color: #8AA394; }
+.hero-title-brand .hero-leaf { width: .72em; height: .72em; display: inline-block; vertical-align: -0.06em; margin-right: .18em; color: var(--forest-2); }
+.brand-name { font-family: var(--serif); font-style: normal; font-weight: 700; color: #6B7280; }
+.footer-name.brand-name, .footer-descriptor .brand-name { color: #D1D5DB; }
+.course-landing-link { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.grow-together { background: #EEF3EC; padding-block: 72px; }
+.grow-grid { display: grid; grid-template-columns: .9fr 1.3fr; gap: 48px; align-items: center; }
+.grow-copy h2 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.06; margin: 12px 0 16px; }
+.grow-copy > p { color: var(--body); font-size: 17px; }
+.grow-points { display: grid; gap: 8px; margin-top: 18px; color: var(--body); }
+.grow-points li { padding-left: 16px; position: relative; }
+.grow-points li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--terra); }
+.solutions-section { background: var(--cream); }
+.solutions-section h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; margin: 10px 0 14px; }
+.solutions-lead { max-width: 760px; color: var(--body); font-size: 17.5px; }
+.solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+.solutions-grid article { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.kit-level { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--forest-2); }
+.solutions-grid h3 { margin: 8px 0; font-size: 22px; }
+.coming-tag { display: inline-block; margin-left: 8px; font-family: var(--sans); font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--forest-2); border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+.store-closing { margin-top: 22px; font-family: var(--serif); font-style: italic; color: var(--forest); }
+@media (max-width: 760px) { .grow-grid, .solutions-grid { grid-template-columns: 1fr; gap: 18px; } .grow-together { padding-block: 52px; } }
+
+.state-field { margin-top: 12px; display: grid; gap: 6px; }
+.state-field label { font-weight: 800; color: var(--forest); font-size: 14px; }
+.state-field label span { font-weight: 600; color: #6B7280; }
+.state-field select { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; background: #fff; color: var(--ink); }
+
+body { padding-top: var(--bar-h); }
+body.vista-limpia { padding-top: 0; }
+
+.hero-title-brand .hero-leaf { margin-right: .28em; }
+@media (max-width: 760px) { .hero-title-brand .hero-leaf { display: block; margin: 0 0 6px; } }
+.closing-course .brand-name { color: #6B7280; font-style: normal; }
+
+/* ===== Mejoras de experiencia: encabezado compacto, acordeón, aparición, carrusel, validación ===== */
+.site-header { transition: box-shadow .45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-header .header-inner { transition: height .45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-header .header-logo { transition: width .45s cubic-bezier(0.22, 1, 0.36, 1), height .45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-header.is-compact { box-shadow: 0 8px 18px rgba(27,67,50,.08); }
+.site-header.is-compact .header-inner { height: 58px; }
+.site-header.is-compact .header-logo { width: 40px; height: 40px; }
+@media (max-width: 760px) {
+  .site-header.is-compact .header-inner { height: 52px; }
+  .site-header.is-compact .header-logo { width: 34px; height: 34px; }
+}
+
+.faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq[open] .faq-body { grid-template-rows: 1fr; }
+.faq-body > .faq-inner { overflow: hidden; min-height: 0; }
+.faq summary::after { transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1); display: inline-block; }
+.faq[open] summary::after { transform: rotate(180deg); }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(0.22, 1, 0.36, 1), transform .7s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+.module-rail { display: none; }
+.module-card { background: rgba(255,255,255,.08); border: 1px solid rgba(232,240,234,.22); border-radius: 16px; padding: 16px 14px; color: #E8F0EA; }
+.module-card b { display: block; font-family: var(--serif); font-size: 20px; color: #fff; margin-bottom: 4px; }
+.module-card span { font-size: 13.5px; color: #DCE8DF; }
+@media (max-width: 760px) {
+  .pages-fan { display: flex; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 6px 2px 14px; -webkit-overflow-scrolling: touch; }
+  .pages-fan .page { flex: 0 0 74%; scroll-snap-align: start; transform: none; }
+  .modules { display: none; }
+  .course-copy { min-width: 0; max-width: 100%; } .module-rail { display: flex; width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-top: 14px; padding: 4px 2px 12px; -webkit-overflow-scrolling: touch; }
+  .module-rail .module-card { flex: 0 0 86%; width: 86%; max-width: 86%; scroll-snap-align: start; box-sizing: border-box; }
+}
+
+.field-wrap { position: relative; }
+.field-err { display: none; margin-top: 6px; font-size: 13px; color: #b5472a; font-weight: 700; }
+.field-wrap.is-invalid input, .field-wrap.is-invalid select { border-color: #b5472a; background: #fff8f6; }
+.field-wrap.is-invalid .field-err { display: block; }
+.field-wrap.is-valid input, .field-wrap.is-valid select { border-color: #2f5d3a; }
+.privacy-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; color: var(--body); font-weight: 600; }
+.privacy-check input { margin-top: 3px; accent-color: var(--forest); width: 18px; height: 18px; flex: none; }
+.privacy-check.is-invalid { color: #b5472a; }
+.privacy-note { display: block; margin-top: 4px; font-weight: 600; color: var(--forest-2); font-size: 13px; }
+.privacy-check.is-invalid .privacy-note { color: #b5472a; }
+.form-submit.is-done, .button.is-done { background: #2f5d3a; }
+.btn-check { width: 22px; height: 22px; }
+.btn-check path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 28; stroke-dashoffset: 28; animation: checkdraw .55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes checkdraw { to { stroke-dashoffset: 0; } }
+.plan-line { margin-top: 10px; color: var(--forest); font-weight: 700; }
+
+
+/* Ajuste visual 6:10: fondo blanco, jerarquia del hero, Huertos Urbanos */
+body { background: #FFFFFF; }
+.site-header, body.vista-limpia .site-header { background: #FFFFFF; }
+.hero { background: #FFFFFF; }
+.sticky-buy { background: #FFFFFF; }
+.site-header nav.is-open { background: #FFFFFF; }
+h1.hero-title-brand { font-style: normal; font-weight: 500; color: var(--forest); }
+.hero-title-brand em { font-style: normal; font-weight: 700; color: inherit; }
+.hero-title-brand .hero-leaf { display: inline-block; vertical-align: -0.12em; width: .62em; height: .62em; margin-right: .22em; }
+.brand-name, .site-header .brand-name { white-space: nowrap; font-style: normal; color: #6B7280; font-family: var(--serif); }
+.site-header .brand { font-size: 18px; }
+.huertos-urbanos { font-style: normal; font-weight: 600; color: #55B545; white-space: nowrap; }
+.footer-descriptor .huertos-urbanos, .closing-course .huertos-urbanos { font-style: normal; color: #55B545; }
+@media (max-width: 760px) {
+  h1.hero-title-brand { font-size: clamp(28px, 7.4vw, 34px); line-height: 1.12; letter-spacing: -0.6px; margin: 8px 0 14px; }
+  .hero-title-brand .hero-leaf { display: inline-block; width: .7em; height: .7em; margin: 0 .18em 0 0; vertical-align: -0.1em; }
+  .site-header .brand { font-size: 15px; gap: 8px; }
+  .site-header .brand-name { font-size: 15px; white-space: nowrap; }
+  .header-logo { width: 36px; height: 36px; }
+}
+@media (max-width: 360px) {
+  .site-header .brand-name { font-size: 14px; }
+  h1.hero-title-brand { font-size: 26px; }
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" />
+</head>
+<body data-variant="ebook">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- ===== Barra comparadora (no forma parte de la landing) ===== -->
+<div class="compare-bar" role="region" aria-label="Comparador de versiones">
+  <div class="compare-inner">
+    <span class="compare-label">Versiones</span><span class="compare-url" id="compare-url">delpatioalplato.com/tu-primer-brote</span>
+    <div class="compare-tabs" role="tablist" aria-label="Variantes de landing">
+      <button type="button" role="tab" data-go="ebook" aria-selected="true"><span class="tab-long">1 · Ebook</span><span class="tab-short">1 · Ebook</span></button>
+      <button type="button" role="tab" data-go="curso" aria-selected="false"><span class="tab-long">2 · Curso</span><span class="tab-short">2 · Curso</span></button>
+      <button type="button" role="tab" data-go="ebook_alt" aria-selected="false"><span class="tab-long">3 · Curso + Ebook</span><span class="tab-short">3 · Curso + Ebook</span></button>
+    </div>
+    <button type="button" class="sim-exit" id="sim-exit" hidden>Ver otra forma de empezar</button>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#inicio" class="brand" aria-label="Del Patio al Plato, inicio"><img class="header-logo" src="/logo_dpap_isotipo.png" alt="Isotipo de Del Patio al Plato" width="54" height="54" /><span class="brand-name">Del Patio al Plato</span></a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+    <nav id="nav-principal" aria-label="Navegación principal">
+      <a href="#beneficios" data-only="ebook">Qué incluye</a>
+      <a href="#tiempos" data-only="ebook">Tiempos</a>
+      <a href="#curso" data-only="curso ebook_alt">El curso</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#mira-por-dentro" data-only="ebook">Mira por dentro</a>
+      <a href="#curso" class="nav-btn" data-only="curso ebook_alt">Acceso Fundador</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- =====================================================================
+     VARIANTE 1 · LANDING EBOOK (mega versión inicial mediados de enero · entrada)
+     ===================================================================== -->
+<div class="variant" data-variant="ebook">
+  <section class="hero wrap" id="inicio">
+    <div class="hero-copy">
+      <h1 class="hero-title-brand"><svg class="hero-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21c0-6-3-10-8-12 1 6 4 10 8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Pequeños espacios, <em>grandes raíces</em></h1>
+      <p class="hero-subtitle">Tu primera cosecha de <b>germinados en frasco en 5–7 días</b>, explicada paso a paso.</p>
+      <p class="hero-description">Un ebook práctico para empezar a cultivar en casa <b>una parte de lo que comes</b>, aunque tengas poco espacio: un balcón, un patio, una azotea o la ventana de tu cocina. Con lo que ya tienes a la mano y <b>una revisión breve al día</b>.</p>
+      <ul class="hero-chips">
+        <li><i></i><span><b>Paso a paso</b>, con ilustraciones claras.</span></li>
+        <li><i></i><span><b>Primero la opción casera:</b> frasco, charola o maceta.</span></li>
+        <li><i></i><span><b>Tiempos reales</b> de cada cultivo.</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="button primary-button" href="#registro">Quiero mi guía →</a>
+        <a class="button secondary-button" href="#mira-por-dentro">Mira por dentro</a>
+      </div>
+      <ul class="micro"><li>Descarga inmediata</li><li>Se lee en celular</li><li>Empiezas con lo que tienes</li></ul>
+      <p class="launch-line"><b>Primera edición</b> · ~88 páginas · <span class="ph">[Precio Por confirmar]</span> MXN · Precio de primera edición hasta el <span class="ph">[Por confirmar]</span>.</p>
+    </div>
+    <div class="hero-art">
+      <div class="product-stage" aria-label="La guía y algunas de sus páginas">
+        <div class="page peek p2" aria-hidden="true"><span class="pg-kicker">Anexo A</span><h4>Calendario de siembra para México</h4><table><tr><th>Temporada</th><th>Qué sembrar</th></tr><tr><td>Todo el año</td><td>Germinados en frasco y microgreens</td></tr><tr><td>Primavera</td><td>Rábano, lechuga, jitomate cherry</td></tr><tr><td>Verano</td><td>Cilantro, cebolla de rabo</td></tr><tr><td>Otoño</td><td>Lechuga, rábano</td></tr></table><p class="pg-note">Ajusta según el clima de tu región.</p><span class="pg-foot">DEL PATIO AL PLATO</span></div>
+        <div class="page peek p1" aria-hidden="true"><span class="pg-kicker">Ficha de cultivo · Principiante</span><h4>Rábano</h4><table><tr><th>Dónde</th><td>Maceta o cajón</td></tr><tr><th>Sol</th><td>Sol directo o semisombra</td></tr><tr><th>Siembra</th><td>Directa, a poca profundidad</td></tr><tr><th>Cosecha</th><td>Cuando la raíz asoma y está firme</td></tr></table><p class="pg-note">Error común: sembrar muy junto. Deja espacio para que la raíz engorde.</p><span class="pg-foot">DEL PATIO AL PLATO</span></div>
+        <div class="ebook-cover" aria-label="Portada ilustrativa de la guía"><span class="cover-kicker">Ebook</span><h3>Mi primera cosecha en casa</h3><span class="cover-sub">Pequeños espacios, grandes raíces</span><img src="/logo_dpap_imagotipo.png" alt="" /><span class="cover-foot">DEL PATIO AL PLATO</span></div>
+        <figure class="hero-photo-badge"><img src="/fotos/foto_real_jitomates_cherry_cosecha.webp" alt="Jitomates cherry cosechados en casa" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <p class="seed-bridge">Tu próximo comienzo puede ser <em>una semilla</em></p>
+
+  <div class="manifesto-strip"><span>Menos distancia entre la tierra y tu plato.</span><span class="strip-dot">✦</span><span>La vida se cultiva.</span><span class="strip-dot">✦</span><span>Más vida en lo cotidiano.</span></div>
+
+  <section class="section-space wrap" id="beneficios">
+    <div class="section-head">
+      <p class="eyebrow">Qué te llevas</p>
+      <h2>Una guía para empezar <em>sin miedo</em></h2>
+      <p>Lectura rápida y práctica, pensada para que pases de la duda a tu primera siembra en el mismo día.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><span class="num">01</span><h3>Mira tu espacio</h3><p>Aprende a leer la luz que tienes y a elegir qué sembrar en tu balcón, patio, azotea o ventana.</p></article>
+      <article class="card"><span class="num">02</span><h3>Germinados en frasco</h3><p>El paso a paso completo, del remojo a la cosecha, para ver tus primeros germinados en <b>5–7 días</b>.</p></article>
+      <article class="card"><span class="num">03</span><h3>Microgreens en charola</h3><p>Cómo preparar la charola y el sustrato, y qué esperar en <b>7–14 días</b>.</p></article>
+      <article class="card"><span class="num">04</span><h3>Cuidado diario sencillo</h3><p>Una rutina de <b>una revisión breve al día</b> para acompañar lo que crece.</p></article>
+      <article class="card"><span class="num">05</span><h3>Manejo responsable</h3><p>Buenas prácticas de higiene, riego y <b>manejo responsable</b> de plagas desde el primer día.</p></article>
+      <article class="card"><span class="num">06</span><h3>Calendario para México</h3><p>Qué sembrar según la temporada, con tiempos claros para cada cultivo.</p></article>
+    </div>
+  </section>
+
+  <section class="section-space sand-bg" id="mira-por-dentro">
+    <div class="wrap">
+      <div class="inside-head">
+        <div>
+          <p class="eyebrow">Mira por dentro</p>
+          <h2>Mira lo que incluye <em>por dentro</em></h2>
+          <p style="margin-top:14px;color:var(--body);font-size:17.5px">Fichas de cultivo, calendario para México y listas para imprimir. Páginas de muestra maquetadas con la estructura propuesta de la guía; las páginas finales quedan <span class="ph">[Por confirmar]</span>.</p>
+          <p class="inside-meta">~88 páginas · Pensada para México · Título oficial de la guía <span class="ph">[Por confirmar]</span></p>
+        </div>
+        <div>
+          <ul class="inside-index">
+            <li>Empieza aquí: tu primer huerto en casa</li>
+            <li>Tu primera cosecha en días: microgreens y germinados</li>
+            <li>Conoce tu espacio: sol y clima</li>
+            <li>Elige tus cultivos</li>
+            <li>Macetas y sustrato ligero</li>
+            <li>Siembra paso a paso</li>
+            <li>Riego y cuidados</li>
+            <li>Fichas: rábano, lechuga y cebolla de rabo</li>
+            <li>Siguiente paso: jitomate cherry</li>
+            <li>Manejo responsable de plagas</li>
+            <li>Cosecha y lleva tu huerto al plato</li>
+            <li>Anexos: calendario, listas imprimibles y diagnóstico rápido</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pages-fan">
+        <div class="page"><span class="pg-kicker">Ficha de cultivo · Principiante</span><h4>Rábano</h4><table><tr><th>Dónde</th><td>Maceta o cajón</td></tr><tr><th>Sol</th><td>Sol directo o semisombra</td></tr><tr><th>Siembra</th><td>Directa, a poca profundidad</td></tr><tr><th>Cosecha</th><td>Cuando la raíz asoma y está firme</td></tr></table><p class="pg-note">Error común: sembrar muy junto. Deja espacio para que la raíz engorde.</p><span class="pg-foot">DEL PATIO AL PLATO</span></div>
+        <div class="page"><span class="pg-kicker">Anexo A</span><h4>Calendario de siembra para México</h4><table><tr><th>Temporada</th><th>Qué sembrar</th></tr><tr><td>Todo el año</td><td>Germinados en frasco y microgreens</td></tr><tr><td>Primavera</td><td>Rábano, lechuga, jitomate cherry</td></tr><tr><td>Verano</td><td>Cilantro, cebolla de rabo</td></tr><tr><td>Otoño</td><td>Lechuga, rábano</td></tr></table><p class="pg-note">Ajusta según el clima de tu región.</p><span class="pg-foot">DEL PATIO AL PLATO</span></div>
+        <div class="page"><span class="pg-kicker">Anexo B · Imprimible</span><h4>Lista para empezar</h4><ul class="chk"><li>Un frasco limpio con tapa de malla</li><li>Semillas para germinar</li><li>Una charola y sustrato</li><li>Agua para enjuagar</li><li>Un lugar con luz indirecta</li><li>Una revisión breve al día</li></ul><span class="pg-foot">DEL PATIO AL PLATO</span></div>
+        <div class="page"><span class="pg-kicker">Paso a paso</span><h4>Microgreens en charola</h4><ol class="pg-steps"><li>Humedece el sustrato.</li><li>Reparte las semillas.</li><li>Cubre y mantén húmedo.</li><li>Lleva a la luz cuando broten.</li><li>Cosecha en 7–14 días.</li></ol><span class="pg-foot">DEL PATIO AL PLATO</span></div>
+      </div>
+      <div class="inside-accion">
+        <a class="button primary-button" href="#registro">Quiero mi guía →</a>
+        <ul class="micro" style="margin-top:0"><li>Descarga inmediata</li><li>Se lee en celular</li><li>Empiezas con lo que tienes</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space wrap" id="tiempos">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Tiempos reales</p>
+        <h2 style="font-size:clamp(30px,3.2vw,42px);line-height:1.08;margin-top:12px">Cada cultivo tiene su tiempo; <em>aquí te lo decimos claro</em></h2>
+        <p style="margin-top:14px;color:var(--body);font-size:17.5px">Sin promesas exageradas: sabrás qué esperar y cuándo, para disfrutar el proceso a tu ritmo.</p>
+        <div class="harvest">
+          <span class="harvest-label">Primera cosecha</span>
+          <span class="harvest-chip"><span>Germinados en frasco</span><b>5–7 días</b></span>
+          <span class="harvest-chip"><span>Microgreens</span><b>7–14 días</b></span>
+          <span class="harvest-chip"><span>Cilantro</span><b>21–28 días</b></span>
+          <span class="harvest-note">Los tiempos pueden variar según la semilla, la temperatura y la luz de tu espacio.</span>
+        </div>
+        <p class="season-line">Si siembras este fin de semana, puedes ver tus primeros brotes en pocos días.</p>
+      </div>
+      <figure class="split-photo"><img src="/fotos/foto_real_maduracion_jitomates.jpg" alt="Evolución real de maduración de jitomates cosechados en casa" /></figure>
+    </div>
+  </section>
+
+  <section class="section-space wrap" id="preguntas" style="padding-top:0">
+    <div class="faq-grid">
+      <div class="faq-head"><p class="eyebrow">Preguntas frecuentes</p><h2>Resolvemos tus dudas, <em>paso a paso</em></h2></div>
+      <div class="faq-list">
+        <details class="faq" open><summary>¿Necesito comprar muchas cosas?</summary><div class="faq-body"><p>No. El ebook empieza con <b>la opción casera</b>: un frasco, una charola o una maceta que quizá ya tienes en casa.</p></div></details>
+        <details class="faq"><summary>¿Necesito experiencia previa?</summary><div class="faq-body"><p>Tampoco. Está pensado <b>desde cero</b>, con pasos cortos e ilustrados.</p></div></details>
+        <details class="faq"><summary>¿Cuánto tiempo al día necesito?</summary><div class="faq-body"><p>Con <b>una revisión breve al día</b> puedes acompañar tus germinados y revisar humedad y luz.</p></div></details>
+        <details class="faq"><summary>¿En qué formato lo recibo y cómo me llega?</summary><div class="faq-body"><p>Formato y forma de entrega <span class="ph">[Por confirmar]</span>. La idea es que puedas leerla en tu celular, tableta o computadora.</p></div></details>
+        <details class="faq"><summary>¿Y si no es para mí?</summary><div class="faq-body"><p>Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p></div></details>
+        <details class="faq"><summary>¿Necesito comprar semillas especiales?</summary><div class="faq-body"><p>No hace falta empezar con nada especial. La guía explica la <b>opción casera primero</b> y qué conviene revisar al elegir semillas.</p></div></details>
+        <details class="faq"><summary>¿Los germinados son seguros para todos?</summary><div class="faq-body"><p>Los germinados en frasco piden higiene y cuidado: usa semillas para germinar, enjuaga con frecuencia y mantén el frasco limpio. Por precaución, niñas y niños pequeños, personas mayores, embarazadas y personas con defensas bajas deberían evitar comerlos crudos. Ante cualquier duda de salud, consulta a un profesional.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="solutions-section section-space" id="soluciones">
+    <div class="wrap">
+      <p class="eyebrow"><span class="brand-name">Del Patio al Plato</span> Soluciones</p>
+      <h2><span class="brand-name">Del Patio al Plato</span> te soluciona <span class="coming-tag">Próximamente</span></h2>
+      <p class="solutions-lead">Primero aprendes a hacerlo <b>con lo que ya tienes en casa</b>: un frasco, una charola, una maceta. Cuando quieras ahorrarte vueltas, <span class="brand-name">Del Patio al Plato</span> te soluciona lo esencial para cada etapa. <b>Sin obligaciones.</b></p>
+      <div class="solutions-grid">
+        <article><p class="kit-level">Nivel 1 · Para empezar</p><h3>Kit inicial</h3><p>Germinados y microgreens: charolas, frasco con tapa de malla y semillas para tus primeras cosechas.</p></article>
+        <article><p class="kit-level">Nivel 2 · Para seguir creciendo</p><h3>Kit de insumos</h3><p>Fibra de coco, agrolita y cajón estándar de 60×60 cm, más recargas de semillas y sustratos.</p></article>
+        <article><p class="kit-level">Nivel 3 · Para dar el siguiente paso</p><h3>Kit de riego</h3><p>Riego por goteo o automatización básica e iluminación, para cuando ya tengas práctica.</p></article>
+      </div>
+      <p class="store-closing">Menos vueltas. Más tiempo para cultivar.</p>
+    </div>
+  </section>
+
+  <section class="price-section" id="registro">
+    <div class="wrap">
+      <div class="price-card">
+        <div>
+          <p class="eyebrow">Primera edición</p>
+          <h2>Tu primera cosecha,<br /><em>explicada paso a paso</em></h2>
+          <p class="price-big"><span class="ph">[Precio Por confirmar]</span> MXN</p>
+          <p class="launch-line">Precio de primera edición hasta el <span class="ph">[Por confirmar]</span>. Después, <span class="ph">[Precio Por confirmar]</span> MXN.</p>
+          <ul class="price-list">
+            <li><span class="check-dot sage">✓</span><span>Una guía completa de <b>~88 páginas</b>, pensada para México.</span></li>
+            <li><span class="check-dot sage">✓</span><span>Fichas de cultivo, calendario de siembra para México y listas imprimibles.</span></li>
+            <li><span class="check-dot sage">✓</span><span>Paso a paso de germinados en frasco (5–7 días) y microgreens (7–14 días).</span></li>
+            <li><span class="check-dot sage">✓</span><span>Manejo responsable de cuidados y plagas.</span></li>
+          </ul>
+          <p class="anchor-line">Una guía pensada para México, con tiempos reales y cuidados explicados con calma.</p>
+          <button type="button" class="button primary-button buy-btn" data-msg="Aquí se abriría la página de compra segura en delpatioalplato.com/tu-comienzo.">Quiero mi guía →</button>
+          <ul class="micro"><li>Descarga inmediata</li><li>Se lee en celular</li><li>Empiezas con lo que tienes</li></ul>
+          <p class="guarantee-line">Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p>
+          <p class="buy-status" role="status"></p>
+          <button type="button" class="notify-toggle" aria-expanded="false" aria-controls="aviso-ebook">¿Prefieres que te avisemos? Déjanos tu correo</button>
+        </div>
+        <div class="real-proof">
+          <figure><img src="/fotos/foto_real_jitomates_cherry_cosecha.webp" alt="Jitomates cherry cosechados en casa" /></figure>
+          <figcaption>Cosecha real de nuestro huerto en casa.</figcaption>
+          <div class="form-panel" id="aviso-ebook" hidden>
+            <form class="aviso-form" data-kind="ebook" novalidate>
+              <h3>Avísame el día del lanzamiento.</h3>
+              <p class="form-subtitle">Déjanos tu nombre y correo y te avisamos cuando abra la primera edición.</p>
+              <div class="form-row">
+                <div><label>Nombre</label><input type="text" name="name" autocomplete="given-name" placeholder="¿Cómo te llamas?" /></div>
+                <div><label>Correo electrónico</label><input type="email" name="email" autocomplete="email" placeholder="tu@correo.com" /></div>
+              </div>
+            <div class="state-field">
+              <label>¿En qué estado vives? <span>(opcional)</span></label>
+              <select name="estado">
+              <option value="">Elige tu estado</option>
+              <option value="Aguascalientes">Aguascalientes</option>
+              <option value="Baja California">Baja California</option>
+              <option value="Baja California Sur">Baja California Sur</option>
+              <option value="Campeche">Campeche</option>
+              <option value="Chiapas">Chiapas</option>
+              <option value="Chihuahua">Chihuahua</option>
+              <option value="Ciudad de México">Ciudad de México</option>
+              <option value="Coahuila">Coahuila</option>
+              <option value="Colima">Colima</option>
+              <option value="Durango">Durango</option>
+              <option value="Estado de México">Estado de México</option>
+              <option value="Guanajuato">Guanajuato</option>
+              <option value="Guerrero">Guerrero</option>
+              <option value="Hidalgo">Hidalgo</option>
+              <option value="Jalisco">Jalisco</option>
+              <option value="Michoacán">Michoacán</option>
+              <option value="Morelos">Morelos</option>
+              <option value="Nayarit">Nayarit</option>
+              <option value="Nuevo León">Nuevo León</option>
+              <option value="Oaxaca">Oaxaca</option>
+              <option value="Puebla">Puebla</option>
+              <option value="Querétaro">Querétaro</option>
+              <option value="Quintana Roo">Quintana Roo</option>
+              <option value="San Luis Potosí">San Luis Potosí</option>
+              <option value="Sinaloa">Sinaloa</option>
+              <option value="Sonora">Sonora</option>
+              <option value="Tabasco">Tabasco</option>
+              <option value="Tamaulipas">Tamaulipas</option>
+              <option value="Tlaxcala">Tlaxcala</option>
+              <option value="Veracruz">Veracruz</option>
+              <option value="Yucatán">Yucatán</option>
+              <option value="Zacatecas">Zacatecas</option>
+              <option value="Fuera de México">Fuera de México</option>
+              </select>
+            </div>
+              <p class="field-error" role="alert" hidden></p>
+              <button class="button forest-button form-submit" type="submit">Avísame →</button>
+            </form>
+            <div class="confirmation" role="status" hidden>
+              <span class="confirmation-icon"><svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><path d="M14 27 l8 8 l16 -18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <h3>Gracias por acercarte, <span class="conf-name"></span>.</h3>
+              <p>Te avisaremos cuando abra la primera edición.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =====================================================================
+     VARIANTES 2 y 3 · LANDING CURSO (+ ebook_alt en la 3)
+     ===================================================================== -->
+<div class="variant" data-variant="curso ebook_alt" hidden>
+  <section class="hero wrap" id="inicio">
+    <div class="hero-copy">
+      <h1 class="hero-title-brand"><svg class="hero-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21c0-6-3-10-8-12 1 6 4 10 8 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Pequeños espacios, <em>grandes raíces</em></h1>
+      <p class="hero-description">Aprende a cultivar en casa <b>una parte de lo que comes</b>, aunque tengas poco espacio. <b>Paso a paso</b>, en videos cortos y animados de 3 a 8 minutos, empezando con lo que ya tienes a la mano.</p>
+      <ul class="hero-chips">
+        <li><i></i><span><b>Desde cero,</b> aunque nunca hayas sembrado.</span></li>
+        <li><i></i><span><b>Una revisión breve al día</b> para cuidar lo que crece.</span></li>
+        <li><i></i><span><b>Tu primera cosecha en 5–7 días</b>, con germinados en frasco.</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="button primary-button" href="#curso" data-scroll-curso>Ir al curso →</a>
+        <a class="button secondary-button" href="#video">Ver el video</a>
+      </div>
+      <p class="launch-line"><b>Acceso Fundador</b> · <span class="ph">[Por confirmar]</span> MXN · Precio fundador hasta el <span class="ph">[Por confirmar]</span>.</p>
+      <ul class="micro"><li>Desde cero</li><li>A tu ritmo</li><li>Empiezas con lo que tienes</li></ul>
+    </div>
+    <div class="hero-art">
+      <div class="art-arch">
+        <span class="arch-line"></span><span class="art-sun"></span>
+        <div class="hero-logo-panel"><img class="hero-logo" src="/logo_dpap_imagotipo.png" alt="Del Patio al Plato · Huertos Urbanos &amp; Momentos Verdes" /><span class="logo-caption">HUERTOS URBANOS &amp; MOMENTOS VERDES</span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="seed-bridge">Tu próximo comienzo puede ser <em>una semilla</em></p>
+
+  <div class="manifesto-strip"><span>Menos distancia entre la tierra y tu plato.</span><span class="strip-dot">✦</span><span>La vida se cultiva.</span><span class="strip-dot">✦</span><span>Más vida en lo cotidiano.</span></div>
+
+  <section class="course-section wrap" id="curso">
+    <div class="course-panel">
+      <div class="course-copy">
+        <p class="eyebrow">El curso · Aprender haciendo</p>
+        <h2>Curso «Mi primer huerto en casa»:<br /><em>paso a paso y en animación</em></h2>
+        <p class="course-lead">Mira el video y conoce el curso por dentro: animación real, con el mismo estilo de las clases y la voz de Ignacio.</p>
+        <p class="plan-line">El camino es sencillo: mira tu espacio, germina, cuida y cosecha.</p>
+
+        <!-- Reproductor video 16:9 -->
+        <div class="video" id="video">
+          <div class="video-frame">
+            <div class="video-scene" aria-hidden="true">
+              <span class="video-sun"></span>
+              <span class="video-jar"><i></i></span>
+              <span class="video-sprout"><span class="video-stem"></span><span class="video-leaf l"></span><span class="video-leaf r"></span></span>
+              <span class="video-soil"></span>
+              <span class="video-caption">Pequeños espacios, grandes raíces.</span>
+            </div>
+            <span class="video-badge">Video de presentación · 6–8 min · Animación con voz de Ignacio</span>
+            <button type="button" class="video-play" aria-label="Reproducir el video de presentación del curso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
+            <div class="video-controls"><span class="video-time">0:00</span><span class="video-progress"><span></span></span><span>7:40</span></div>
+          </div>
+          <div class="video-meta"><span>Mira cómo es por dentro en unos 7 minutos.</span><span>Subtítulos incluidos</span></div>
+          <div class="video-accion-mobile"><a class="button primary-button" href="#oferta">Inscribirme →</a></div>
+          <p class="video-status" role="status"></p>
+        </div>
+
+        <ul class="course-checks">
+          <li><span class="check-dot">✓</span><span><b>Desde cero</b>, aunque nunca hayas sembrado.</span></li>
+          <li><span class="check-dot">✓</span><span>Para <b>balcón, patio, azotea</b> o interior.</span></li>
+          <li><span class="check-dot">✓</span><span>Primero la <b>opción casera</b>; después, si quieres, otras opciones.</span></li>
+          <li><span class="check-dot">✓</span><span>De la <b>primera pregunta</b> a la <b>primera cosecha</b>.</span></li>
+        </ul>
+        <p class="includes-label">Lo que incluye</p>
+        <ul class="includes">
+          <li><span class="check-dot sage">✓</span><span><b>92 videos animados</b> en 13 módulos.</span></li>
+          <li><span class="check-dot sage">✓</span><span><b>16 infografías «Hazlo tú»</b> y calendario de siembra para México.</span></li>
+          <li><span class="check-dot sage">✓</span><span><b>Quiz</b> para repasar lo aprendido, incluido.</span></li>
+          <li><span class="check-dot sage">✓</span><span><b>Certificado de finalización</b> incluido.</span></li>
+          <li><span class="check-dot sage">✓</span><span>Plano del cajón de 60×60 cm y guía de mitos vs. buenas prácticas.</span></li>
+          <li><span class="check-dot sage">✓</span><span>Manejo responsable de plagas y cuidados.</span></li>
+        </ul>
+        <p class="later-note">Más adelante: comunidad, app y canal de ayuda.</p>
+        <details class="modules"><summary>Ver los 13 módulos</summary><p>Nombres finales de los módulos <span class="ph">[Por confirmar]</span>. El recorrido va de tu primera pregunta a tu primera cosecha, y sigue hacia macetas y cajón.</p></details>
+        <div class="module-rail" aria-label="Los 13 módulos del curso"><article class="module-card"><b>Módulo 1</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 2</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 3</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 4</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 5</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 6</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 7</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 8</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 9</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 10</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 11</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 12</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article><article class="module-card"><b>Módulo 13</b><span>Nombre final <span class="ph">[Por confirmar]</span></span></article></div>
+        <p class="season-line season-dark">Si empiezas esta semana, puedes ver tus primeros germinados en frasco en <b>5–7 días</b>.</p>
+        <p class="course-landing-link"><a class="button secondary-button" href="/mi-primer-huerto" target="_top">Ir al curso →</a> <span class="dest-note">delpatioalplato.com/mi-primer-huerto</span></p>
+      </div>
+
+      <aside class="offer-card" id="oferta" aria-label="Acceso Fundador">
+        <p class="offer-kicker">Acceso Fundador</p>
+        <p class="offer-course">Curso «Mi primer huerto en casa»</p>
+        <p class="offer-title">Empieza hoy</p>
+        <p class="offer-sub">A tu ritmo. En tu espacio.</p>
+        <div class="offer-price">
+          <span>Precio fundador</span>
+          <span class="big"><span class="ph">[Por confirmar]</span> MXN</span>
+          <span>Precio normal: <span class="ph">[Por confirmar]</span></span>
+          <span>Precio fundador hasta el <span class="ph">[Por confirmar]</span>.</span>
+        </div>
+        <ul class="offer-list">
+          <li><span class="check-dot sage">✓</span><span>Acceso al curso en línea.</span></li>
+          <li><span class="check-dot sage">✓</span><span>Quiz y certificado incluidos.</span></li>
+          <li><span class="check-dot sage">✓</span><span>Calendario de siembra para México.</span></li>
+          <li><span class="check-dot sage">✓</span><span>16 infografías «Hazlo tú».</span></li>
+          <li><span class="check-dot sage">✓</span><span>Plano del cajón de 60×60 cm.</span></li>
+        </ul>
+        <button type="button" class="button primary-button inscripcion-btn">Inscribirme →</button>
+        <p class="guarantee-line">Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p>
+        <p class="offer-dest">Inscripción segura en <b>delpatioalplato.com/tu-comienzo</b>, donde completas tu inscripción.</p>
+        <p class="offer-status" role="status"></p>
+        <button type="button" class="ebook_alt-link" data-only="ebook_alt" hidden>¿Prefieres empezar con algo más ligero? Conoce el Ebook</button>
+      </aside>
+    </div>
+  </section>
+
+  
+
+  <section class="grow-together" id="crezcamos">
+    <div class="wrap grow-grid">
+      <div class="grow-copy">
+        <p class="eyebrow">Crezcamos juntos</p>
+        <h2>Tu próximo comienzo puede ser <em>una semilla.</em></h2>
+        <p>Estamos echando raíces. Déjanos tu <b>nombre</b> y tu <b>correo</b> y te avisamos cuando abra el curso y cuando llegue <span class="brand-name">Del Patio al Plato</span> Soluciones.</p>
+        <ul class="grow-points"><li><b>A tu ritmo.</b> En tu espacio.</li><li>Con la naturaleza de tu lado.</li></ul>
+      </div>
+      <div class="form-panel">
+        <form class="aviso-form" data-kind="fundador" novalidate>
+          <h3>Hagamos espacio para lo que viene.</h3>
+          <p class="form-subtitle">Pide tu acceso al fundador</p>
+          <div class="form-row">
+            <div><label>Nombre</label><input type="text" name="name" autocomplete="given-name" placeholder="¿Cómo te llamas?" /></div>
+            <div><label>Correo electrónico</label><input type="email" name="email" autocomplete="email" placeholder="tu@correo.com" /></div>
+          </div>
+            <div class="state-field">
+              <label>¿En qué estado vives? <span>(opcional)</span></label>
+              <select name="estado">
+              <option value="">Elige tu estado</option>
+              <option value="Aguascalientes">Aguascalientes</option>
+              <option value="Baja California">Baja California</option>
+              <option value="Baja California Sur">Baja California Sur</option>
+              <option value="Campeche">Campeche</option>
+              <option value="Chiapas">Chiapas</option>
+              <option value="Chihuahua">Chihuahua</option>
+              <option value="Ciudad de México">Ciudad de México</option>
+              <option value="Coahuila">Coahuila</option>
+              <option value="Colima">Colima</option>
+              <option value="Durango">Durango</option>
+              <option value="Estado de México">Estado de México</option>
+              <option value="Guanajuato">Guanajuato</option>
+              <option value="Guerrero">Guerrero</option>
+              <option value="Hidalgo">Hidalgo</option>
+              <option value="Jalisco">Jalisco</option>
+              <option value="Michoacán">Michoacán</option>
+              <option value="Morelos">Morelos</option>
+              <option value="Nayarit">Nayarit</option>
+              <option value="Nuevo León">Nuevo León</option>
+              <option value="Oaxaca">Oaxaca</option>
+              <option value="Puebla">Puebla</option>
+              <option value="Querétaro">Querétaro</option>
+              <option value="Quintana Roo">Quintana Roo</option>
+              <option value="San Luis Potosí">San Luis Potosí</option>
+              <option value="Sinaloa">Sinaloa</option>
+              <option value="Sonora">Sonora</option>
+              <option value="Tabasco">Tabasco</option>
+              <option value="Tamaulipas">Tamaulipas</option>
+              <option value="Tlaxcala">Tlaxcala</option>
+              <option value="Veracruz">Veracruz</option>
+              <option value="Yucatán">Yucatán</option>
+              <option value="Zacatecas">Zacatecas</option>
+              <option value="Fuera de México">Fuera de México</option>
+              </select>
+            </div>
+          <p class="field-error" role="alert" hidden></p>
+          <button class="button forest-button form-submit" type="submit">Pide tu acceso al fundador</button>
+        </form>
+        <div class="confirmation" role="status" hidden>
+          <span class="confirmation-icon"><svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><path d="M14 27 l8 8 l16 -18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <h3>Gracias por acercarte, <span class="conf-name"></span>.</h3>
+          <p>Te avisaremos cuando abra el curso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="read-alt">
+    <div class="wrap">
+      <div class="read-alt-card">
+        <div class="ebook-cover" aria-label="Portada ilustrativa de la guía"><span class="cover-kicker">Ebook</span><h3>Mi primera cosecha en casa</h3><span class="cover-sub">Pequeños espacios, grandes raíces</span><img src="/logo_dpap_imagotipo.png" alt="" /><span class="cover-foot">DEL PATIO AL PLATO</span></div>
+        <div>
+          <p class="eyebrow">Otra forma de empezar</p>
+          <h2>¿Prefieres empezar <em>leyendo</em>?</h2>
+          <p>La guía «Mi primera cosecha en casa» reúne lo esencial para tu primera cosecha de germinados en frasco en 5–7 días, paso a paso. Precio: <span class="ph">[Precio Por confirmar]</span> MXN.</p>
+        </div>
+        <div class="read-alt-action"><a class="button secondary-button" href="/tu-comienzo?producto=guia" target="_top">Quiero la guía →</a><span class="dest-note">delpatioalplato.com/semilla · delpatioalplato.com/tu-comienzo</span></div>
+      </div>
+    </div>
+  </section>
+
+<section class="section-space wrap" id="preguntas" style="padding-top:0">
+    <div class="faq-grid">
+      <div class="faq-head"><p class="eyebrow">Preguntas frecuentes</p><h2>Resolvemos tus dudas, <em>paso a paso</em></h2></div>
+      <div class="faq-list">
+        <details class="faq" open><summary>¿Necesito mucho espacio?</summary><div class="faq-body"><p>No. Puedes empezar en <b>un balcón, un patio, una azotea o la ventana de tu cocina</b>.</p></div></details>
+        <details class="faq"><summary>¿Y si nunca he sembrado?</summary><div class="faq-body"><p>El curso está hecho <b>desde cero</b>, con un camino ordenado y videos cortos de 3 a 8 minutos.</p></div></details>
+        <details class="faq"><summary>¿Cuánto tiempo al día necesito?</summary><div class="faq-body"><p>Con <b>una revisión breve al día</b> basta para cuidar lo que crece.</p></div></details>
+        <details class="faq"><summary>¿Cómo pago y cómo recibo el acceso?</summary><div class="faq-body"><p>La inscripción se completa en una <b>página de inscripción segura</b>. Ahí recibes tu acceso, el quiz y tu certificado al terminar.</p></div></details>
+        <details class="faq"><summary>¿Qué pasa si no es para mí?</summary><div class="faq-body"><p>Tienes <span class="ph">[Por confirmar]</span> días de garantía. Si no es para ti, te devolvemos tu pago.</p></div></details>
+        <details class="faq"><summary>¿Por cuánto tiempo tengo acceso?</summary><div class="faq-body"><p>Tiempo de acceso <span class="ph">[Por confirmar]</span>.</p></div></details>
+        <details class="faq"><summary>¿Los germinados son seguros para todos?</summary><div class="faq-body"><p>Los germinados en frasco piden higiene y cuidado: usa semillas para germinar, enjuaga con frecuencia y mantén el frasco limpio. Por precaución, niñas y niños pequeños, personas mayores, embarazadas y personas con defensas bajas deberían evitar comerlos crudos. Ante cualquier duda de salud, consulta a un profesional.</p></div></details>
+        <details class="faq"><summary>¿Hasta cuándo dura el precio fundador?</summary><div class="faq-body"><p>El precio fundador estará disponible hasta el <span class="ph">[Por confirmar]</span>.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="solutions-section section-space" id="soluciones">
+    <div class="wrap">
+      <p class="eyebrow"><span class="brand-name">Del Patio al Plato</span> Soluciones</p>
+      <h2><span class="brand-name">Del Patio al Plato</span> te soluciona <span class="coming-tag">Próximamente</span></h2>
+      <p class="solutions-lead">Primero aprendes a hacerlo <b>con lo que ya tienes en casa</b>: un frasco, una charola, una maceta. Cuando quieras ahorrarte vueltas, <span class="brand-name">Del Patio al Plato</span> te soluciona lo esencial para cada etapa. <b>Sin obligaciones.</b></p>
+      <div class="solutions-grid">
+        <article><p class="kit-level">Nivel 1 · Para empezar</p><h3>Kit inicial</h3><p>Germinados y microgreens: charolas, frasco con tapa de malla y semillas para tus primeras cosechas.</p></article>
+        <article><p class="kit-level">Nivel 2 · Para seguir creciendo</p><h3>Kit de insumos</h3><p>Fibra de coco, agrolita y cajón estándar de 60×60 cm, más recargas de semillas y sustratos.</p></article>
+        <article><p class="kit-level">Nivel 3 · Para dar el siguiente paso</p><h3>Kit de riego</h3><p>Riego por goteo o automatización básica e iluminación, para cuando ya tengas práctica.</p></article>
+      </div>
+      <p class="store-closing">Menos vueltas. Más tiempo para cultivar.</p>
+    </div>
+  </section>
+
+
+</div>
+
+</main>
+
+<section class="closing-slogan" aria-label="Cierre">
+  <div class="wrap">
+    <div class="closing-accion" data-only="ebook">
+      <h2>Tu primera cosecha puede empezar <em>esta semana.</em></h2>
+      <a class="button primary-button" href="#registro">Quiero mi guía →</a>
+      <ul class="micro"><li>Descarga inmediata</li><li>Se lee en celular</li><li>Empiezas con lo que tienes</li></ul>
+      <p class="guarantee-line">Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p>
+    </div>
+    <div class="closing-accion" data-only="curso ebook_alt">
+      <h2>Tu próximo comienzo puede ser <em>una semilla.</em></h2>
+      <a class="button primary-button" href="#oferta">Inscribirme →</a>
+      <p class="launch-line">Si empiezas esta semana, puedes ver tus primeros germinados en frasco en <b>5–7 días</b>.</p>
+      <p class="guarantee-line">Garantía de <span class="ph">[Por confirmar]</span> días. Si no es para ti, te devolvemos tu pago.</p>
+    </div>
+    <p class="closing-course" data-only="curso ebook_alt">Curso «Mi primer huerto en casa»</p>
+    <p class="closing-course" data-only="ebook"><span class="brand-name">Del Patio al Plato</span> · <span class="huertos-urbanos">Huertos Urbanos</span> &amp; Momentos Verdes</p>
+    <p class="closing-line">Pequeños espacios, grandes raíces</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand"><span class="footer-logo-plate"><img class="footer-logo" src="/logo_dpap_imagotipo.png" alt="Del Patio al Plato · Huertos Urbanos &amp; Momentos Verdes" /></span><div><span class="footer-name brand-name">Del Patio al Plato</span><p class="footer-descriptor"><span class="brand-name">Del Patio al Plato</span> · <span class="huertos-urbanos">Huertos Urbanos</span> &amp; Momentos Verdes</p><p>Pequeños espacios, grandes raíces</p></div></div>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="#beneficios" data-only="ebook">Qué incluye</a>
+        <a href="#curso" data-only="curso ebook_alt">El curso</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#registro" data-only="ebook">Quiero mi guía</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Del Patio al Plato · <span id="footer-url">delpatioalplato.com/tu-primer-brote</span></span><a href="#inicio" class="to-top">Volver arriba ↑</a></div>
+  </div>
+</footer>
+
+<!-- ===== Modal de ebook_alt (solo variante 3) ===== -->
+<div class="modal-backdrop" id="ebook_alt-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ebook_alt-title">
+    <button type="button" class="modal-close" aria-label="Cerrar">×</button>
+    <div class="modal-grid">
+      <div class="ebook-cover" aria-hidden="true">
+        <span class="cover-kicker">Ebook</span>
+        <h3>Mi primera cosecha en casa</h3>
+        <span class="cover-sub">Pequeños espacios, grandes raíces</span>
+        <img src="/logo_dpap_imagotipo.png" alt="" />
+        <span class="cover-foot">DEL PATIO AL PLATO</span>
+      </div>
+      <div>
+        <p class="eyebrow">Otra forma de empezar</p>
+        <h2 id="ebook_alt-title">¿Prefieres empezar con algo más ligero?</h2>
+        <p>Si prefieres empezar leyendo, el Ebook <span class="brand-name">Del Patio al Plato</span> reúne lo esencial para tu primera cosecha de <b>germinados en frasco en 5–7 días</b>, paso a paso y a tu ritmo.</p>
+        <ul class="modal-list">
+          <li><span class="check-dot sage">✓</span><span>Guía práctica e ilustrada para empezar con lo que ya tienes en casa.</span></li>
+          <li><span class="check-dot sage">✓</span><span>Tiempos claros: microgreens 7–14 días, cilantro 21–28 días.</span></li>
+        </ul>
+        <div class="modal-samples" aria-label="Dos páginas de muestra de la guía"><div class="page"><span class="pg-kicker">Ficha de cultivo · Principiante</span><h4>Rábano</h4><table><tr><th>Dónde</th><td>Maceta o cajón</td></tr><tr><th>Sol</th><td>Sol directo o semisombra</td></tr><tr><th>Siembra</th><td>Directa, a poca profundidad</td></tr><tr><th>Cosecha</th><td>Cuando la raíz asoma y está firme</td></tr></table><p class="pg-note">Error común: sembrar muy junto. Deja espacio para que la raíz engorde.</p><span class="pg-foot">DEL PATIO AL PLATO</span></div><div class="page"><span class="pg-kicker">Anexo B · Imprimible</span><h4>Lista para empezar</h4><ul class="chk"><li>Un frasco limpio con tapa de malla</li><li>Semillas para germinar</li><li>Una charola y sustrato</li><li>Agua para enjuagar</li><li>Un lugar con luz indirecta</li><li>Una revisión breve al día</li></ul><span class="pg-foot">DEL PATIO AL PLATO</span></div></div>
+        <p class="modal-price"><span class="ph">[Precio Por confirmar]</span> MXN</p>
+        <p class="dest-note">delpatioalplato.com/semilla</p>
+                <div class="modal-actions">
+          <button type="button" class="button primary-button" id="ebook_alt-accept">Quiero la guía →</button>
+          <button type="button" class="modal-quiet" id="ebook_alt-stay">Seguir viendo el curso</button>
+        </div>
+        <p class="modal-status" role="status"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Botón fijo inferior (solo móvil) -->
+<div class="sticky-buy" id="sticky-buy" aria-hidden="true">
+  <span class="sticky-info" data-only="ebook">Primera edición<br /><span class="ph">[Precio Por confirmar]</span> MXN</span>
+  <span class="sticky-info" data-only="curso ebook_alt">Acceso Fundador<br /><span class="ph">[Por confirmar]</span> MXN</span>
+  <a class="button primary-button" href="#registro" data-only="ebook">Quiero mi guía →</a>
+  <a class="button primary-button" href="#oferta" data-only="curso ebook_alt">Inscribirme →</a>
+</div>
+
+<script>
+(function () {
+  var variants = ["ebook", "curso", "ebook_alt"];
+  var current = "ebook";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".compare-tabs button"));
+  var simExit = document.getElementById("sim-exit");
+  var modal = document.getElementById("ebook_alt-modal");
+  var lastFocus = null;
+
+  function applyOnly(v) {
+    document.querySelectorAll("[data-only]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-only").split(" ").indexOf(v) === -1;
+    });
+  }
+
+  function setVariant(v, push) {
+    if (variants.indexOf(v) === -1) v = "ebook";
+    current = v;
+    document.body.setAttribute("data-variant", v);
+    document.querySelectorAll(".variant").forEach(function (sec) {
+      sec.hidden = sec.getAttribute("data-variant").split(" ").indexOf(v) === -1;
+    });
+    applyOnly(v);
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-go") === v ? "true" : "false"); });
+    simExit.hidden = v !== "ebook_alt";
+    var url = v === "ebook" ? "delpatioalplato.com/tu-primer-brote" : "delpatioalplato.com/mi-primer-huerto";
+    document.getElementById("compare-url").textContent = url;
+    document.getElementById("footer-url").textContent = url;
+    if (/[?&]ruta=semilla/.test(location.search)) { document.getElementById("footer-url").textContent = "delpatioalplato.com/semilla"; document.getElementById("compare-url").textContent = "delpatioalplato.com/semilla"; }
+    closeModal();
+    if (push) history.replaceState(null, "", "#" + v);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  tabs.forEach(function (t) { t.addEventListener("click", function () { setVariant(t.getAttribute("data-go"), true); }); });
+  window.addEventListener("hashchange", function () {
+    var h = location.hash.replace("#", "");
+    if (h === "curso" && (current === "curso" || current === "ebook_alt")) {
+      var target = document.getElementById("curso");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    setVariant(h, false);
+  });
+  document.querySelectorAll("[data-scroll-curso]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var target = document.getElementById("curso");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // Menú móvil
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("nav-principal");
+  toggle.addEventListener("click", function () {
+    var open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Cerrar" : "Menú";
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { nav.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); toggle.textContent = "Menú"; }
+  });
+
+  // Formularios simulados (variante ebook)
+  document.querySelectorAll(".aviso-form").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nameEl = form.elements.name;
+      var emailEl = form.elements.email;
+      var okName = validateField(nameEl);
+      var okEmail = validateField(emailEl);
+      var okPriv = validatePrivacy(form, true);
+      var err = form.querySelector(".field-error");
+      if (err) err.hidden = true;
+      if (!okName) { nameEl.focus(); return; }
+      if (!okEmail) { emailEl.focus(); return; }
+      if (!okPriv) { var pb = privacyBox(form); if (pb) pb.focus(); return; }
+      var name = nameEl.value.trim();
+      var btn = form.querySelector(".form-submit");
+      showCheck(btn);
+      var panel = form.parentElement;
+      var conf = panel.querySelector(".confirmation");
+      conf.querySelector(".conf-name").textContent = name.split(" ")[0];
+      setTimeout(function () {
+        form.hidden = true;
+        conf.hidden = false;
+      }, 1100);
+    });
+  });
+
+  // Reproductor video simulado
+  document.querySelectorAll(".video").forEach(function (video) {
+    var play = video.querySelector(".video-play");
+    var bar = video.querySelector(".video-progress span");
+    var time = video.querySelector(".video-time");
+    var status = video.querySelector(".video-status");
+    var timer = null, secs = 0;
+    function fmt(s) { var m = Math.floor(s / 60); var r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+    function start() {
+      video.classList.add("is-playing");
+      status.textContent = "Aquí irá el video de presentación animado con la voz de Ignacio.";
+      clearInterval(timer);
+      timer = setInterval(function () {
+        secs += 5;
+        if (secs >= 460) { secs = 460; clearInterval(timer); }
+        bar.style.width = (secs / 460 * 100) + "%";
+        time.textContent = fmt(secs);
+      }, 250);
+    }
+    play.addEventListener("click", start);
+    video.querySelector(".video-frame").addEventListener("click", function (e) {
+      if (!video.classList.contains("is-playing")) return;
+      if (e.target.closest(".video-controls") || e.target.closest(".video-play")) return;
+      video.classList.remove("is-playing"); clearInterval(timer); status.textContent = "En pausa.";
+    });
+  });
+
+  // boton inscripcion simulado
+  document.querySelectorAll(".inscripcion-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var st = btn.parentElement.querySelector(".offer-status");
+      (window.top || window).location.href = "/tu-comienzo?producto=curso";
+    });
+  });
+
+  // Modal ebook_alt
+  function openModal(trigger) {
+    if (current !== "ebook_alt") return;
+    lastFocus = trigger || document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modal.querySelector(".modal-status").textContent = "";
+    modal.querySelector(".modal-close").focus();
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  simExit.addEventListener("click", function () { openModal(simExit); });
+  document.querySelectorAll(".ebook_alt-link").forEach(function (l) { l.addEventListener("click", function () { openModal(l); }); });
+  modal.querySelector(".modal-close").addEventListener("click", closeModal);
+  modal.querySelector("#ebook_alt-stay").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+  modal.querySelector("#ebook_alt-accept").addEventListener("click", function () {
+    (window.top || window).location.href = "/semilla";
+  });
+
+  // Botones de compra de la guía (vista de trabajo)
+  document.querySelectorAll(".buy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var st = btn.parentElement.querySelector(".buy-status");
+      (window.top || window).location.href = "/tu-comienzo?producto=guia";
+    });
+  });
+  var notifyToggle = document.querySelector(".notify-toggle");
+  if (notifyToggle) notifyToggle.addEventListener("click", function () {
+    var box = document.getElementById("aviso-ebook");
+    box.hidden = !box.hidden;
+    notifyToggle.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+  });
+
+  // Botón fijo móvil: aparece al pasar el hero y se oculta al llegar al cierre o al pie
+  var sticky = document.getElementById("sticky-buy");
+  function updateSticky() {
+    if (window.innerWidth > 760 || !modal.hidden) { sticky.classList.remove("is-visible"); document.body.classList.remove("sticky-on"); sticky.setAttribute("aria-hidden", "true"); return; }
+    var active = document.querySelector('.variant:not([hidden])');
+    var hero = active ? active.querySelector(".hero") : null;
+    var footer = document.querySelector(".site-footer");
+    var pastHero = hero ? hero.getBoundingClientRect().bottom < 80 : false;
+    var nearEnd = footer ? footer.getBoundingClientRect().top < window.innerHeight - 8 : false;
+    var show = pastHero && !nearEnd;
+    sticky.classList.toggle("is-visible", show);
+    document.body.classList.toggle("sticky-on", show);
+    sticky.setAttribute("aria-hidden", show ? "false" : "true");
+  }
+  window.addEventListener("scroll", updateSticky, { passive: true });
+  window.addEventListener("resize", updateSticky);
+  sticky.addEventListener("click", function () { setTimeout(updateSticky, 50); });
+  var _open = openModal, _close = closeModal;
+  openModal = function (t) { _open(t); updateSticky(); };
+  closeModal = function () { _close(); updateSticky(); };
+
+
+  // Encabezado compacto al bajar
+  var headerEl = document.querySelector(".site-header");
+  function compactHeader() {
+    if (!headerEl) return;
+    headerEl.classList.toggle("is-compact", window.scrollY > 24);
+  }
+  window.addEventListener("scroll", compactHeader, { passive: true });
+  compactHeader();
+
+  // Acordeón suave
+  document.querySelectorAll("details.faq").forEach(function (d) {
+    var body = d.querySelector(".faq-body");
+    if (body && !body.querySelector(".faq-inner")) {
+      var inner = document.createElement("div");
+      inner.className = "faq-inner";
+      while (body.firstChild) inner.appendChild(body.firstChild);
+      body.appendChild(inner);
+    }
+    var sum = d.querySelector("summary");
+    if (!sum) return;
+    sum.addEventListener("click", function (e) {
+      e.preventDefault();
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (d.open) {
+        d.classList.add("is-closing");
+        if (reduce) { d.open = false; return; }
+        body.style.gridTemplateRows = "0fr";
+        var done = function () {
+          d.open = false;
+          body.style.gridTemplateRows = "";
+          d.classList.remove("is-closing");
+          body.removeEventListener("transitionend", done);
+        };
+        body.addEventListener("transitionend", done);
+      } else {
+        d.open = true;
+        if (reduce) return;
+        body.style.gridTemplateRows = "0fr";
+        requestAnimationFrame(function () {
+          body.style.gridTemplateRows = "1fr";
+          var clear = function () { body.style.gridTemplateRows = ""; body.removeEventListener("transitionend", clear); };
+          body.addEventListener("transitionend", clear);
+        });
+      }
+    });
+  });
+
+  // Aparición escalonada
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealTargets = document.querySelectorAll("main section, .seed-bridge, .grow-together, .read-alt, .solutions-section, .closing-slogan");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    revealTargets.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.setProperty("--reveal-delay", ((i % 4) * 70) + "ms");
+    });
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); rio.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    revealTargets.forEach(function (el) { rio.observe(el); });
+  }
+
+  // Validación inmediata
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function wrapField(el) {
+    if (!el || el.closest(".field-wrap")) return el && el.closest(".field-wrap");
+    var wrap = document.createElement("div");
+    wrap.className = "field-wrap";
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    var err = document.createElement("span");
+    err.className = "field-err";
+    err.setAttribute("aria-live", "polite");
+    wrap.appendChild(err);
+    return wrap;
+  }
+  function fieldKind(el) {
+    if (el.name === "estado") return "estado";
+    if (el.type === "email" || el.name === "email" || el.name === "correo") return "email";
+    if (el.name === "name" || el.name === "nombre") return "nombre";
+    return "";
+  }
+  function validateField(el) {
+    var kind = fieldKind(el);
+    var wrap = wrapField(el);
+    var err = wrap.querySelector(".field-err");
+    var val = (el.value || "").trim();
+    var msg = "";
+    if (kind === "nombre" && val.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, "").length < 2) msg = "Cuéntanos cómo te llamas (al menos 2 letras).";
+    if (kind === "email" && !EMAIL_RE.test(val)) msg = "Revisa tu correo, por ejemplo tu@correo.com.";
+    if (kind === "estado") {
+      wrap.classList.remove("is-invalid");
+      wrap.classList.toggle("is-valid", val.length > 0);
+      if (err) err.textContent = "";
+      return true;
+    }
+    wrap.classList.toggle("is-invalid", Boolean(msg));
+    wrap.classList.toggle("is-valid", !msg && val.length > 0);
+    if (err) err.textContent = msg;
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  }
+  function privacyBox(form) {
+    return form.querySelector(".privacy-check input");
+  }
+  function ensurePrivacy(form) {
+    if (form.querySelector(".privacy-check")) return;
+    var label = document.createElement("label");
+    label.className = "privacy-check";
+    label.innerHTML = '<input type="checkbox" name="privacidad" /> <span>He leído el Aviso de privacidad y acepto los términos.<span class="privacy-note">Para tus derechos ARCO escribe a info@delpatioalplato.com. Domicilio: Ciudad de México, México (domicilio físico para notificaciones disponible previa solicitud en info@delpatioalplato.com).</span></span>';
+    var submit = form.querySelector('[type="submit"]');
+    form.insertBefore(label, submit);
+    var err = document.createElement("span");
+    err.className = "field-err privacy-err";
+    err.setAttribute("aria-live", "polite");
+    form.insertBefore(err, submit);
+  }
+  function validatePrivacy(form, show) {
+    var box = privacyBox(form);
+    var label = form.querySelector(".privacy-check");
+    var err = form.querySelector(".privacy-err");
+    if (!box) return true;
+    var ok = box.checked;
+    if (label) label.classList.toggle("is-invalid", show && !ok);
+    if (err) {
+      err.textContent = (!ok && show) ? "Marca esta casilla para poder enviarte tu acceso." : "";
+      err.style.display = (!ok && show) ? "block" : "none";
+    }
+    return ok;
+  }
+  function showCheck(btn) {
+    if (!btn) return;
+    if (!btn.dataset.label) btn.dataset.label = btn.innerHTML;
+    btn.classList.add("is-done");
+    btn.innerHTML = '<svg class="btn-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.5"/></svg> Listo';
+  }
+  document.querySelectorAll("form.aviso-form").forEach(function (form) {
+    form.querySelectorAll("input[name='name'], input[name='email'], select[name='estado']").forEach(wrapField);
+    ensurePrivacy(form);
+    var fields = form.querySelectorAll("input[name='name'], input[name='email'], select[name='estado']");
+    fields.forEach(function (el) {
+      el.addEventListener("blur", function () { validateField(el); });
+      el.addEventListener("input", function () {
+        var wrap = el.closest(".field-wrap");
+        if (wrap && wrap.classList.contains("is-invalid")) validateField(el);
+        if (el.name === "estado") validateField(el);
+      });
+      el.addEventListener("change", function () { if (el.name === "estado") validateField(el); });
+    });
+    var box = privacyBox(form);
+    if (box) box.addEventListener("change", function () { validatePrivacy(form, !box.checked); });
+  });
+
+  var footerObs = document.querySelector(".site-footer");
+  if (footerObs && "IntersectionObserver" in window) {
+    new IntersectionObserver(function () { updateSticky(); }, { threshold: 0.01 }).observe(footerObs);
+  }
+
+  if (/[?&]vista=limpia/.test(location.search)) document.body.classList.add("vista-limpia");
+  setVariant(location.hash.replace("#", "") || "ebook", false);
+  if (/[?&]vista=limpia/.test(location.search)) { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 60); }
+  updateSticky();
+})();
+</script>
+</body>
+</html>
