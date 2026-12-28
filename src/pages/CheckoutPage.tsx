@@ -15,14 +15,14 @@ const COURSE_ITEMS = [
   <><strong>Más de 50 guías descargables</strong> y listas para imprimir.</>,
   <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
   <><strong>Acceso inmediato a todo el curso.</strong></>,
-  <><strong>Garantía de satisfacción de 30 días.</strong></>,
+  <><strong>Garantía de satisfacción de 30 días naturales</strong>, aplicable al completar el 100% del curso.</>,
 ];
 
 const GUIDE_ITEMS = [
   <>Guía digital para leer en <strong>celular, tableta o computadora</strong>.</>,
   <>Paso a paso de <strong>germinados en frasco y microgreens</strong>.</>,
   <>Fichas de cultivo, <strong>calendario para México</strong> y listas imprimibles.</>,
-  <><strong>Garantía de satisfacción de 30 días.</strong></>,
+  <><strong>Entrega inmediata</strong> del archivo digital.</>,
 ];
 
 export default function CheckoutPage({ offer }: { offer: Offer }) {
@@ -65,7 +65,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
         <h1>{isCourse ? "Mi primer huerto en casa" : "Tu Primera Cosecha"}</h1>
         <p className="checkout-lead">
           {isCourse
-            ? <>Completa tus datos para unirte a los <strong>Del Patieros</strong> del curso.</>
+            ? <>Completa tus datos para unirte a los <strong>DelPatieros</strong> del curso.</>
             : <>Completa tus datos para pedir la <strong>guía digital</strong>.</>}
         </p>
       </section>
@@ -85,13 +85,13 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
               <p className="course-price">$790 MXN</p>
               <p className="course-price-note">Precio fundador de primera apertura</p>
               <p className="course-regular">Precio regular <s>$1,290 MXN</s></p>
-              <p className="checkout-guarantee">Garantía de 30 días · Acceso inmediato a todo el curso</p>
+              <p className="checkout-guarantee">Garantía de 30 días naturales al completar el 100% del curso · Acceso inmediato</p>
             </div>
           ) : (
             <div className="checkout-price-block">
               <p className="course-price">$390 MXN</p>
               <p className="course-price-note">Precio de primera edición</p>
-              <p className="checkout-guarantee">Garantía de 30 días</p>
+              <p className="checkout-guarantee">Producto digital de descarga inmediata · Venta definitiva</p>
             </div>
           )}
           <a className="checkout-back" href={backHref}>{isCourse ? "← Volver a la página del curso" : "← Volver a la página de la guía"}</a>
@@ -101,9 +101,10 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
           <p className="eyebrow"><span /> Tus datos</p>
           <div className="form-panel checkout-form-panel">
             <WaitlistForm
-              heading={isCourse ? "Únete a los Del Patieros" : "Pide tu guía"}
+              heading={isCourse ? "Únete a los DelPatieros" : "Pide tu guía"}
               subtitle="Déjanos tu nombre y tu correo. Te avisamos con el siguiente paso."
-              submitLabel={isCourse ? "Quiero unirme a los Del Patieros" : "Quiero mi guía"}
+              submitLabel={isCourse ? "Quiero unirme a los DelPatieros" : "Quiero mi guía"}
+              termsOffer={isCourse ? "course" : "guide"}
             />
           </div>
         </article>

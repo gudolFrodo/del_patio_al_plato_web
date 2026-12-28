@@ -22,7 +22,7 @@ const includes = [
   <><strong>Fichas de cultivo</strong>, calendario para México y listas imprimibles.</>,
   <>Primero la <strong>opción casera</strong>: frasco, charola o maceta.</>,
   <><strong>Una revisión breve al día</strong> para cuidar lo que crece.</>,
-  <><strong>Garantía de 30 días</strong> si la guía no es para ti.</>,
+  <>Entrega <strong>inmediata</strong> del archivo digital.</>,
 ];
 
 const cards = [
@@ -39,7 +39,7 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "¿Necesito experiencia previa?", a: <>Tampoco. Está pensado <strong>desde cero</strong>, con pasos cortos e ilustrados.</> },
   { q: "¿Cuánto tiempo al día necesito?", a: <>Con <strong>una revisión breve al día</strong> puedes acompañar tus germinados y revisar humedad y luz.</> },
   { q: "¿En qué formato lo recibo?", a: <>La recibes en <strong>formato digital</strong>, para leerla en tu celular, tableta o computadora.</> },
-  { q: "¿Y si no es para mí?", a: <>Tienes <strong>garantía de 30 días</strong>. Si no es para ti, te devolvemos tu pago.</> },
+  { q: "¿Y si no es para mí?", a: <>La guía es un <strong>producto digital de descarga inmediata</strong>. Una vez entregado el archivo, la venta es definitiva. Los detalles están en los <a href="/terminos_de_uso"><strong>Términos de uso</strong></a>.</> },
 ];
 
 const guideVsCourseFaq: { q: string; a: ReactNode } = {
@@ -139,7 +139,7 @@ export default function EbookPage({ variant }: { variant: "cosecha" | "semilla" 
             <p className="course-price">$390 MXN</p>
             <p className="course-price-note">Precio de primera edición</p>
             <ul className="course-founder-points">
-              <li>Garantía de 30 días</li>
+              <li>Descarga inmediata</li>
               <li>Formato digital</li>
             </ul>
             <a className="button hero-primary course-checkout-link" href={CHECKOUT_GUIDE_PATH}>Quiero mi guía <ArrowRight size={18} /></a>

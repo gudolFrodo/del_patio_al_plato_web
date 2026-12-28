@@ -14,7 +14,7 @@ const COURSE_NAV = [
   { href: "#temario", label: "Las fases" },
   { href: "#preguntas", label: "FAQ" },
   { href: CONTACTO_PATH, label: "Contacto" },
-  { href: "#acceso-fundador", label: "Del Patieros", cta: true },
+  { href: "#acceso-fundador", label: "DelPatieros", cta: true },
 ];
 
 const phases = [
@@ -59,7 +59,7 @@ const faqs: { q: string; a: ReactNode; safety?: boolean }[] = [
   { q: "¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas a tu propio ritmo.</> },
   { q: "¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>microgreens de rábano, 8–12 días</strong> · <strong>cilantro, 21–28 días</strong>. Los germinados en frasco suelen verse en 5–7 días.</>, safety: true },
   { q: "¿Cuándo puedo empezar?", a: <>Tienes <strong>acceso inmediato a todo el curso</strong>, para volver a cada módulo cuando lo necesites.</> },
-  { q: "¿Qué pasa si no es para mí?", a: <>Tienes <strong>garantía de 30 días</strong>. Si el curso no es para ti, te devolvemos tu pago.</> },
+  { q: "¿Qué pasa si no es para mí?", a: <>Tienes <strong>garantía de satisfacción de 30 días naturales</strong>. Aplica cuando completes el <strong>100% del curso</strong> y solicites el reembolso en <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>. Los detalles están en los <a href="/terminos_de_uso"><strong>Términos de uso</strong></a>.</> },
 ];
 
 function CourseVideoCard() {
@@ -114,7 +114,7 @@ export default function CoursePage() {
           <h1 className="course-hero-title">Mi primer huerto en casa</h1>
           <p className="hero-description course-hero-subtitle">Cultiva tus primeros alimentos frescos en tu <strong>balcón, patio, azotea o ventana de cocina</strong> — paso a paso, con <strong>videos cortos y animados</strong> y una revisión breve al día.</p>
           <div className="hero-actions">
-            <a className="button hero-primary" href={CHECKOUT_COURSE_PATH}>Quiero unirme a los Del Patieros <ArrowRight size={18} /></a>
+            <a className="button hero-primary" href={CHECKOUT_COURSE_PATH}>Quiero unirme a los DelPatieros <ArrowRight size={18} /></a>
             <a className="button secondary-button" href="#temario">Ver las 4 fases</a>
           </div>
         </div>
@@ -160,7 +160,7 @@ export default function CoursePage() {
             </ul>
           </div>
           <div className="course-offer-founder">
-            <p className="course-kicker">Del Patieros</p>
+            <p className="course-kicker">DelPatieros</p>
             <p className="course-price">$790 MXN</p>
             <p className="course-price-note">Precio fundador de primera apertura</p>
             <p className="course-regular">Precio regular <s>$1,290 MXN</s></p>
@@ -171,9 +171,9 @@ export default function CoursePage() {
             <a className="button hero-primary course-checkout-link" href={CHECKOUT_COURSE_PATH}>Continuar a la inscripción <ArrowRight size={18} /></a>
             <div className="form-panel course-form-panel">
               <WaitlistForm
-                heading="Únete a los Del Patieros"
+                heading="Únete a los DelPatieros"
                 subtitle="Déjanos tu nombre y tu correo. Te avisamos en cuanto esté listo para ti."
-                submitLabel="Quiero unirme a los Del Patieros"
+                submitLabel="Quiero unirme a los DelPatieros"
               />
             </div>
           </div>

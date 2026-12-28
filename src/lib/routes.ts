@@ -5,6 +5,7 @@ export const LEGACY_EBOOK_PATH = "/tu_primer_brote";
 export const SEED_PATH = "/semilla";
 export const STORE_PATH = "/soluciones_dpap";
 export const CONTACTO_PATH = "/contacto";
+export const TERMINOS_PATH = "/terminos_de_uso";
 export const CHECKOUT_PATH = "/checkout";
 export const CHECKOUT_COURSE_PATH = "/checkout_curso";
 export const CHECKOUT_GUIDE_PATH = "/checkout_guia";
@@ -41,6 +42,11 @@ export function isStorePath(pathname: string) {
 
 export function isContactoPath(pathname: string) {
   return normalizePath(pathname) === CONTACTO_PATH;
+}
+
+export function isTerminosPath(pathname: string) {
+  const path = normalizePath(pathname);
+  return path === TERMINOS_PATH || path === "/terminos-de-uso";
 }
 
 export function isBestiaPath(pathname: string) {

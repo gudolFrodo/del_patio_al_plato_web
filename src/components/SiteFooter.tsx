@@ -1,7 +1,7 @@
 import { Imagotipo } from "@/components/BrandMarks";
 import { SocialLinks } from "@/components/SocialLinks";
 import type { NavLink } from "@/components/SiteHeader";
-import { CONTACTO_PATH } from "@/lib/routes";
+import { CONTACTO_PATH, TERMINOS_PATH } from "@/lib/routes";
 
 export function SiteFooter({
   links,
@@ -33,6 +33,7 @@ export function SiteFooter({
           <div className="footer-bottom-links">
             <a href={CONTACTO_PATH}>Contacto</a>
             <a href="#aviso-de-privacidad" data-privacy>Aviso de privacidad</a>
+            <a href={TERMINOS_PATH}>Términos de uso</a>
             <a href={topHref} className="to-top">Volver a la raíz ↑</a>
           </div>
         </div>

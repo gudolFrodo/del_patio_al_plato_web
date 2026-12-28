@@ -76,12 +76,12 @@ const FALLBACK_CHIPS: ChatChip[] = [
 const ANSWERS = {
   brand: {
     reply:
-      "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de Del Patieros. Si quieres sumarte desde ahora, únete a los Del Patieros. Te avisamos en cuanto esté listo para ti.",
+      "Del Patio al Plato · Huertos Urbanos & Momentos Verdes es un proyecto mexicano de huertos urbanos para departamentos, balcones, ventanas y patios pequeños. Lo fundaron Rodolfo Díaz Covarrubias Olivares y Ximena Eguiarte Van Marjweik, y al acercarte entras a nuestra comunidad de DelPatieros. Si quieres sumarte desde ahora, únete a los DelPatieros. Te avisamos en cuanto esté listo para ti.",
     cta: { label: "Escribir a la comunidad", href: CONTACTO_PATH },
   },
   course: {
     reply:
-      "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de 30 días sin letras chiquitas. Si más adelante quieres ahorrarte vueltas, visita Soluciones DPaP.",
+      "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de satisfacción de 30 días naturales aplicable al completar el 100% del curso. Si más adelante quieres ahorrarte vueltas, visita Soluciones DPaP.",
     cta: { label: "Ver el curso", href: COURSE_PATH },
   },
   ebook: {
@@ -101,12 +101,12 @@ const ANSWERS = {
   },
   guarantee: {
     reply:
-      "El curso tiene garantía total de 30 días. El acceso es 100% en línea, a tu ritmo, desde el celular o la computadora, y el pago es seguro en línea. Si el curso no es para ti, te devolvemos tu pago.",
+      "El curso «Mi primer huerto en casa» tiene garantía de satisfacción de 30 días naturales, aplicable cuando completes el 100% del curso y escribas a info@delpatioalplato.com. La guía «Tu Primera Cosecha» es un producto digital de descarga inmediata: una vez entregado el archivo, la venta es definitiva. Los detalles están en /terminos_de_uso.",
     cta: { label: "Ir a la inscripción del curso", href: CHECKOUT_COURSE_PATH },
   },
   contact: {
     reply:
-      `Con gusto te acompaño. Si tu duda es muy específica, técnica de tu planta o de soporte, escríbenos a ${INFO_EMAIL}. Para temas de la comunidad de Del Patieros, el correo es ${DEL_PATIEROS_EMAIL}.`,
+      `Con gusto te acompaño. Si tu duda es muy específica, técnica de tu planta o de soporte, escríbenos a ${INFO_EMAIL}. Para temas de la comunidad de DelPatieros, el correo es ${DEL_PATIEROS_EMAIL}.`,
     cta: { label: "Escribir a soporte", href: `mailto:${INFO_EMAIL}` },
   },
   fallback: {
@@ -126,7 +126,7 @@ const QUICK_TOPICS: QuickTopic[] = [
 
 function matchReply(input: string): ChatAnswer {
   const q = input.toLowerCase();
-  if (/del patieros|patiero|comunidad|qui[eé]nes somos|qui[eé]n(es)? (son|fund)|fundador|rodolfo|ximena|qu[eé] es del patio|momentos verdes|huertos urbanos/.test(q)) {
+  if (/delpatieros|del patieros|patiero|comunidad|qui[eé]nes somos|qui[eé]n(es)? (son|fund)|fundador|rodolfo|ximena|qu[eé] es del patio|momentos verdes|huertos urbanos/.test(q)) {
     return ANSWERS.brand;
   }
   if (/delpatieros@|patiero@|comunidad de (del )?patieros/.test(q)) {
@@ -153,7 +153,7 @@ function matchReply(input: string): ChatAnswer {
   if (/precio|costo|cuesta/.test(q)) {
     return {
       reply:
-        "El curso «Mi primer huerto en casa» está en $790 MXN de lanzamiento (regular $1,290 MXN). La guía «Tu Primera Cosecha» está en $390 MXN de lanzamiento provisional. Ambos tienen garantía de 30 días.",
+        "El curso «Mi primer huerto en casa» está en $790 MXN de lanzamiento (regular $1,290 MXN), con garantía de 30 días naturales al completar el 100% del curso. La guía «Tu Primera Cosecha» está en $390 MXN de lanzamiento provisional y, por ser de descarga inmediata, su venta es definitiva.",
       chips: [
         { label: "Curso «Mi primer huerto en casa»" },
         { label: "Guía «Tu Primera Cosecha»" },

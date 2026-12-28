@@ -9,7 +9,7 @@ import {
 export type NavChild = { href: string; label: string; subtitle?: string };
 export type NavLink = { href: string; label: string; cta?: boolean; children?: NavChild[] };
 
-const DEL_PATIEROS_LABEL = "Del Patieros";
+const DEL_PATIEROS_LABEL = "DelPatieros";
 
 function isDelPatierosLink(link: NavLink) {
   return link.label === DEL_PATIEROS_LABEL;
@@ -196,7 +196,7 @@ function DelPatierosBadge({ href }: { href: string }) {
           className="del-patieros-info"
           aria-expanded={open}
           aria-controls={popoverId}
-          aria-label="Quiénes son los Del Patieros"
+          aria-label="Quiénes son los DelPatieros"
           onFocus={(event) => {
             if (event.currentTarget.matches(":focus-visible")) openNow();
           }}
@@ -216,8 +216,8 @@ function DelPatierosBadge({ href }: { href: string }) {
         aria-labelledby={`${popoverId}-title`}
         aria-hidden={!open}
       >
-        <p className="del-patieros-pop-kicker" id={`${popoverId}-title`}>¿Quiénes son los Del Patieros?</p>
-        <p className="del-patieros-pop-body">Estamos abriendo nuestra generación de lanzamiento para los primeros huertistas de Del Patio al Plato, los primeros Del Patieros.</p>
+        <p className="del-patieros-pop-kicker" id={`${popoverId}-title`}>¿Quiénes son los DelPatieros?</p>
+        <p className="del-patieros-pop-body">Estamos abriendo nuestra generación de lanzamiento para los primeros huertistas de Del Patio al Plato, los primeros DelPatieros.</p>
         <a className="del-patieros-pop-cta" href={href} tabIndex={open ? 0 : -1}>Apartar mi lugar →</a>
       </div>
     </div>

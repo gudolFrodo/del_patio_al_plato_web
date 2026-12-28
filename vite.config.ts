@@ -17,6 +17,7 @@ const SPA_ROUTES = [
   "tu_comienzo",
   "soluciones_dpap",
   "la_bestia",
+  "terminos_de_uso",
 ];
 
 function isSpaRoute(url: string) {
