@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { ArrowRight, Sprout, Leaf, Sun, Heart, Users, ShoppingBag, Droplets, Check, Plus, Minus } from "lucide-react";
 import { COURSE_URL } from "@/lib/course-link";
-import { EBOOK_PATH, STORE_PATH, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
+import { BESTIA_PATH, EBOOK_PATH, STORE_PATH, isBestiaPath, isCourseCheckoutPath, isCoursePath, isEbookPath, isGuideCheckoutPath, isLegacyEbookPath, isStorePath } from "@/lib/routes";
 import { STORE_KITS, kitHref } from "@/lib/store";
 import { EbookCover } from "@/components/EbookCover";
 import { GardenChatWidget } from "@/components/GardenChatWidget";
@@ -15,6 +15,7 @@ import { usePageChrome } from "@/hooks/usePageChrome";
 import CheckoutPage from "@/pages/CheckoutPage";
 import CoursePage from "@/pages/CoursePage";
 import EbookPage from "@/pages/EbookPage";
+import LaBestiaPage from "@/pages/LaBestiaPage";
 import StorePage from "@/pages/StorePage";
 
 const pillars = [
@@ -125,15 +126,22 @@ function HomePage() {
       <div className="manifesto-strip"><span>Menos distancia entre un huerto y tu plato.</span><span className="strip-dot">✦</span><span>La vida se cultiva.</span><span className="strip-dot">✦</span><span>Más vida en lo cotidiano.</span></div>
 
       <section id="acceso-fundador" className="waitlist-section">
-        <div className="wrap waitlist-close">
-          <div className="waitlist-copy reveal">
+        <div className="wrap">
+          <div className="waitlist-intro reveal">
             <p className="eyebrow">Primeros Patieros</p>
-            <h2>Tu próximo comienzo puede ser <em>una semilla.</em></h2>
-            <p>Estamos echando raíces. Déjanos tu <strong>nombre</strong> y tu <strong>correo</strong> para sumarte a nuestra comunidad de <strong>patieros</strong>: te avisamos en cuanto esté listo para ti y cuando llegue <strong>Soluciones DPaP</strong>.</p>
-            <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
           </div>
-          <div className="form-panel reveal">
-            <WaitlistForm heading="Tus datos" />
+          <div className="waitlist-grid">
+            <div className="waitlist-copy reveal">
+              <p className="eyebrow">Crezcamos juntos</p>
+              <p>Estamos echando raíces con el curso y <strong>Soluciones DPaP</strong>. Súmate a nuestra comunidad de <strong>patieros</strong> y te avisamos en cuanto todo esté listo para ti.</p>
+              <ul className="waitlist-points"><li><i /><span><strong>A tu ritmo.</strong> En tu espacio.</span></li><li><i /><span>Con la naturaleza de tu lado.</span></li></ul>
+            </div>
+            <div className="form-panel reveal">
+              <WaitlistForm
+                heading="Acompáñanos desde el inicio"
+                subtitle="Te escribimos solo cuando abramos puertas y cuando llegue Soluciones DPaP."
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -174,12 +182,16 @@ function HomePage() {
           <p className="pillars-badge">Los 5 pilares de Del Patio al Plato</p>
           <div className="pillars">{pillars.map(({ icon: Icon, title, text }, i) => <article className="pillar reveal" style={{ transitionDelay: `${i * 70}ms` }} key={title}><div className="pillar-top"><span className="pillar-icon"><Icon size={24} strokeWidth={1.5} /></span><span className="pillar-num">0{i + 1}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div>
           <p className="story-closing">Una semilla pequeña. Una manera distinta de vivir. <Sprout size={22} strokeWidth={1.3} /></p>
+          <p className="story-more">
+            <a href={BESTIA_PATH}>Conocer más <ArrowRight size={16} /></a>
+          </p>
         </div>
       </section>
 
       <section className="method-section wrap" id="como-funciona">
         <div className="method-panel reveal">
-          <p className="method-support">Cultiva tus propios alimentos en espacios pequeños, <strong>sin miedo</strong>.</p>
+          <p className="method-support">Cultiva tus propios alimentos en espacios pequeños.</p>
+          <p className="method-seed">Tu próximo comienzo puede ser <em>una semilla.</em></p>
           <div className="method-head">
             <div className="method-head-copy">
               <p className="eyebrow">Cómo funciona</p>
@@ -253,6 +265,7 @@ export default function App() {
     const path = window.location.pathname;
     if (isCoursePath(path)) return <CoursePage />;
     if (isStorePath(path)) return <StorePage />;
+    if (isBestiaPath(path)) return <LaBestiaPage />;
     if (isLegacyEbookPath(path)) {
       window.location.replace(`${EBOOK_PATH}${window.location.search}${window.location.hash}`);
       return null;
