@@ -11,9 +11,9 @@ type Offer = "course" | "guide";
 
 const COURSE_ITEMS = [
   "92 videos animados cortos, de 3 a 8 minutos, en 13 módulos.",
-  "53 guías descargables y listas para imprimir.",
+  "Más de 50 guías descargables y listas para imprimir.",
   "Repasos prácticos, 13 insignias de avance y certificado.",
-  "Acceso de por vida.",
+  "Acceso inmediato a todo el curso.",
   "Garantía de satisfacción de 30 días.",
 ];
 
@@ -82,7 +82,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
               <p className="course-price">$790 MXN</p>
               <p className="course-price-note">Precio fundador de primera apertura</p>
               <p className="course-regular">Precio regular <s>$1,290 MXN</s></p>
-              <p className="checkout-guarantee">Garantía de 30 días · Acceso de por vida</p>
+              <p className="checkout-guarantee">Garantía de 30 días · Acceso inmediato a todo el curso</p>
             </div>
           ) : (
             <div className="checkout-price-block">

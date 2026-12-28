@@ -87,9 +87,17 @@ function matchReply(input: string): { reply: string; cta?: { label: string; href
   };
 }
 
+function onCoursePage() {
+  return typeof window !== "undefined" && window.location.pathname.includes("mi_primer_huerto");
+}
+
+function courseSafeReply(reply: string) {
+  if (!onCoursePage()) return reply;
+  return reply.replaceAll("acceso de por vida", "acceso inmediato a todo el curso");
+}
+
 function resolveChatHref(href: string) {
-  const onCourse = typeof window !== "undefined" && window.location.pathname.includes("mi_primer_huerto");
-  if (!onCourse) return href;
+  if (!onCoursePage()) return href;
   if (href === "#curso") return "#temario";
   if (href === "#como-funciona" || href === "#soluciones") return `/${href}`;
   return href;
@@ -280,7 +288,7 @@ export function GardenChatWidget() {
     setMessages((prev) => [
       ...prev,
       { id: now, from: "user", text: topic.label },
-      { id: now + 1, from: "bot", text: topic.reply, cta: topic.cta },
+      { id: now + 1, from: "bot", text: courseSafeReply(topic.reply), cta: topic.cta },
     ]);
   };
 
@@ -293,7 +301,7 @@ export function GardenChatWidget() {
     setMessages((prev) => [
       ...prev,
       { id: now, from: "user", text: trimmed },
-      { id: now + 1, from: "bot", text: reply, cta },
+      { id: now + 1, from: "bot", text: courseSafeReply(reply), cta },
     ]);
     setInput("");
   };
