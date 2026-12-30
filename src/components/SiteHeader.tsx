@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { ChevronDown, Info } from "lucide-react";
 import { Isotipo } from "@/components/BrandMarks";
 import { HeaderPrefs } from "@/components/header_prefs";
@@ -248,10 +248,35 @@ export function SiteHeader({
   actions?: ReactNode;
   delPatierosHref?: string;
 }) {
-  const { t } = usePreferencias();
+  const { t, idioma } = usePreferencias();
   const cohortLink = links.find(isDelPatierosLink);
   const navLinks = links.filter((link) => !isDelPatierosLink(link));
   const href = delPatierosHref ?? cohortLink?.href ?? defaultDelPatierosHref();
+  const navRef = useRef<HTMLElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const button = menuToggleRef.current;
+    if (!nav || !button) return;
+
+    const syncMenuAlign = () => {
+      const compactMenu = window.matchMedia("(max-width: 1220px)").matches;
+      if (!menuOpen || !compactMenu) {
+        nav.style.paddingRight = "";
+        return;
+      }
+      const inset = document.documentElement.clientWidth - button.getBoundingClientRect().right;
+      nav.style.paddingRight = `${Math.max(0, inset)}px`;
+    };
+
+    syncMenuAlign();
+    window.addEventListener("resize", syncMenuAlign);
+    return () => {
+      window.removeEventListener("resize", syncMenuAlign);
+      nav.style.paddingRight = "";
+    };
+  }, [menuOpen, idioma]);
 
   return (
     <header className={`site-header${compact ? " is-compact" : ""}`}>
@@ -261,6 +286,7 @@ export function SiteHeader({
           <span className="header-brand-clip"><span className="brand-name header-brand-name">Del Patio al Plato</span></span>
         </a>
         <nav
+          ref={navRef}
           id="nav-principal"
           aria-label={t("Navegación principal", "Main navigation")}
           className={menuOpen ? "is-open" : ""}
@@ -277,7 +303,7 @@ export function SiteHeader({
         <div className="header-tools">
           <DelPatierosBadge href={href} />
           {actions}
-          <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav-principal" onClick={onToggleMenu}>
+          <button ref={menuToggleRef} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav-principal" onClick={onToggleMenu}>
             {menuOpen ? t("Cerrar", "Close") : t("Menú", "Menu")}
           </button>
           <HeaderPrefs />
