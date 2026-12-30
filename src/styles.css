@@ -470,13 +470,15 @@ img.footer-logo { display: block; width: auto; height: 112px; max-width: none; a
   .brand:hover .header-brand-name,
   .brand:focus-visible .header-brand-name { opacity: 1; visibility: visible; transform: none; }
   .header-brand-name, .brand .brand-name { font-size: 16px; }
-  .site-header nav { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-left: 0; background: #FFFFFF; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 12px 20px 18px; gap: 6px; }
+  .site-header nav { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-left: 0; background: #FFFFFF; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 12px 20px 18px; gap: 6px; text-align: right; }
   .site-header nav.is-open { display: flex; }
-  .site-header nav a { padding: 10px 4px; }
-  .nav-dropdown { width: 100%; }
-  .nav-dropdown-trigger { width: 100%; justify-content: space-between; padding: 10px 4px; }
-  .nav-dropdown-menu { position: static; min-width: 0; margin: 0 0 4px; padding: 4px 0 6px 12px; border: 0; border-radius: 0; box-shadow: none; background: transparent; opacity: 1; visibility: visible; transform: none; pointer-events: auto; display: none; }
+  .site-header nav a { padding: 10px 4px; text-align: right; }
+  .nav-dropdown { width: 100%; text-align: right; }
+  .nav-dropdown-trigger { width: 100%; justify-content: flex-start; flex-direction: row-reverse; padding: 10px 4px; text-align: right; }
+  .site-header nav .nav-cta { text-align: right; }
+  .nav-dropdown-menu { position: static; min-width: 0; margin: 0 0 4px; padding: 4px 0 6px; border: 0; border-radius: 0; box-shadow: none; background: transparent; opacity: 1; visibility: visible; transform: none; pointer-events: auto; display: none; text-align: right; }
   .nav-dropdown.is-open .nav-dropdown-menu { display: grid; }
+  .nav-dropdown-menu a { text-align: right; }
   .del-patieros-pop { position: fixed; top: 76px; left: 12px; right: 12px; width: auto; }
 }
 @media (max-width: 1220px) {
@@ -539,15 +541,15 @@ img.footer-logo { display: block; width: auto; height: 112px; max-width: none; a
   html[data-theme="dark"] body.is-store .brand:hover .header-brand-clip,
   html[data-theme="dark"] body.is-store .brand:focus-visible .header-brand-clip { margin-left: 8px; }
   body.is-store .del-patieros-pop { top: 72px; }
-  .site-header nav { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-left: 0; background: #FFFFFF; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 12px 20px 18px; gap: 6px; }
+  .site-header nav { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-left: 0; background: #FFFFFF; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 12px 20px 18px; gap: 6px; text-align: right; }
   .site-header nav.is-open { display: flex; }
-  .site-header nav a { padding: 10px 4px; }
-  .site-header nav .nav-cta { text-align: center; margin-top: 6px; }
-  .nav-dropdown { width: 100%; }
-  .nav-dropdown-trigger { width: 100%; justify-content: space-between; padding: 10px 4px; }
-  .nav-dropdown-menu { position: static; min-width: 0; margin: 0 0 4px; padding: 4px 0 6px 12px; border: 0; border-radius: 0; box-shadow: none; background: transparent; opacity: 1; visibility: visible; transform: none; pointer-events: auto; display: none; }
+  .site-header nav a { padding: 10px 4px; text-align: right; }
+  .site-header nav .nav-cta { text-align: right; margin-top: 6px; }
+  .nav-dropdown { width: 100%; text-align: right; }
+  .nav-dropdown-trigger { width: 100%; justify-content: flex-start; flex-direction: row-reverse; padding: 10px 4px; text-align: right; }
+  .nav-dropdown-menu { position: static; min-width: 0; margin: 0 0 4px; padding: 4px 0 6px; border: 0; border-radius: 0; box-shadow: none; background: transparent; opacity: 1; visibility: visible; transform: none; pointer-events: auto; display: none; text-align: right; }
   .nav-dropdown.is-open .nav-dropdown-menu { display: grid; }
-  .nav-dropdown-menu a { padding: 8px 4px; }
+  .nav-dropdown-menu a { padding: 8px 4px; text-align: right; }
   body.is-store .del-patieros-link { padding-inline: 10px 2px; font-size: 12px; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 16px; padding-bottom: 40px; }
   .hero-eyebrow { margin-bottom: 18px; font-size: 15px; gap: 8px; }
