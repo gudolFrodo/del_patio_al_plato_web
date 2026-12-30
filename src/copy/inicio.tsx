@@ -95,7 +95,7 @@ export function homeCourseIncludes(idioma: IdiomaSitio): ReactNode[] {
       <><strong>20 “Do it yourself” infographics + 1 extra guide</strong> and the planting calendar for Mexico.</>,
       <><strong>Plan for the 60×60 cm box</strong> for balcony, patio, or rooftop.</>,
       <><strong>Guide to myths and good practices.</strong></>,
-      <><strong>Practical reviews, 13 progress badges, and a certificate.</strong></>,
+      <><strong>Practical reviews, 13 badges to get there step by step, and a certificate.</strong></>,
       <><strong>Community</strong> to share your harvests.</>,
     ];
   }
@@ -105,7 +105,7 @@ export function homeCourseIncludes(idioma: IdiomaSitio): ReactNode[] {
     <><strong>20 infografías «Hazlo tú» + 1 guía extra</strong> y el calendario de siembra para México.</>,
     <><strong>Plano del cajón de 60×60 cm</strong> para balcón, patio o azotea.</>,
     <><strong>Guía de mitos vs. buenas prácticas.</strong></>,
-    <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
+    <><strong>Repasos prácticos, 13 insignias para lograrlo paso a paso y certificado.</strong></>,
     <><strong>Comunidad</strong> para compartir tus cosechas.</>,
   ];
 }

@@ -91,7 +91,7 @@ export default function TerminosPage() {
               <h2>4. Payment and refund policy</h2>
               <p>Payments are made in the amounts published at the time of enrollment. Keep your receipt and the email you registered with.</p>
               <h3>Digital course My first home garden</h3>
-              <p>For the digital course <strong>My first home garden</strong>, purchased at <a href={CHECKOUT_COURSE_PATH}>/checkout_curso</a>, a satisfaction guarantee of <strong>30 calendar days</strong> applies from the purchase. This guarantee applies <strong>only when the buyer shows they completed 100% of the course</strong> and requests the refund by writing to <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>.</p>
+              <p>For the digital course <strong>My first home garden</strong>, purchased at <a href={CHECKOUT_COURSE_PATH}>/checkout_curso</a>, a satisfaction guarantee of <strong>30 calendar days</strong> applies from the purchase. This guarantee applies <strong>only when the buyer shows they completed the course's Essential Path (its 62 essential videos; the 30 complementary videos are optional)</strong> and requests the refund by writing to <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>.</p>
               <h3>Digital guide Your First Harvest</h3>
               <p>The digital guide <strong>Your First Harvest</strong>, purchased at <a href={CHECKOUT_GUIDE_PATH}>/checkout_guia</a>, is a <strong>downloadable digital product with immediate delivery</strong>. Because of that nature, <strong>all sales are final and non-refundable</strong> once the file is delivered.</p>
             </section>
@@ -141,7 +141,7 @@ export default function TerminosPage() {
               <h2>4. Política de pagos y reembolsos</h2>
               <p>Los pagos se realizan en los montos publicados al momento de la inscripción. Conserva tu comprobante y el correo con el que te registraste.</p>
               <h3>Curso digital Mi primer huerto en casa</h3>
-              <p>Para el curso digital <strong>Mi primer huerto en casa</strong>, contratado en <a href={CHECKOUT_COURSE_PATH}>/checkout_curso</a>, aplica una garantía de satisfacción de <strong>30 días naturales</strong> a partir de la compra. Esta garantía es aplicable <strong>únicamente cuando el comprador acredite haber completado el 100% del curso</strong> y solicite el reembolso escribiendo a <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>.</p>
+              <p>Para el curso digital <strong>Mi primer huerto en casa</strong>, contratado en <a href={CHECKOUT_COURSE_PATH}>/checkout_curso</a>, aplica una garantía de satisfacción de <strong>30 días naturales</strong> a partir de la compra. Esta garantía es aplicable <strong>únicamente cuando el comprador acredite haber completado la Ruta esencial del curso (sus 62 videos esenciales; los 30 videos complementarios son opcionales)</strong> y solicite el reembolso escribiendo a <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>.</p>
               <h3>Guía digital Tu Primera Cosecha</h3>
               <p>La guía digital <strong>Tu Primera Cosecha</strong>, contratada en <a href={CHECKOUT_GUIDE_PATH}>/checkout_guia</a>, es un <strong>producto digital descargable con entrega inmediata</strong>. Por esa naturaleza, <strong>todas las ventas son definitivas y no reembolsables</strong> una vez entregado el archivo.</p>
             </section>
