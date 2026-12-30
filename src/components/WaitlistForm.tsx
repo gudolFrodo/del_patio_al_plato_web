@@ -138,7 +138,7 @@ export function WaitlistForm({
             />
             <span>
               {termsOffer === "course" ? (
-                <>{t("He leído y acepto los ", "I have read and accept the ")}<a href={TERMINOS_PATH} onClick={(event) => event.stopPropagation()}>{t("Términos de uso", "Terms of use")}</a>{t(", incluida la política de garantía de 30 días (aplicable al completar el 100% del curso).", ", including the 30-day guarantee policy (available after completing 100% of the course).")}</>
+                <>{t("He leído y acepto los ", "I have read and accept the ")}<a href={TERMINOS_PATH} onClick={(event) => event.stopPropagation()}>{t("Términos de uso", "Terms of use")}</a>{t(", incluida la política de garantía de 30 días (aplicable al completar la Ruta esencial del curso (62 videos)).", ", including the 30-day guarantee policy (available after completing the course's Essential Path (62 videos)).")}</>
               ) : (
                 <>{t("He leído y acepto los ", "I have read and accept the ")}<a href={TERMINOS_PATH} onClick={(event) => event.stopPropagation()}>{t("Términos de uso", "Terms of use")}</a>{t(" y entiendo que al ser una guía digital de descarga inmediata no aplica reembolso.", " and I understand that this digital guide is delivered immediately, so refunds do not apply.")}</>
               )}

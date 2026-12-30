@@ -35,7 +35,8 @@ export function courseIncludes(idioma: IdiomaSitio): ReactNode[] {
     return [
       <><strong>92 short animated videos</strong> in 13 modules.</>,
       <><strong>More than 50 downloadable guides</strong>, ready to print.</>,
-      <><strong>Practical reviews, 13 progress badges, and a certificate.</strong></>,
+      <><strong>Practical reviews, 13 badges to get there step by step, and a certificate.</strong></>,
+      <><strong>Diario de tu Huerto (PDF journal) to log your sowing, watering and harvests and see your garden's real progress.</strong></>,
       <><strong>Immediate access to the full course</strong>, at your pace and in your space.</>,
       <><strong>30-day satisfaction guarantee.</strong></>,
       <>Optional guidance with <strong>Soluciones DPaP</strong>.</>,
@@ -44,7 +45,8 @@ export function courseIncludes(idioma: IdiomaSitio): ReactNode[] {
   return [
     <><strong>92 videos animados cortos</strong> en 13 módulos.</>,
     <><strong>Más de 50 guías descargables</strong> y listas para imprimir.</>,
-    <><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>,
+    <><strong>Repasos prácticos, 13 insignias para lograrlo paso a paso y certificado.</strong></>,
+    <><strong>Diario de tu Huerto en PDF, para anotar tus siembras, riegos y cosechas y ver el avance real de tu huerto.</strong></>,
     <><strong>Acceso inmediato a todo el curso</strong>, a tu ritmo y en tu espacio.</>,
     <><strong>Garantía de satisfacción de 30 días.</strong></>,
     <>Orientación opcional con <strong>Soluciones DPaP</strong>.</>,
@@ -59,7 +61,7 @@ export function courseFaqs(idioma: IdiomaSitio): { q: string; a: ReactNode; safe
       { q: "How much time does it take each day?", a: <>A <strong>brief daily check</strong> is enough. Each video is <strong>short</strong>, so you move at your own pace.</> },
       { q: "How soon will I see my first harvest?", a: <>It depends on the crop: <strong>radish microgreens, 8–12 days</strong> · <strong>cilantro, 21–28 days</strong>. Jar sprouts usually appear in 5–7 days.</>, safety: true },
       { q: "When can I start?", a: <>You have <strong>immediate access to the full course</strong>, so you can return to each module when you need it.</> },
-      { q: "What if it is not for me?", a: <>You have a <strong>30-calendar-day satisfaction guarantee</strong>. It applies when you complete <strong>100% of the course</strong> and request the refund at <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>. Details are in the <a href="/terminos_de_uso"><strong>Terms of use</strong></a>.</> },
+      { q: "What if it is not for me?", a: <>You have a <strong>30-calendar-day satisfaction guarantee</strong>. It applies when you complete <strong>the course's Essential Path (62 videos)</strong> and request the refund at <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>. Details are in the <a href="/terminos_de_uso"><strong>Terms of use</strong></a>.</> },
     ];
   }
   return [
@@ -68,6 +70,6 @@ export function courseFaqs(idioma: IdiomaSitio): { q: string; a: ReactNode; safe
     { q: "¿Cuánto tiempo me toma al día?", a: <>Con <strong>una revisión breve al día</strong> basta. Cada video es <strong>corto</strong>, así que avanzas a tu propio ritmo.</> },
     { q: "¿En cuánto tiempo veo mi primera cosecha?", a: <>Depende del cultivo: <strong>microgreens de rábano, 8–12 días</strong> · <strong>cilantro, 21–28 días</strong>. Los germinados en frasco suelen verse en 5–7 días.</>, safety: true },
     { q: "¿Cuándo puedo empezar?", a: <>Tienes <strong>acceso inmediato a todo el curso</strong>, para volver a cada módulo cuando lo necesites.</> },
-    { q: "¿Qué pasa si no es para mí?", a: <>Tienes <strong>garantía de satisfacción de 30 días naturales</strong>. Aplica cuando completes el <strong>100% del curso</strong> y solicites el reembolso en <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>. Los detalles están en los <a href="/terminos_de_uso"><strong>Términos de uso</strong></a>.</> },
+    { q: "¿Qué pasa si no es para mí?", a: <>Tienes <strong>garantía de satisfacción de 30 días naturales</strong>. Aplica cuando completes la <strong>Ruta esencial del curso (62 videos)</strong> y solicites el reembolso en <a href="mailto:info@delpatioalplato.com"><strong>info@delpatioalplato.com</strong></a>. Los detalles están en los <a href="/terminos_de_uso"><strong>Términos de uso</strong></a>.</> },
   ];
 }

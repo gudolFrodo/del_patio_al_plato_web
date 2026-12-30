@@ -25,9 +25,9 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
   const courseItems = [
     t(<><strong>92 videos animados cortos</strong> en 13 módulos.</>, <><strong>92 short animated videos</strong> in 13 modules.</>),
     t(<><strong>Más de 50 guías descargables</strong> y listas para imprimir.</>, <><strong>More than 50 downloadable guides</strong>, ready to print.</>),
-    t(<><strong>Repasos prácticos, 13 insignias de avance y certificado.</strong></>, <><strong>Practical reviews, 13 progress badges, and a certificate.</strong></>),
+    t(<><strong>Repasos prácticos, 13 insignias para lograrlo paso a paso y certificado.</strong></>, <><strong>Practical reviews, 13 badges to get there step by step, and a certificate.</strong></>),
     t(<><strong>Acceso inmediato a todo el curso.</strong></>, <><strong>Immediate access to the full course.</strong></>),
-    t(<><strong>Garantía de satisfacción de 30 días naturales</strong>, aplicable al completar el 100% del curso.</>, <><strong>30-calendar-day satisfaction guarantee</strong>, available after completing 100% of the course.</>),
+    t(<><strong>Garantía de satisfacción de 30 días naturales</strong>, aplicable al completar la Ruta esencial del curso (62 videos).</>, <><strong>30-calendar-day satisfaction guarantee</strong>, available after completing the course's Essential Path (62 videos).</>),
   ];
   const guideItems = [
     t(<>Guía digital para leer en <strong>celular, tableta o computadora</strong>.</>, <>Digital guide to read on a <strong>phone, tablet, or computer</strong>.</>),
@@ -85,7 +85,7 @@ export default function CheckoutPage({ offer }: { offer: Offer }) {
               <p className="course-price">$790 MXN</p>
               <p className="course-price-note">{t("Precio fundador de primera apertura", "Founder price for the first opening")}</p>
               <p className="course-regular">{t("Precio regular", "Regular price")} <s>$1,290 MXN</s></p>
-              <p className="checkout-guarantee">{t("Garantía de 30 días naturales al completar el 100% del curso · Acceso inmediato", "30-calendar-day guarantee after completing 100% of the course · Immediate access")}</p>
+              <p className="checkout-guarantee">{t("Garantía de 30 días naturales al completar la Ruta esencial del curso (62 videos) · Acceso inmediato", "30-calendar-day guarantee after completing the course's Essential Path (62 videos) · Immediate access")}</p>
             </div>
           ) : (
             <div className="checkout-price-block">

@@ -94,7 +94,7 @@ function answersFor(idioma: IdiomaSitio) {
         cta: { label: "Write to the community", href: CONTACTO_PATH },
       },
       course: {
-        reply: "The “My first home garden” course is a step-by-step program from zero: 4 phases, 13 modules, short practical videos, and downloadable guides to set up your garden in any small space, with no previous experience. The launch price is $790 MXN (regular price $1,290 MXN), with a 30-calendar-day satisfaction guarantee after completing 100% of the course. If later you want to save yourself some errands, visit Soluciones DPaP.",
+        reply: "The “My first home garden” course is a step-by-step program from zero: 4 phases, 13 modules, short practical videos, and downloadable guides to set up your garden in any small space, with no previous experience. The launch price is $790 MXN (regular price $1,290 MXN), with a 30-calendar-day satisfaction guarantee after completing the course's Essential Path (62 videos). If later you want to save yourself some errands, visit Soluciones DPaP.",
         cta: { label: "See the course", href: COURSE_PATH },
       },
       ebook: {
@@ -110,7 +110,7 @@ function answersFor(idioma: IdiomaSitio) {
         cta: { label: "See Your First Harvest", href: EBOOK_PATH },
       },
       guarantee: {
-        reply: "The “My first home garden” course has a 30-calendar-day satisfaction guarantee, available when you complete 100% of the course and write to info@delpatioalplato.com. The “Your First Harvest” guide is a digital product with immediate download: once the file is delivered, the sale is final. Details are at /terminos_de_uso.",
+        reply: "The “My first home garden” course has a 30-calendar-day satisfaction guarantee, available when you complete the course's Essential Path (62 videos) and write to info@delpatioalplato.com. The “Your First Harvest” guide is a digital product with immediate download: once the file is delivered, the sale is final. Details are at /terminos_de_uso.",
         cta: { label: "Go to course enrollment", href: CHECKOUT_COURSE_PATH },
       },
       contact: {
@@ -132,7 +132,7 @@ function answersFor(idioma: IdiomaSitio) {
     },
     course: {
       reply:
-        "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de satisfacción de 30 días naturales aplicable al completar el 100% del curso. Si más adelante quieres ahorrarte vueltas, visita Soluciones DPaP.",
+        "El curso «Mi primer huerto en casa» es un programa paso a paso desde cero: 4 fases, 13 módulos, videos cortos prácticos y guías descargables para instalar tu huerto en cualquier espacio pequeño, sin experiencia previa. El precio de lanzamiento es $790 MXN (precio regular $1,290 MXN), con garantía de satisfacción de 30 días naturales aplicable al completar la Ruta esencial del curso (62 videos). Si más adelante quieres ahorrarte vueltas, visita Soluciones DPaP.",
       cta: { label: "Ver el curso", href: COURSE_PATH },
     },
     ebook: {
@@ -152,7 +152,7 @@ function answersFor(idioma: IdiomaSitio) {
     },
     guarantee: {
       reply:
-        "El curso «Mi primer huerto en casa» tiene garantía de satisfacción de 30 días naturales, aplicable cuando completes el 100% del curso y escribas a info@delpatioalplato.com. La guía «Tu Primera Cosecha» es un producto digital de descarga inmediata: una vez entregado el archivo, la venta es definitiva. Los detalles están en /terminos_de_uso.",
+        "El curso «Mi primer huerto en casa» tiene garantía de satisfacción de 30 días naturales, aplicable cuando completes la Ruta esencial del curso (62 videos) y escribas a info@delpatioalplato.com. La guía «Tu Primera Cosecha» es un producto digital de descarga inmediata: una vez entregado el archivo, la venta es definitiva. Los detalles están en /terminos_de_uso.",
       cta: { label: "Ir a la inscripción del curso", href: CHECKOUT_COURSE_PATH },
     },
     contact: {
@@ -217,7 +217,7 @@ function matchReply(input: string, idioma: IdiomaSitio): ChatAnswer {
   if (/precio|price|costo|cost|cuesta|how much/.test(q)) {
     return idioma === "en"
       ? {
-          reply: "The “My first home garden” course is $790 MXN at launch (regular $1,290 MXN), with a 30-calendar-day guarantee after completing 100% of the course. The “Your First Harvest” guide is $390 MXN at provisional launch and, because it downloads immediately, the sale is final.",
+          reply: "The “My first home garden” course is $790 MXN at launch (regular $1,290 MXN), with a 30-calendar-day guarantee after completing the course's Essential Path (62 videos). The “Your First Harvest” guide is $390 MXN at provisional launch and, because it downloads immediately, the sale is final.",
           chips: [
             { label: "Course “My first home garden”" },
             { label: "Guide “Your First Harvest”" },
@@ -225,7 +225,7 @@ function matchReply(input: string, idioma: IdiomaSitio): ChatAnswer {
         }
       : {
           reply:
-            "El curso «Mi primer huerto en casa» está en $790 MXN de lanzamiento (regular $1,290 MXN), con garantía de 30 días naturales al completar el 100% del curso. La guía «Tu Primera Cosecha» está en $390 MXN de lanzamiento provisional y, por ser de descarga inmediata, su venta es definitiva.",
+            "El curso «Mi primer huerto en casa» está en $790 MXN de lanzamiento (regular $1,290 MXN), con garantía de 30 días naturales al completar la Ruta esencial del curso (62 videos). La guía «Tu Primera Cosecha» está en $390 MXN de lanzamiento provisional y, por ser de descarga inmediata, su venta es definitiva.",
           chips: [
             { label: "Curso «Mi primer huerto en casa»" },
             { label: "Guía «Tu Primera Cosecha»" },

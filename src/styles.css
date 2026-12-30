@@ -73,17 +73,15 @@ em { font-style: italic; color: #C85A32; font-weight: 600; }
 .site-header.is-compact .header-logo { width: 54px; height: auto; }
 .site-header nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 26px; margin-left: auto; font-size: 16px; font-weight: 700; color: var(--forest-2); }
 .header-tools { display: flex; align-items: center; gap: 10px; margin-left: 16px; flex: none; }
-.header-prefs { display: inline-flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 3px; flex: none; height: 37px; }
-.header-switch { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none; color: inherit; flex: none; line-height: 0; }
+.header-prefs { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none; height: 46px; }
+.header-switch { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 22px; margin: 0; padding: 0; border: 0; background: none; color: inherit; flex: none; line-height: 0; }
 .header-switch:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; border-radius: 999px; }
-.header-switch-track { position: relative; display: block; width: 36px; height: 17px; border: 1.25px solid var(--forest); border-radius: 999px; background: #fff; }
+.header-switch-track { position: relative; display: block; width: 40px; height: 17px; border: 1.25px solid var(--forest); border-radius: 999px; background: #fff; }
 .header-switch-thumb { position: absolute; top: 1.5px; left: 1.5px; width: 11.5px; height: 11.5px; border-radius: 50%; background: var(--forest); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: transform .18s ease, background .18s ease; }
-.header-switch.is-on .header-switch-thumb { transform: translateX(18.5px); }
+.header-switch.is-on .header-switch-thumb { transform: translateX(23px); }
 .header-switch-theme.is-on .header-switch-track { background: #E8F0EA; }
-.header-switch-lang .header-switch-track { width: 40px; }
-.header-switch-lang.is-on .header-switch-thumb { transform: translateX(22.5px); }
-.header-switch-code { position: absolute; top: 50%; right: 5px; transform: translateY(-50%); font-size: 8px; font-weight: 800; letter-spacing: .2px; color: var(--forest); line-height: 1; }
-.header-switch-lang.is-on .header-switch-code { right: auto; left: 5px; }
+.header-switch-code { position: absolute; top: 0; bottom: 0; right: 2px; width: 22px; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; letter-spacing: .2px; color: var(--forest); line-height: 1; }
+.header-switch-lang.is-on .header-switch-code { right: auto; left: 2px; }
 .header-switch:hover .header-switch-track { background: var(--cream); }
 .site-header nav a { white-space: nowrap; transition: color .2s; }
 .site-header nav a:hover { color: var(--terra); }
@@ -510,12 +508,11 @@ img.footer-logo { display: block; width: auto; height: 112px; max-width: none; a
   .header-logo, .site-header.is-compact .header-logo { width: 42px; height: auto; }
   .menu-toggle { display: inline-block; padding: 6px 11px; font-size: 13px; }
   .header-tools { margin-left: auto; flex: none; gap: 6px; min-width: 0; }
-  .header-prefs { height: 37px; gap: 3px; }
-  .header-switch-track { width: 36px; height: 17px; }
+  .header-prefs { height: 46px; gap: 2px; }
+  .header-switch { width: 40px; height: 22px; }
+  .header-switch-track { width: 40px; height: 17px; }
   .header-switch-thumb { width: 11.5px; height: 11.5px; }
-  .header-switch.is-on .header-switch-thumb { transform: translateX(18.5px); }
-  .header-switch-lang .header-switch-track { width: 40px; }
-  .header-switch-lang.is-on .header-switch-thumb { transform: translateX(22.5px); }
+  .header-switch.is-on .header-switch-thumb { transform: translateX(23px); }
   .del-patieros-link { padding: 7px 3px 7px 10px; font-size: 12px; }
   .del-patieros-info { width: 22px; height: 22px; margin-right: 4px; }
   .del-patieros-pop { position: fixed; top: 72px; left: 12px; right: 12px; width: auto; }
